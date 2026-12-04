@@ -1,5 +1,11 @@
 # RunnerForge
 
+## Development has moved to SourceForge
+
+**[RunnerForge on SourceForge](https://sourceforge.net/projects/runnerforge/)** is the official project location for ongoing development and future releases. This GitHub repository is retained as a historical reference; its code, build instructions and feature list below describe an older development checkpoint and may be out of date.
+
+The legacy NSRCG project is discontinued. RunnerForge is its independent community redevelopment. New public builds will be posted on SourceForge after final assembly, testing and release-content review.
+
 Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.0 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt.
 
 ## NSRCG (New Shadowrun 3 Character Generator) – Community Update
