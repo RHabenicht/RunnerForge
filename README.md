@@ -2,7 +2,7 @@
 
 ## Project platforms
 
-RunnerForge is maintained on both **[GitHub](https://github.com/RHabenicht/RunnerForge)** and **[SourceForge](https://sourceforge.net/projects/runnerforge/)**. Both are equal, active project platforms for source code, documentation and distribution. Development checkpoints may differ until the next synchronized update.
+RunnerForge is maintained on both **[GitHub](https://github.com/RHabenicht/RunnerForge)** and **[SourceForge](https://sourceforge.net/projects/runnerforge/)**.
 
 The legacy NSRCG II project is discontinued. RunnerForge is its independent community redevelopment. New public builds are planned for both platforms after final assembly, testing and release-content review.
 
