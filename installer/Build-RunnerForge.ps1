@@ -27,11 +27,11 @@ try {
         Invoke-Checked 'go' @('build','-ldflags=-H windowsgui','-o','RunnerForge.exe','./cmd/nsrcgii')
         $p = Start-Process '.\RunnerForge.exe' -PassThru
         try {
-            for ($i=0; $i -lt 30; $i++) {
+            for ($i=0; $i -lt 40; $i++) {
                 Start-Sleep -Milliseconds 500
                 $p.Refresh()
                 if ($p.HasExited) { throw 'RunnerForge exited before opening a window.' }
-                if ($p.MainWindowHandle -ne 0) { break }
+                if ($p.MainWindowHandle -ne 0 -and $p.MainWindowTitle -match '^RunnerForge') { break }
             }
             if ($p.MainWindowHandle -eq 0 -or $p.MainWindowTitle -notmatch 'RunnerForge') { throw 'RunnerForge main window not found.' }
             if (!$p.CloseMainWindow() -or !$p.WaitForExit(10000)) { throw 'RunnerForge did not close normally.' }

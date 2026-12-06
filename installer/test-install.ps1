@@ -13,15 +13,40 @@ foreach ($relative in @('LICENSE', 'README.md', 'DEVELOPMENT_STATUS.txt', 'race-
     throw "Installed file differs from source: $relative"
   }
 }
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class RunnerForgeSplashWindow {
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+  public static extern IntPtr FindWindow(string className, string windowName);
+}
+'@
 $p = Start-Process $exe -PassThru
 try {
-  for ($i=0; $i -lt 30; $i++) {
+  $splashSeen = $false
+  for ($i=0; $i -lt 20; $i++) {
+    Start-Sleep -Milliseconds 100
+    $p.Refresh()
+    if ($p.HasExited) { throw 'Installed application exited before its splash opened' }
+    if ([RunnerForgeSplashWindow]::FindWindow('RunnerForgeSplash', 'Starting') -ne [IntPtr]::Zero) {
+      $splashSeen = $true
+      break
+    }
+  }
+  if (!$splashSeen) { throw 'Embedded RunnerForge splash did not open' }
+  $splashClock = [Diagnostics.Stopwatch]::StartNew()
+  while ([RunnerForgeSplashWindow]::FindWindow('RunnerForgeSplash', 'Starting') -ne [IntPtr]::Zero -and $splashClock.Elapsed.TotalSeconds -lt 12) {
+    Start-Sleep -Milliseconds 100
+  }
+  if ($splashClock.Elapsed.TotalSeconds -lt 5.3) { throw 'RunnerForge splash closed before six seconds' }
+  if ([RunnerForgeSplashWindow]::FindWindow('RunnerForgeSplash', 'Starting') -ne [IntPtr]::Zero) { throw 'RunnerForge splash did not close' }
+  for ($i=0; $i -lt 80; $i++) {
     Start-Sleep -Milliseconds 250
     $p.Refresh()
     if ($p.HasExited) { throw 'Installed application exited early' }
-    if ($p.MainWindowHandle -ne 0) { break }
+    if ($p.MainWindowHandle -ne 0 -and $p.MainWindowTitle -match '^RunnerForge') { break }
   }
-  if ($p.MainWindowHandle -eq 0) { throw 'Installed application has no window' }
+  if ($p.MainWindowHandle -eq 0 -or $p.MainWindowTitle -notmatch '^RunnerForge') { throw 'Installed application has no main window' }
   if (!$p.CloseMainWindow() -or !$p.WaitForExit(10000)) { throw 'Installed application did not close normally' }
 } finally { if (!$p.HasExited) { Stop-Process -Id $p.Id -Force } }
 # A save created by the user must survive uninstallation, even in the app folder.
