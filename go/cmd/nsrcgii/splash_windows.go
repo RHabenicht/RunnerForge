@@ -5,6 +5,7 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"os"
 	"syscall"
 	"unsafe"
 )
@@ -17,7 +18,6 @@ const splashDurationMilliseconds = 6000
 var (
 	splashImage uintptr
 	gdiplusDLL  = syscall.NewLazyDLL("gdiplus.dll")
-	shlwapiDLL  = syscall.NewLazyDLL("shlwapi.dll")
 )
 
 type gdiplusStartupInput struct {
@@ -34,12 +34,6 @@ type paintStruct struct {
 	Restore   int32
 	IncUpdate int32
 	Reserved  [32]byte
-}
-
-func releaseSplashStream(stream uintptr) {
-	vtable := *(*uintptr)(unsafe.Pointer(stream))
-	release := *(*uintptr)(unsafe.Pointer(vtable + 2*unsafe.Sizeof(uintptr(0))))
-	syscall.SyscallN(release, stream)
 }
 
 func splashWndProc(hwnd uintptr, event uint32, wp, lp uintptr) uintptr {
@@ -86,12 +80,23 @@ func showStartupSplash() error {
 	}
 	defer gdiplusDLL.NewProc("GdiplusShutdown").Call(token)
 
-	stream, _, _ := shlwapiDLL.NewProc("SHCreateMemStream").Call(uintptr(unsafe.Pointer(&splashPNG[0])), uintptr(len(splashPNG)))
-	if stream == 0 {
-		return fmt.Errorf("could not open embedded splash image")
+	file, err := os.CreateTemp("", "runnerforge-splash-*.png")
+	if err != nil {
+		return fmt.Errorf("create splash image: %w", err)
 	}
-	defer releaseSplashStream(stream)
-	if status, _, _ := gdiplusDLL.NewProc("GdipLoadImageFromStream").Call(stream, uintptr(unsafe.Pointer(&splashImage))); status != 0 {
+	defer os.Remove(file.Name())
+	if _, err := file.Write(splashPNG); err != nil {
+		file.Close()
+		return fmt.Errorf("write splash image: %w", err)
+	}
+	if err := file.Close(); err != nil {
+		return fmt.Errorf("close splash image: %w", err)
+	}
+	path, err := syscall.UTF16PtrFromString(file.Name())
+	if err != nil {
+		return fmt.Errorf("splash image path: %w", err)
+	}
+	if status, _, _ := gdiplusDLL.NewProc("GdipLoadImageFromFile").Call(uintptr(unsafe.Pointer(path)), uintptr(unsafe.Pointer(&splashImage))); status != 0 {
 		return fmt.Errorf("could not decode splash image (status %d)", status)
 	}
 	defer func() {
