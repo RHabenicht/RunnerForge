@@ -9,6 +9,7 @@ RunnerForge is a standalone community redevelopment of the classic NSRCG charact
 ### What's new in RunnerForge
 
 - Native Windows application and per-user installer, with optional desktop shortcut and preservation of user-created saves on uninstall.
+- Six-second Windows startup splash using the embedded violet RunnerForge banner, with NightLife, Spoon and original NSRCG credits.
 - Priority and adjustable Build Point creation, standard metatypes, 14 Companion metavariants, and an optional external NightLife pack containing all 16 rebuilt races (see [race-pack documentation](race-packs/README.md)).
 - Custom race editor, reusable/importable/exportable race definitions, attribute modifiers, editable point costs and editable Priority A–E race costs.
 - Starting ghoul transformation and seven shapeshifter species with separate physical forms, recorded GM decisions and advancement.

@@ -701,6 +701,9 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 }
 func main() {
 	runtime.LockOSThread()
+	if err := showStartupSplash(); err != nil {
+		fmt.Println("RunnerForge splash:", err)
+	}
 	initUIStyle()
 	defer func() {
 		for _, f := range uiFonts {
