@@ -1,0 +1,54 @@
+name: Publish RunnerForge development handoff
+
+on:
+  push:
+    branches:
+      - handoff/runnerforge-2026-12-06
+    paths:
+      - .github/workflows/publish-runnerforge-handoff.yml
+      - handoff/RunnerForge-SourceForge-source-and-SSH.zip
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify the matching Windows artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --retry 3 --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15987822375/zip" \
+            -o RunnerForge-Windows-development.zip
+          echo "cb85f4755ab2aaba2a67d70b66d715ef397a372bea6c757976168be902e99245  RunnerForge-Windows-development.zip" | sha256sum -c -
+          echo "bb7d8d8475841a1922b8c1ea930050daa76e29ba4031eebef2c27c1a490d3edf  handoff/RunnerForge-SourceForge-source-and-SSH.zip" | sha256sum -c -
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > release-notes.txt <<'NOTES'
+          RunnerForge 0.2.0 development handoff for Windows x64.
+
+          - RunnerForge-Windows-development.zip: the tested Windows application and installer from the six-second splash build.
+          - RunnerForge-SourceForge-source-and-SSH.zip: source snapshot at ed2e01a, a SourceForge update bundle, and an example SSH config. No private SSH key is included.
+
+          SourceForge remains the primary development and code host. This GitHub prerelease preserves the matching files beyond the short-lived Actions artifact.
+
+          SHA-256:
+          - Windows ZIP: cb85f4755ab2aaba2a67d70b66d715ef397a372bea6c757976168be902e99245
+          - Source and SSH ZIP: bb7d8d8475841a1922b8c1ea930050daa76e29ba4031eebef2c27c1a490d3edf
+          NOTES
+          gh release create runnerforge-0.2.0-dev-20261206 \
+            handoff/RunnerForge-SourceForge-source-and-SSH.zip \
+            RunnerForge-Windows-development.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --target 5df2234cb197d22158b6f01d25b2336fd4fca0a6 \
+            --title "RunnerForge 0.2.0 development handoff (2026-12-06)" \
+            --notes-file release-notes.txt \
+            --prerelease
