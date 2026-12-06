@@ -70,7 +70,7 @@ Starting equipment checks now flag known Availability above 8 and device ratings
 
 ## Files and Windows installation
 
-JSON character files retain custom definitions and legacy import bytes. HTML and PDF sheets include all stored possession groups, notes, sources, karma and validation findings. PDF export uses a separate local Microsoft Edge process. Character data stays on the computer.
+JSON character files retain custom definitions and legacy import bytes. HTML and PDF sheets include all stored possession groups, notes, sources, karma and validation findings. PDF export generates the character sheet locally without Microsoft Edge. Character data stays on the computer.
 
 Legacy contacts and lifestyles are available in **Edit / remove…** and on exported sheets. Imported lifestyles retain their saved total as one purchase, avoiding a second multiplication by prepaid months. Missing or invalid saved prices remain unresolved. Original records remain attached to each imported entry.
 
