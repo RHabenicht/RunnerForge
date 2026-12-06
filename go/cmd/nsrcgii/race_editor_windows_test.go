@@ -99,6 +99,48 @@ func TestNativeCustomRaceEditor(t *testing.T) {
 	if app.char.CustomRace.BuildPointCost != 10 {
 		t.Fatal("cancel modified character")
 	}
+	selectCombo(ID_METHOD, "Priority")
+	app.update()
+	openRaceEditor()
+	if send(raceFields[4], CB_GETCURSEL, 0, 0) != 0 {
+		t.Fatal("BP-only race did not initialize Priority selector")
+	}
+	send(raceFields[4], CB_SETCURSEL, 3, 0) // Priority C
+	send(raceWindow, WM_COMMAND, 100, 0)
+	if raceWindow != 0 || app.char.BuildPoints != nil || comboVal(ID_METHOD) != "Priority" || app.char.CustomRace.Priority != "C" {
+		t.Fatal("editor did not preserve Priority creation")
+	}
+	if !strings.Contains(get(app.controls[ID_SUMMARY]), "requires Race priority C") {
+		t.Fatal("Priority mismatch was not reported")
+	}
+	if err := srcapp.SaveJSON(path, app.char); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err = srcapp.LoadJSON(path)
+	if err != nil || loaded.BuildPoints != nil || loaded.CustomRace.Priority != "C" {
+		t.Fatalf("Priority character save/load failed: %v", err)
+	}
+	openRaceEditor()
+	if send(raceFields[4], CB_GETCURSEL, 0, 0) != 3 {
+		t.Fatal("saved Priority not initialized")
+	}
+	send(raceFields[4], CB_SETCURSEL, 2, 0)
+	send(raceWindow, WM_COMMAND, 102, 0)
+	if app.char.CustomRace.Priority != "C" {
+		t.Fatal("cancel changed Priority")
+	}
+	openRaceEditor()
+	send(raceFields[4], CB_SETCURSEL, 0, 0)
+	send(raceWindow, WM_COMMAND, 100, 0)
+	if app.char.BuildPoints == nil || app.char.CustomRace.Priority != "" {
+		t.Fatal("BP-only race did not select Build Points")
+	}
+	openRaceEditor()
+	send(raceFields[4], CB_SETCURSEL, 3, 0)
+	send(raceWindow, WM_COMMAND, 100, 0)
+	if app.char.BuildPoints == nil || app.char.CustomRace.Priority != "C" {
+		t.Fatal("Priority-capable race did not preserve Build Point creation")
+	}
 	openContents()
 	if contentsWindow == 0 {
 		t.Fatal("contents editor did not open")
@@ -268,6 +310,75 @@ func TestNativeCustomRaceEditor(t *testing.T) {
 	}
 	if app.char.EffectiveAttribute("Body") != 3 || !app.char.AdeptPowersActive() {
 		t.Fatal("native form switch failed")
+	}
+	app.char = srcapp.NewCharacter()
+	app.char.Cyberware = []srcapp.Possession{{Name: "Synthetic arm", CatalogID: 4325, Grade: "Alpha", EssenceCost: 1}, {Name: "Datajack", CatalogID: 4263, EssenceCost: .2}}
+	app.populate()
+	contentsGroup = "Implant installation"
+	contentsRefresh()
+	contentsIndex = 0
+	contentsLoad()
+	set(contentsFields[11], "left arm")
+	set(contentsFields[13], "left arm")
+	if err := contentsApply(); err != nil {
+		t.Fatal(err)
+	}
+	contentsIndex = 1
+	contentsLoad()
+	set(contentsFields[12], "left arm")
+	if err := contentsApply(); err != nil {
+		t.Fatal(err)
+	}
+	if app.char.Cyberware[0].LimbPosition != "left arm" {
+		t.Fatal("native limb position not saved")
+	}
+	rows, issues := app.char.ImplantCapacityReport()
+	if len(issues) != 0 || len(rows) != 1 || rows[0].Capacity != 4.5 || rows[0].Used != .5 {
+		t.Fatalf("native implant assignment: %+v %+v", rows, issues)
+	}
+	app.char.Cyberware = append(app.char.Cyberware, srcapp.Possession{Name: "Eyes", CatalogID: 4181, EssenceCost: .2}, srcapp.Possession{Name: "Low light", CatalogID: 4214, EssenceCost: .2})
+	contentsRefresh()
+	contentsIndex = 2
+	contentsLoad()
+	set(contentsFields[11], "eye")
+	set(contentsFields[16], "yes")
+	if err := contentsApply(); err != nil {
+		t.Fatal(err)
+	}
+	contentsIndex = 3
+	contentsLoad()
+	set(contentsFields[12], "eye")
+	set(contentsFields[17], "yes")
+	if err := contentsApply(); err != nil {
+		t.Fatal(err)
+	}
+	sensory, si := app.char.SensoryCapacityReport()
+	if len(si) != 0 || len(sensory) != 1 || sensory[0].Allowance != .25 || sensory[0].Exempt != .15 {
+		t.Fatalf("native sensory assignment: %+v %+v", sensory, si)
+	}
+	contentsGroup = "Cyberware"
+	contentsRefresh()
+	contentsIndex = 0
+	contentsLoad()
+	if get(contentsFields[10]) != "Synthetic arm" {
+		t.Fatal("installation editor altered purchase name")
+	}
+	app.char.Cyberware = append(app.char.Cyberware, srcapp.Possession{Name: "Stepped wired reflexes", CatalogID: 4079})
+	contentsGroup = "Initiative profiles"
+	contentsRefresh()
+	set(contentsFields[10], "1")
+	set(contentsFields[11], "8")
+	set(contentsFields[12], "2")
+	set(contentsFields[13], "hot")
+	set(contentsFields[14], "pure DNI")
+	if err := contentsApply(); err != nil {
+		t.Fatal(err)
+	}
+	if app.char.WiredActiveLevel == nil || *app.char.WiredActiveLevel != 1 {
+		t.Fatal("native wired setting not saved")
+	}
+	if m, ok := app.char.MatrixProfile(); !ok || m.Dice != 4 {
+		t.Fatalf("native Matrix setting: %+v", m)
 	}
 	contentsDirty = false
 	procDestroy.Call(contentsWindow)

@@ -1,0 +1,16 @@
+# Cyberlimb plating and natural-tissue implants
+
+Source: *Man & Machine*, printed pp. 32, 35–37, 40 and 45; the user's library copy was consulted for the rules and tables. No sourcebook pages are distributed with the application.
+
+## Plating
+Assign a host ID to each replacement and a limb position to arms and legs. Attach body plating to the host through Implant installation. For a cybertorso, the custom ECU field becomes an armor-facing field; enter `front` or `back`. The program sums ballistic, impact and undamaged ablative armor per location and flags limits above 10 in either armor type. Invalid/overcapacity locations do not contribute to the provisional average. Partial-limb plating is flagged rather than assumed to cover an entire limb.
+
+The whole-body result follows the five-zone average (arms, legs, head, front torso, rear torso) rounded down. The book does not specify asymmetric arm/leg aggregation; this implementation averages both sides of each paired zone, including zero for an uncovered side, before dividing by five. This is an explicit implementation interpretation, not an erratum. Individual location values remain visible for GM review. The ballistic bonus counts toward armor-related Quickness penalties; actual worn-armor layering, Quickness penalties and ablative degradation in combat are not automated.
+
+Synthetic replacements use the type-specific concealability in the equipment tables (rather than treating all partial replacements as base 8). Apply +2/+4/+6 for alpha/beta/delta and the published modifiers of the supported subset of attached equipment. Gyromounts are displayed inactive. Unknown accessory modifiers are flagged and the displayed result is partial; observers' duration and intoxication modifiers remain contextual. Obvious replacements have no synthetic concealability rating. The concealability of a separate torso front/back entry refers to the whole host, not separate concealment rolls.
+
+## Natural-tissue reductions
+For known natural-tissue implants, apply 10% per individually identified full limb and 5% per individually identified partial limb (M&M p.32). Unidentified, overlapping and paired catalog records are excluded from automatic discounts until individually assigned. Torso/skull equivalences and nonstandard prostheses are not inferred. Bone lacing, ordinary dermal plating/sheathing, muscle replacement and supported muscle augmentation, toner and orthoskin purchases receive the discount in the current resource estimate. Cyberware Essence is reduced before grade rounding. Bioware Bio Index is preserved and flagged for review rather than interpreting the text's reference to Essence as an automatic Bio Index reduction. This is current configuration accounting, not historical purchase, surgery, refund or advancement accounting; career costs require review. Stored base prices and costs remain unchanged. Legacy Essence changes use the delta between the old and new configuration when adding or editing cyberware.
+
+## Remaining scope
+Protective augmentation Body/armor reduction for extensive replacements, torso/skull Body interactions, partial-limb attributes and torso-assisted enhancements, full concealment modifiers, cultured bioware, remaining stacking and equipment dependencies. Windows desktop execution and Inno Setup packaging remain unverified.

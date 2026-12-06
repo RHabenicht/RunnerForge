@@ -37,7 +37,7 @@ func (ch *Character) AdvanceAttribute(name string) error {
 		return fmt.Errorf("only physical and mental attributes can be improved with karma")
 	}
 	limit := ch.RacialModifiedLimit(name)
-	current := ch.EffectiveAttribute(name)
+	current := ch.BiologicalNaturalAttribute(name)
 	next := current + 1
 	if next > (limit*3+1)/2 {
 		return fmt.Errorf("attribute maximum reached")

@@ -76,7 +76,7 @@ var ghoulCommon = map[string]int{"Body": 2, "Strength": 1, "Charisma": -1, "Inte
 
 func (ch *Character) ordinaryAttribute(name string) int {
 	race, _ := ch.raceDefinition()
-	return ch.Attributes[name] + race.Modifiers[name]
+	return ch.Attributes[name] + race.Modifiers[name] + ch.bonusAttributePoint(name)
 }
 
 func (ch *Character) ghoulAttribute(name string) int {
@@ -112,6 +112,9 @@ func (ch *Character) skillAttribute(name string) int {
 	}
 	if ch.Ghoul != nil && !ch.Career {
 		return ch.ordinaryAttribute(name)
+	}
+	if ch.Career {
+		return ch.BiologicalNaturalAttribute(name)
 	}
 	return ch.EffectiveAttribute(name)
 }

@@ -1,0 +1,15 @@
+# Protective and reflex augmentation
+
+Sources: SR3 printed pp. 300–303; Man & Machine pp. 27–35, 66, 68, 74, 77.
+
+## Protective implants
+
+Bone lacing (five published materials), dermal plating, dermal sheathing and orthoskin have explicit Body and armor effects. Damage-resistance Body is reported separately from natural Body and structural replacement bonuses. A unique installed cybertorso adds one structural Body. Natural Body continues to govern creation, advancement and enhancement limits.
+
+For the protective implant reduction, each full limb and torso counts as one replacement; a partial limb and skull each count as half. Complete replacement equivalents beyond two subtract one point per implant and per applicable armor/Body category. Five or more equivalents remove the protective implant bonus. Fractional totals are rounded down to completed equivalents; this is an explicit interpretation of the text's paired half-replacements. Missing or overlapping placements are provisional and excluded from the count. Only one bone-lacing type and one dermal/orthoskin system can contribute. Duplicate or conflicting entries remain purchased but the conflicting category's bonuses are withheld. Undamaged implant armor totals exclude worn armor, situational armor, injury and stress. Healing and unarmed damage effects from bone lacing are not automated.
+
+## Reflex systems
+
+Catalog-identified wired reflexes, boosted reflexes, reaction enhancers, move-by-wire and synaptic accelerators use published physical-mode bonuses rather than parsing display text. Enhanced articulation contributes Reaction only if not superseded by limb Quickness increases and no more than two limbs are replaced. Reaction enhancers total at most six points. Boosted reflexes conflict with wired reflexes and vehicle control rigs; synaptic accelerators conflict with wired reflexes; move-by-wire conflicts with other Reaction/Initiative augmentations and triggers. Known conflicting combinations withhold the known-system bonuses rather than silently combining them. Unknown legacy modifier text retains its prior numerical behavior and is marked for review. No purchase is deleted. Move-by-wire adds Quickness to derived physical Quickness in addition to its listed Reaction and initiative modifiers. Wired systems are assumed active; switch states, rigged/Matrix/astral initiative, combat passes, stress and magic stacking remain outside this checkpoint. Adrenal pump activation and suprathyroid bonuses are not automated; full anatomical/partial-limb interactions and other incompatibilities remain outstanding. The existing muscle replacement Quickness/Reaction interaction requires further review against the core rule that muscle replacement does not affect Reaction.
+
+Regression coverage includes the Gorgon printed example, protective armor totals and exclusions, incompatible/compatible reflex configurations, move-by-wire and articulation, export and existing legacy regression fixtures. No sourcebook scans are included.

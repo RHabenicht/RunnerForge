@@ -22,7 +22,7 @@ var contentsLoading bool
 var contentsDirty bool
 
 func editorGroups() []string {
-	return append([]string{"Skills", "Character", "Attributes", "Ghoul creation", "Shapeshifter creation"}, srcapp.PossessionGroups...)
+	return append([]string{"Skills", "Character", "Attributes", "Ghoul creation", "Shapeshifter creation", "Implant installation", "Implant network", "Initiative profiles", "Cyberdeck loadout"}, srcapp.PossessionGroups...)
 }
 
 func openContents() {
@@ -33,7 +33,7 @@ func openContents() {
 	class := ptr("RunnerForgeContents")
 	inst, _, _ := procModule.Call(0)
 	if !contentsRegistered {
-		wc := wndclassex{WndProc: syscall.NewCallback(contentsProc), Instance: inst, Background: 7, ClassName: class}
+		wc := wndclassex{WndProc: syscall.NewCallback(contentsProc), Instance: inst, Background: uiBackground, ClassName: class}
 		wc.CbSize = uint32(unsafe.Sizeof(wc))
 		if ok, _, _ := procReg.Call(uintptr(unsafe.Pointer(&wc))); ok == 0 {
 			msgbox("Could not open character editor", MB_ICONWARNING)
@@ -42,20 +42,17 @@ func openContents() {
 		contentsRegistered = true
 	}
 	bounds := workArea()
-	height := min(620, int(bounds.Bottom-bounds.Top))
-	contentsWindow, _, _ = procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr("Character entries — RunnerForge"))), (WS_OVERLAPPEDWINDOW&^0x00050000)|WS_VISIBLE, uintptr(bounds.Left), uintptr(bounds.Top), 760, uintptr(height), window, 0, inst, 0)
+	height := min(765, int(bounds.Bottom-bounds.Top))
+	contentsWindow, _, _ = procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr("Character entries — RunnerForge"))), (WS_OVERLAPPEDWINDOW&^0x00050000)|WS_VISIBLE, uintptr(bounds.Left), uintptr(bounds.Top), uintptr(min(980, int(bounds.Right-bounds.Left))), uintptr(height), window, 0, inst, 0)
 	if contentsWindow != 0 {
 		user32.NewProc("EnableWindow").Call(window, 0)
 	}
 }
 func contentCtl(parent uintptr, class, label string, style uint32, x, y, w, h, id int) uintptr {
-	bounds := workArea()
-	height := min(620, int(bounds.Bottom-bounds.Top)) - 40
-	y = y * height / 580
-	h = max(18, h*height/580)
-	v, _, _ := procCreate.Call(0, uintptr(unsafe.Pointer(ptr(class))), uintptr(unsafe.Pointer(ptr(label))), uintptr(style|WS_CHILD|WS_VISIBLE), uintptr(x), uintptr(y), uintptr(w), uintptr(h), parent, uintptr(id), 0, 0)
-	font, _, _ := procStock.Call(17)
-	send(v, WM_SETFONT, font, 1)
+	ex, style := modernControlStyle(class, style)
+	v, _, _ := procCreate.Call(ex, uintptr(unsafe.Pointer(ptr(class))), uintptr(unsafe.Pointer(ptr(label))), uintptr(style|WS_CHILD|WS_VISIBLE), uintptr(x), uintptr(y), uintptr(w), uintptr(h), parent, uintptr(id), 0, 0)
+	setUIFont(v, 0)
+	styleInput(v, class)
 	if id > 0 {
 		contentsFields[id] = v
 	}
@@ -84,6 +81,25 @@ func contentsRefresh() {
 			}
 			send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
 		}
+	} else if contentsGroup == "Implant network" {
+		for _, p := range app.char.Cyberware {
+			label := p.Name
+			if p.NetworkID != "" {
+				label += " [" + p.NetworkID + "]"
+			}
+			send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
+		}
+	} else if contentsGroup == "Implant installation" {
+		for _, p := range app.char.Cyberware {
+			label := p.Name
+			if p.InstallID != "" {
+				label += " [" + p.InstallID + "]"
+			}
+			if p.InstalledIn != "" {
+				label += " → " + p.InstalledIn
+			}
+			send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
+		}
 	} else if contentsGroup == "Attributes" {
 		for _, name := range attrs {
 			send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(name))))
@@ -92,6 +108,10 @@ func contentsRefresh() {
 		send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr("Shapeshifter forms and purchases"))))
 	} else if contentsGroup == "Ghoul creation" {
 		send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr("Starting ghoul settings"))))
+	} else if contentsGroup == "Cyberdeck loadout" {
+		send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr("Selected cyberdeck and utility loadout"))))
+	} else if contentsGroup == "Initiative profiles" {
+		send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr("Reflex and Matrix settings"))))
 	} else if contentsGroup == "Character" {
 		send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr("Character details"))))
 	} else {
@@ -111,22 +131,55 @@ func contentsLoad() {
 	enable := user32.NewProc("EnableWindow")
 	for _, id := range []int{100, 101, 102} {
 		allowed := uintptr(1)
-		if contentsGroup == "Attributes" || ((contentsGroup == "Ghoul creation" || contentsGroup == "Shapeshifter creation") && (id != 101 || (contentsGroup == "Ghoul creation" && app.char.Career))) {
+		if ((contentsGroup == "Initiative profiles" || contentsGroup == "Cyberdeck loadout") && id != 101) || contentsGroup == "Attributes" || ((contentsGroup == "Implant installation" || contentsGroup == "Implant network") && (id != 101 || contentsIndex < 0)) || ((contentsGroup == "Ghoul creation" || contentsGroup == "Shapeshifter creation") && (id != 101 || (contentsGroup == "Ghoul creation" && app.char.Career))) {
 			allowed = 0
 		}
 		enable.Call(contentsFields[id], allowed)
 	}
 	set(contentsFields[104], "Raise skill (karma)")
+	show := uintptr(0)
+	if contentsGroup == "Skills" || contentsGroup == "Attributes" {
+		show = SW_SHOW
+	}
+	procShow.Call(contentsFields[104], show)
+	show = 0
+	if contentsGroup == "Skills" {
+		show = SW_SHOW
+	}
+	procShow.Call(contentsFields[105], show)
+	show = 0
+	if contentsGroup == "Cyberdeck loadout" {
+		show = SW_SHOW
+	}
+	procShow.Call(contentsFields[106], show)
 	if contentsGroup == "Attributes" {
 		set(contentsFields[104], "Raise attribute (karma)")
 	}
 
 	contentsLoading = true
-	defer func() { contentsLoading = false; contentsDirty = false }()
+	defer func() { contentsLoading = false; contentsDirty = false; layoutContentFields() }()
 	for id := 10; id <= 17; id++ {
 		set(contentsFields[id], "")
 	}
-	send(contentsFields[15], 0x00CF, 0, 0) // EM_SETREADONLY; reset when changing groups.
+	for _, id := range []int{10, 14, 15} {
+		send(contentsFields[id], 0x00CF, 0, 0)
+	} // reset read-only flags when changing groups
+	if contentsGroup == "Cyberdeck loadout" {
+		loadDeckContents()
+		return
+	}
+	if contentsGroup == "Initiative profiles" {
+		loadInitiativeContents()
+		return
+	}
+	if contentsGroup == "Implant network" {
+		loadImplantNetwork()
+		return
+	}
+	if contentsGroup == "Implant installation" {
+		loadImplantInstallation()
+		return
+	}
 	labels := map[int]string{10: "Name", 11: "Rating / Force (0 if unused)", 12: "Source", 13: "Modifiers (RCT / INI supported)", 14: "Essence cost (cyberware)", 15: "Notes", 16: "Unit price ¥ (blank = unresolved)", 17: "Quantity"}
 	if contentsGroup == "Contacts" {
 		labels[16] = "Purchase price ¥ (0 = free, blank = unresolved)"
@@ -182,7 +235,7 @@ func contentsLoad() {
 		if contentsIndex >= 0 && contentsIndex < len(attrs) {
 			name := attrs[contentsIndex]
 			set(contentsFields[10], name)
-			set(contentsFields[11], strconv.Itoa(app.char.EffectiveAttribute(name)))
+			set(contentsFields[11], strconv.Itoa(app.char.BiologicalNaturalAttribute(name)))
 		}
 		contentsDirty = false
 		return
@@ -212,7 +265,9 @@ func contentsLoad() {
 		labels[16] = "Base unit price (before grade)"
 	}
 	if contentsGroup == "Bioware" {
-		labels[14] = "Bio Index (blank = unresolved)"
+		labels[12] = "Quality: Catalog, Basic, Cultured, Used"
+		labels[14] = "Base Bio Index (blank = unresolved)"
+		labels[16] = "Base unit price (before quality)"
 	}
 	if pointEntry {
 		labels[16] = "Total point cost (Flaws: negative)"
@@ -221,7 +276,7 @@ func contentsLoad() {
 		labels[11] = "Base rating (after specialization)"
 		labels[12] = "Category: Active, Knowledge, Language"
 		labels[13] = "Specialization (optional)"
-		labels[14] = "Linked attribute (blank = catalogue)"
+		labels[14] = "Linked attribute (blank = catalog)"
 	}
 	for id, label := range labels {
 		set(contentsLabels[id], label)
@@ -257,7 +312,15 @@ func contentsLoad() {
 		set(contentsFields[13], p.Modifiers)
 		set(contentsFields[14], strconv.FormatFloat(p.EssenceCost, 'f', -1, 64))
 		if contentsGroup == "Bioware" {
+			set(contentsFields[12], p.BioQualityDisplay())
 			set(contentsFields[14], "")
+			if p.CatalogID == 4671 || p.CatalogID == 4672 {
+				set(contentsLabels[13], "Adrenal pump active (yes/no; career only)")
+				set(contentsFields[13], "no")
+				if p.AdrenalActive {
+					set(contentsFields[13], "yes")
+				}
+			}
 			if p.BioIndex != nil {
 				set(contentsFields[14], strconv.FormatFloat(*p.BioIndex, 'f', -1, 64))
 			}
@@ -278,6 +341,18 @@ func extraKnowledge(ch *srcapp.Character) int {
 	return 0
 }
 func contentsApply() error {
+	if contentsGroup == "Cyberdeck loadout" {
+		return applyDeckContents()
+	}
+	if contentsGroup == "Initiative profiles" {
+		return applyInitiativeContents()
+	}
+	if contentsGroup == "Implant network" {
+		return applyImplantNetwork()
+	}
+	if contentsGroup == "Implant installation" {
+		return applyImplantInstallation()
+	}
 	if contentsGroup == "Shapeshifter creation" {
 		return applyShapeshifterContents()
 	}
@@ -436,10 +511,27 @@ func contentsApply() error {
 			if _, _, valid := p.CyberGrade(); !valid {
 				return fmt.Errorf("use Basic, Alpha, Beta, Delta, or Used Basic/Alpha/Beta")
 			}
+		} else if contentsGroup == "Bioware" {
+			p.BioQuality = strings.TrimSpace(get(contentsFields[12]))
+			p.BioQuality = p.BioQualityDisplay()
+			if _, _, valid := p.BiowareQualityFactors(); !valid {
+				return fmt.Errorf("quality unavailable for this implant; use Catalog or an applicable Basic, Cultured, Used")
+			}
 		} else {
 			p.Source = get(contentsFields[12])
 		}
-		p.Modifiers = get(contentsFields[13])
+		if contentsGroup == "Bioware" && (p.CatalogID == 4671 || p.CatalogID == 4672) {
+			v := strings.ToLower(strings.TrimSpace(get(contentsFields[13])))
+			if v != "yes" && v != "no" && v != "" {
+				return fmt.Errorf("enter yes or no for adrenal activation")
+			}
+			if v == "yes" && !app.char.Career {
+				return fmt.Errorf("adrenal activation requires career mode")
+			}
+			p.AdrenalActive = v == "yes"
+		} else {
+			p.Modifiers = get(contentsFields[13])
+		}
 		if contentsGroup == "Bioware" {
 			p.BioIndex = nil
 			if strings.TrimSpace(get(contentsFields[14])) != "" {
@@ -478,6 +570,7 @@ func contentsMayDiscard(hwnd uintptr) bool {
 func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 	switch ev {
 	case WM_CREATE:
+		initUIStyle()
 		contentsFields = map[int]uintptr{}
 		contentsLabels = map[int]uintptr{}
 		contentsGroup = "Skills"
@@ -518,7 +611,22 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		}
 		contentCtl(hwnd, "BUTTON", "Raise skill (karma)", WS_TABSTOP, 265, 475, 210, 30, 104)
 		contentCtl(hwnd, "BUTTON", "Learn / raise specialization", WS_TABSTOP, 490, 475, 230, 30, 105)
+		contentCtl(hwnd, "BUTTON", "Construction options…", WS_TABSTOP, 265, 475, 210, 30, 106)
+		contentsFields[200] = hwnd
 		contentsRefresh()
+		return 0
+	case 0x002b:
+		if drawModernButton(hwnd, lp) {
+			return 1
+		}
+	case 0x0133, 0x0134:
+		return styleEditColor(wp)
+	case 0x0138:
+		return styleStatic(wp, lp, lp == contentsFields[15] || lp == contentsFields[10] || lp == contentsFields[14])
+	case 0x0005:
+		if contentsFields[200] == hwnd {
+			layoutContentFields()
+		}
 		return 0
 	case WM_COMMAND:
 		id := int(wp & 0xffff)
@@ -550,6 +658,10 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			}
 		}
 		switch id {
+		case 106:
+			if contentsGroup == "Cyberdeck loadout" {
+				openQuoteEditor(hwnd)
+			}
 		case 104, 105:
 			if contentsGroup == "Attributes" && id == 104 && contentsIndex >= 0 && contentsIndex < len(attrs) {
 				if err := app.char.AdvanceAttribute(attrs[contentsIndex]); err != nil {
@@ -608,7 +720,7 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 				procMessage.Call(hwnd, uintptr(unsafe.Pointer(ptr(err.Error()))), uintptr(unsafe.Pointer(ptr("Character entry"))), MB_ICONWARNING)
 			}
 		case 102:
-			if contentsGroup != "Character" && contentsIndex >= 0 && contentsMayDiscard(hwnd) {
+			if contentsGroup != "Character" && contentsGroup != "Implant installation" && contentsGroup != "Implant network" && contentsIndex >= 0 && contentsMayDiscard(hwnd) {
 				if contentsGroup == "Skills" {
 					app.char.Skills = append(app.char.Skills[:contentsIndex], app.char.Skills[contentsIndex+1:]...)
 				} else {
@@ -631,6 +743,7 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		return 0
 	case WM_DESTROY:
 		contentsWindow = 0
+		contentsFields[200] = 0
 		user32.NewProc("EnableWindow").Call(window, 1)
 		user32.NewProc("SetForegroundWindow").Call(window)
 		return 0

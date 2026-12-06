@@ -42,12 +42,12 @@ func (ch *Character) FormAttribute(name, form string) int {
 	}
 	species := shifterSpeciesTable[ch.Shapeshifter.Species]
 	if !physicalAttribute(name) {
-		return ch.Attributes[name] + species.mental[name]
+		return ch.Attributes[name] + species.mental[name] + ch.bonusAttributePoint(name)
 	}
 	if form == "Animal" {
 		return ch.Shapeshifter.AnimalAttributes[name] + species.animal[name]
 	}
-	return ch.Attributes[name] + species.human[name]
+	return ch.Attributes[name] + species.human[name] + ch.bonusAttributePoint(name)
 }
 func (ch *Character) formLimit(name, form string) int {
 	species := shifterSpeciesTable[ch.Shapeshifter.Species]

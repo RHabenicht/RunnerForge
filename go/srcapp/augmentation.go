@@ -45,6 +45,26 @@ func (p Possession) ChargedEssence() float64 {
 
 func (ch *Character) CyberwareEssence(p Possession) float64 {
 	cost := p.ChargedEssence()
+	if p.torsoAssistedEntry() {
+		if full, ok := p.LimbInstalledEssence(); ok {
+			cost = gradedEssence(p, full)
+		}
+	}
+	if ch.validSingleEye(p) {
+		cost = gradedEssence(p, .1)
+	}
+	if h, ok := ch.sensoryHostFor(p); ok && p.validSensoryAccessory(h) {
+		cost = gradedEssence(p, sensoryBase(p, h.SingleEye))
+		if ch.sensoryExempt(p, h) {
+			cost = 0
+		}
+	}
+	if installed, ok := ch.limbAccessoryCharge(p); ok {
+		cost = installed
+	}
+	if p.naturalTissueCyberware() && ch.NaturalTissueFactor() != 1 {
+		cost = gradedEssence(p, p.EssenceCost*ch.NaturalTissueFactor())
+	}
 	if ch.Ghoul != nil {
 		cost *= 2
 	}
@@ -64,7 +84,7 @@ func (ch *Character) BioIndex() float64 {
 	total := 0.0
 	for _, p := range ch.Bioware {
 		if p.BioIndex != nil {
-			total += *p.BioIndex * float64(p.Count())
+			total += p.ChargedBioIndex()
 		}
 	}
 	return total
@@ -87,14 +107,16 @@ func (ch *Character) AugmentationIssues() []string {
 		}
 	}
 	for _, p := range ch.Bioware {
+		if p.naturalTissueBioware() && ch.NaturalTissueFactor() != 1 {
+			issues = append(issues, "Natural-tissue bioware Bio Index requires review: "+p.Name)
+		}
 		if p.BioIndex == nil {
 			issues = append(issues, "Bio Index not set: "+p.Name)
 		} else if *p.BioIndex < 0 {
 			issues = append(issues, "Negative Bio Index: "+p.Name)
 		}
 	}
-	if ch.BioIndex() > ch.Essence() {
-		issues = append(issues, "Bio Index exceeds Essence; apply the Man & Machine excessive-bioware rules")
-	}
+	issues = append(issues, ch.BiowareQualityIssues()...)
+	issues = append(issues, ch.BiowareCompatibilityIssues()...)
 	return issues
 }

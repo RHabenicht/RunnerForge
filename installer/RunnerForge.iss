@@ -20,6 +20,7 @@ DisableProgramGroupPage=yes
 
 [Files]
 Source: "..\go\RunnerForge.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\DEVELOPMENT_STATUS.txt"; DestDir: "{app}"; Flags: ignoreversion
 

@@ -1,0 +1,19 @@
+# Creation equipment and implant dependencies
+
+Sources: SR3 pp. 60, 270; Man & Machine pp. 19, 22, 28–29, 32–33, 36–40, 45, 62–63. The sourcebooks are not distributed with this project.
+
+## Creation restrictions
+
+Known numeric catalog Availability targets above 8 and device ratings above 6 are creation validation issues, not career restrictions. Checks use catalog identifiers and fields rather than the editable possession name or saved raw source text. Fixed numeric catalog ratings cannot be bypassed by editing the possession rating downward. Device rating coverage includes numeric Rating fields and explicitly identified skillwire, signal booster, pathogenic defense and damage compensator entries; it does not infer a rating from memory capacity, armor values, vehicle statistics, a model name or a quantity. Beta/delta Availability adjustments and conversion of basic bioware to cultured bioware use the M&M modifiers. Intrinsically cultured bioware does not receive the modifier again.
+
+Relative, missing, nonnumeric and inherited Availability values are reported for review on the main summary and export, rather than silently assigned a value of zero. These are advisory to avoid excluding legitimate custom equipment. A numerical breach is a creation review issue under the existing Begin Career gate. Exceptional book-specific rules, GM overrides, legality/permit rules, cyberdeck construction and actual purchase tests/time are not implemented. Catalog values have not all been checked against the books. No new catalog data is implied to be verified by these checks.
+
+## Cybertorso and anatomical dependencies
+
+M&M p.28: a cybertorso halves the additional Essence for Strength/Quickness enhancements above three points. Ordinary individually installed enhancements and existing torso-assisted catalog aliases now use the same base charge and receive one reduction when there is exactly one valid torso purchase. The same equipment capacity, rating, price and grade restrictions apply. The half charge is rounded up to hundredths before grade calculation; invalid/unresolved torso-assisted entries retain the full additional base charge, not the pre-discounted alias charge. The existing purchase-order enhancement surcharge continues to apply. No retroactive refunds, surgical costs or career transaction ledger are created.
+
+Cyber holsters, gyromounts, cyberskates, built-in horns, telescoping limbs and signal boosters require host assignments. Holsters require a limb; gyromounts require a full cyberarm in the supported host model (articulated arm mounting is not implemented); cyberskates require a foot replacement or full/lower cyberleg including a foot; built-in horns require a cyberskull; telescoping requires a full limb or lower arm/leg. Incorrect placements make capacity and installed Essence unresolved. Signal boosters and telescoping limbs use their published ECU and Essence charges. Existing local concealment uses an ECU fallback for devices without a verified concealment modifier. No motion, weapon performance or combat simulation added.
+
+## Additional checks
+
+Tracheal vent needs an air tank; expert chipjack driver needs a chipjack; smartlink accessories need a complete system or processor; router ports need a router and cannot exceed ten per installed router in aggregate. Flex hands conflict with bone lacing. Specific known bioware families cannot be duplicated, including basic/cultured tailored pheromones. Multiple reflex recorders and chemical glands remain outside automatic duplicate checking because they can have different functions. Complete smartlink subsystem wiring, router-by-router grade/port assignment, DNI activation, signal booster link targets, anatomical edge cases, conditional equipment dependencies and individual legal status remain outstanding.

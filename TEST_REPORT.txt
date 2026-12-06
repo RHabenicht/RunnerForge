@@ -72,3 +72,91 @@ KNOWN LIMITATIONS
 - Legacy data unparsed lines and cross-book references need manual review.
 - Previous preview saved JSON compatibility not yet verified.
 - This is a NEW source-based preview, not a modification of the earlier binary (its source was not provided).
+
+2026-11-27 SourceForge continuation (baseline 41ce4ef)
+PASS: python -m unittest discover -s . -p 'test_*.py' (4 tests)
+PASS: go test -count=1 ./...
+PASS: go vet ./...
+PASS: GOOS=windows GOARCH=amd64 go vet ./...
+PASS: CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags='-H windowsgui' ./cmd/nsrcgii
+PASS: GOOS=windows GOARCH=amd64 go test -c ./cmd/nsrcgii
+NOT RUN: native Windows GUI/PDF tests, PowerShell build script, Inno Setup,
+installer launch, installation and uninstallation for this checkpoint.
+SourceForge upload not performed. No additional GitHub writes.
+
+2026-11-27 sensory and compound implant checkpoint (Linux Go 1.23.2):
+PASS go test -count=1 ./... (new sensory, limb cost, DNI catalog regressions)
+PASS go vet ./...
+PASS GOOS=windows GOARCH=amd64 go vet ./...
+PASS Windows x64 GUI build and native-test compilation
+PASS Python unittest discovery (4 tests)
+Native Windows GUI execution and Inno Setup compile/installation: NOT RUN.
+
+2026-11-27 physical augmentation checkpoint (Linux Go 1.23.2):
+PASS Python unittest discovery (4 tests), go test -count=1 ./..., go vet ./...
+PASS Windows amd64 vet, executable build and native Windows test compilation.
+Native execution, Windows installer and SourceForge publication not performed.
+
+Armor and natural-tissue checkpoint, 2026-11-27: PASS — portable Go tests
+(including five-zone armor, facing, grade concealment, limits, HTML export,
+full/partial discounts), Go vet, Windows amd64 cross-vet, GUI cross-build,
+Windows native test binary compilation, four Python tests. No native Windows
+execution or installer build was performed.
+
+Protective and reflex augmentation checkpoint — 2026-11-27:
+PASS: Python importer tests (4), portable Go regression suite, Go vet,
+Windows amd64 cross-vet, Windows GUI cross-build and native test compilation.
+NOT RUN: Windows execution, Inno Setup, installation/uninstallation.
+SourceForge publication not performed; GitHub unchanged.
+Portable Go tests/vet, Python tests, Windows cross-vet, GUI cross-build and native test binary compilation passed. Windows native runtime and Inno Setup not executed.
+
+Biological attributes checkpoint — 2026-11-27
+PASS: Go test ./... (including permanent/temporary attributes, career costs,
+      adrenal JSON round trip, incompatible activation, burden and overflow)
+PASS: Go vet ./...
+PASS: Python unittest discovery (4 tests)
+PASS: Windows amd64 Go vet ./...
+PASS: Windows native UI test binary compilation
+PASS: Windows amd64 GUI executable compilation
+NOT RUN: Native Windows GUI/installer execution and Inno Setup compilation
+
+Initiative profiles checkpoint — 2026-11-27
+PASS: Go portable regression tests, Go vet, Windows amd64 cross-vet,
+Windows GUI executable build, Windows native UI test binary compilation,
+Python catalog tests. Native UI includes initiative editor apply coverage.
+Not run: actual Windows GUI/test execution, Inno Setup installer compilation,
+installation or uninstallation, SourceForge upload.
+
+Equipment eligibility checkpoint — 2026-11-27:
+PASS: Go portable regression suite (including new creation limits, inherited
+Availability review, torso discounts and alias fallback, anatomical restrictions,
+bioware duplicate/dependency cases and HTML review); Go vet; Windows amd64
+cross-vet; GUI executable cross-build; native Windows test binary compilation;
+Python catalog tests (4). No native Windows execution, installer compilation,
+installer acceptance, or SourceForge publication was performed.
+
+Implant network checkpoint — 2026-11-27:
+PASS: Go portable tests (fresh run), individual router and DNI validation,
+smartlink assembly and grade checks, sensory port classification, JSON and HTML
+regressions, Go vet, Windows amd64 cross-vet, Windows GUI executable and native
+Windows test binary compilation, Python catalog tests (4).
+NOT RUN: native Windows execution, installer compilation or acceptance,
+SourceForge publication.
+
+Equipment legality / DNI adaptation checkpoint — 2026-11-27:
+PASS: Go portable regression suite, legality parsing and permit estimates,
+catalog corrections, paid DNI adaptation pricing and persistence, HTML review,
+Go vet, Windows amd64 cross-vet, Windows GUI executable cross-build,
+native Windows test binary compilation, Python catalog tests (4).
+NOT RUN: native Windows execution, installer compilation or acceptance,
+SourceForge publication.
+
+Cyberdeck loadout checkpoint — 2026-11-27:
+PASS: Go portable regression tests (stock and custom validation, persona/Response
+limits, memory and Detection Factor, profile synchronization, persistence,
+HTML and input parsing); Go vet; Windows amd64 cross-vet; Windows GUI executable
+cross-build; Windows native test binary compilation; Python catalog tests (4).
+NOT RUN: native Windows GUI or test execution, installer compilation/acceptance,
+SourceForge publication. No new native UI runtime test was added.
+
+2026-12-03 — Modern native theme: portable Go tests and Python catalog tests passed; Go vet and Windows cross-vet passed; x64 application and native regression test executable compiled; exact PE manifest resource verified in both. Native execution and installer operation not tested.

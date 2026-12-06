@@ -22,7 +22,7 @@ func TestNativePDFExport(t *testing.T) {
 	if err := os.WriteFile(target, []byte("stale file"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	if err := pdfFromHTML(ch, target); err != nil {
+	if err := ch.SavePDF(target); err != nil {
 		t.Fatal(err)
 	}
 	data, err := os.ReadFile(target)

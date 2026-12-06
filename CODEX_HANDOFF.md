@@ -1,6 +1,12 @@
 # RunnerForge — Codex handoff
 
-Prepared November 13, 2026. Repository: https://github.com/RHabenicht/RunnerForge (private).
+Updated November 27, 2026. Development repository: https://sourceforge.net/p/runnerforge/code/.
+
+Clone from https://git.code.sf.net/p/runnerforge/code. Publish development changes
+to SourceForge. GitHub links below are historical test evidence, not the current
+development destination. The custom-race editor now offers explicit Priority
+A–E or Build Points only; see docs/CUSTOM_RACE_PRIORITY.md. Existing Windows
+downloads predate this source update.
 
 ## Start here
 
@@ -16,7 +22,7 @@ The latest tested implementation commit is `95460acaa89bc5ed8df46cdb724c66c83a90
 - Custom races with editable costs, modifiers and traits; import/export reusable definitions.
 - The user has a recalculated metahuman-variant spreadsheet to import when located. It has NOT yet been imported. Do not assert that it does not exist.
 - Use supplied sourcebooks. Preserve source/page references. Replace obsolete rules when a newer applicable source supersedes them; Rigger 3 Revised supersedes Rigger 2.
-- Test the work yourself. Keep GitHub current. Do not request routine confirmations already covered by these instructions.
+- Test the work yourself. Keep SourceForge current. Do not request routine confirmations already covered by these instructions.
 
 ## Current implementation
 
@@ -113,4 +119,4 @@ The bullets below retain the earlier research leads. Starting ghoul and shapeshi
 
 ## Previous environment details
 
-The prior working copy was `/workspace/scratch/b58601a50dbd/nsrcg` and was not a git checkout. GitHub commits were created through the connector. A downloaded Go compiler was at `/workspace/scratch/b58601a50dbd/toolchain/go/bin/go`. These paths are session-specific; do not assume they exist in a new Codex environment. The authoritative durable code is on GitHub.
+The prior working copy was `/workspace/scratch/b58601a50dbd/nsrcg` and was not a git checkout. Historical GitHub commits were created through the connector. A downloaded Go compiler was at `/workspace/scratch/b58601a50dbd/toolchain/go/bin/go`. These paths are session-specific; do not assume they exist in a new Codex environment. The authoritative development code is now on SourceForge.

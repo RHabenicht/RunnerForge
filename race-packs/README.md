@@ -1,5 +1,7 @@
 # Optional custom races
 
+The custom-race editor offers Priority A–E or Build Points only. A Priority-capable race keeps the current creation method; a BP-only race selects Build Points. The editor leaves existing Priority assignments for the player to resolve using validation. Exports and character saves retain the selected cost. See [custom race Priority costs](../docs/CUSTOM_RACE_PRIORITY.md).
+
 NightLife-Rebuilt-Races.dat contains 16 user-defined races. It is JSON in a separate .dat file, not the original NSRCG DAT syntax. It is not embedded in the default race list and never replaces published races.
 
 In RunnerForge, click **Load race…**, open **NightLife-Rebuilt-Races.dat** from the installed **race-packs** folder, then select a **(NightLife)** race in the Race list. Loading makes all 16 available for the current session. Load the pack again after restarting to browse the full list. A saved character embeds its selected definition and can be reopened without the pack.

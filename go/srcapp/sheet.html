@@ -5,25 +5,45 @@
 {{with .GhoulDescription}}<p>{{.}}</p>{{end}}
 {{with .ShapeshifterDescription}}<p>{{.}}</p><p>{{$.ShapeFormSummary}}</p>{{end}}
 {{with .RealName}}<p>Real name: {{.}}</p>{{end}}{{with .RacialTraits}}<p>Racial traits: {{.}}</p>{{end}}
-<div class="col"><section><h2>Attributes</h2><table><thead><tr><th>Attribute</th><th>Rating</th></tr></thead><tbody>{{range .AttributesList}}<tr><td>{{.Key}}</td><td>{{.Value}}</td></tr>{{end}}</tbody></table></section>
-<section><h2>Derived values</h2><table><tr><td>Reaction</td><td>{{.Reaction}}</td></tr><tr><td>Initiative</td><td>{{.Reaction}} + {{.InitiativeDice}}D6</td></tr><tr><td>Bio Index</td><td>{{.BioIndex}}</td></tr><tr><td>Essence</td><td>{{.Essence}}</td></tr><tr><td>Magic</td><td>{{.Magic}}</td></tr><tr><td>Combat Pool</td><td>{{.CombatPool}}</td></tr><tr><td>Spell Pool</td><td>{{.SpellPool}}</td></tr><tr><td>Karma</td><td>{{.Karma}}</td></tr><tr><td>Karma Pool</td><td>{{.KarmaPool}}</td></tr></table></section></div>
+<div class="col"><section><h2>Attributes</h2><table><thead><tr><th>Attribute</th><th>Natural rating (incl. permanent bioware)</th></tr></thead><tbody>{{range .AttributesList}}<tr><td>{{.Key}}</td><td>{{.Value}}</td></tr>{{end}}</tbody></table></section>
+<section><h2>Derived values</h2><table><tr><td>Reaction</td><td>{{.Reaction}}</td></tr><tr><td>Initiative</td><td>{{.Reaction}} + {{.InitiativeDice}}D6</td></tr><tr><td>Bio Index</td><td>{{.BioIndex}}</td></tr><tr><td>Essence Index</td><td>{{.EssenceIndex}}</td></tr><tr><td>Essence</td><td>{{.Essence}}</td></tr><tr><td>Magic</td><td>{{.Magic}}</td></tr><tr><td>Combat Pool</td><td>{{.CombatPool}}</td></tr><tr><td>Spell Pool</td><td>{{.SpellPool}}</td></tr><tr><td>Karma</td><td>{{.Karma}}</td></tr><tr><td>Karma Pool</td><td>{{.KarmaPool}}</td></tr></table></section></div>
 <h2>Character creation</h2><table>{{range .Priorities}}<tr><th>{{.Key}}</th><td>{{.Value}}</td></tr>{{end}}</table>
 <p>Known resource spending: ¥{{.Resources.Spent}} of ¥{{.ResourceBudget}}.</p>
 <p>Active skill points: {{.Allocation.Active}}. Knowledge: {{.Allocation.Knowledge}} / {{.Allocation.KnowledgeBudget}}. Languages: {{.Allocation.Language}} / {{.Allocation.LanguageBudget}}. Excess Language costs use Knowledge points.</p>
 <p>Spell Points: {{.MagicAllocation.SpellSpent}} / {{.MagicAllocation.SpellBudget}}. Power Points: {{.MagicAllocation.PowerSpent}} / {{.Magic}}.</p>
 <h2>Skills</h2><table><thead><tr><th>Skill</th><th>Category</th><th>Base</th><th>Specialization</th><th>Read/write</th></tr></thead><tbody>{{range .SortedSkills}}<tr><td>{{.Name}}</td><td>{{.Class}}</td><td>{{.Rating}}</td><td>{{.SpecializationText}}</td><td>{{if eq .Class "Language"}}{{.ReadWriteRating}}{{end}}</td></tr>{{end}}</tbody></table>
 {{range .Sections}}{{$section := .Name}}{{if .Items}}<h2>{{.Name}}</h2><table><thead><tr><th>Entry</th><th>Rating / Force</th><th>Quantity</th><th>Unit price</th><th>Source</th></tr></thead><tbody>{{range .Items}}
-<tr><td>{{.Name}}</td><td>{{if .Rating}}{{.Rating}}{{end}}</td><td>{{.Count}}</td><td>{{if ne .UnitCost nil}}¥{{.ChargedUnitCost}}{{else}}—{{end}}</td><td>{{.Source}}</td></tr>
-{{if or .Notes .Modifiers .EssenceCost .PointCost .BioIndex .Grade}}<tr><td colspan="5" class="notes details">{{with .Grade}}Grade: {{.}}
-{{end}}{{if ne .BioIndex nil}}Bio Index: {{.BioIndex}}
+<tr><td>{{.Name}}</td><td>{{if .Rating}}{{.Rating}}{{end}}</td><td>{{.Count}}</td><td>{{if ne .UnitCost nil}}¥{{if eq $section "Cyberware"}}{{$.CyberwareUnitCost .}}{{else if eq $section "Bioware"}}{{$.BiowareUnitCost .}}{{else}}{{.ChargedUnitCost}}{{end}}{{else}}—{{end}}</td><td>{{.Source}}</td></tr>
+{{if or .Notes .Modifiers .EssenceCost .PointCost .BioIndex .Grade .BioQuality .InstallID .InstalledIn .SingleEye .EssenceFree .LimbPosition .ArmorFacing}}<tr><td colspan="5" class="notes details">{{with .Grade}}Grade: {{.}}
+{{end}}{{with .BioQualityDisplay}}Bioware quality: {{.}}
+{{end}}{{if ne .BioIndex nil}}Bio Index: {{.ChargedBioIndex}} (total; base per unit {{.BioIndex}})
 {{end}}{{if ne .PointCost nil}}Point cost: {{.PointCost}}
-{{end}}{{if .EssenceCost}}Essence cost: {{if eq $section "Cyberware"}}{{$.CyberwareEssence .}}{{else}}{{.ChargedEssence}}{{end}}
+{{end}}{{if or .EssenceCost .InstalledIn .SingleEye}}Essence cost: {{if eq $section "Cyberware"}}{{$.CyberwareEssence .}}{{else}}{{.ChargedEssence}}{{end}}
+{{end}}{{with .InstallID}}Implant ID: {{.}}
+{{end}}{{with .InstalledIn}}Installed in: {{.}}
+{{end}}{{with .LimbPosition}}Limb position: {{.}}
+{{end}}{{if .SingleEye}}Single cybereye configuration
+{{end}}{{with .ArmorFacing}}Torso armor facing: {{.}}
+{{end}}{{if .EssenceFree}}Selected for free Essence allowance (subject to validation)
 {{end}}{{with .Modifiers}}Modifiers: {{.}}
 {{end}}{{.Notes}}</td></tr>{{end}}
 {{with .Raw}}<tr><td colspan="5" class="details">Stored source details: {{.}}</td></tr>{{end}}
 {{end}}</tbody></table>{{end}}{{end}}
+{{with .PhysicalAugmentationSummary}}<h2>Physical augmentation</h2><p>{{.}}</p><table><tr><th>Position</th><th>Limb</th><th>Strength</th><th>Quickness</th></tr>{{range $.PhysicalAugmentation.Limbs}}<tr><td>{{.Position}}</td><td>{{.Name}}{{if .Provisional}} (provisional){{end}}</td><td>{{.Strength}}</td><td>{{.Quickness}}</td></tr>{{end}}</table>{{end}}
+{{with .ProtectiveAugmentationSummary}}<h2>Protective augmentation</h2><p>{{.}}</p>{{end}}
+{{with .BiologicalAugmentationSummary}}<h2>Biological augmentation</h2><p>{{.}}</p>{{end}}
+{{with .BiowareBurdenSummary}}<h2>Bioware burden</h2><p>{{.}}</p>{{end}}
+{{with .ImplantNetworkSummary}}<h2>Implant network</h2><p>{{.}}</p>{{end}}
+{{with .DeckLoadoutSummary}}<h2>Cyberdeck loadout</h2><p>{{.}}</p><table><tr><th>Utility</th><th>Rating</th><th>Mp</th><th>State</th></tr>{{range $.DeckLoadout.Utilities}}<tr><td>{{.Name}}</td><td>{{.Rating}}</td><td>{{.MP}}</td><td>{{if .Active}}Active{{else}}Stored{{end}}</td></tr>{{end}}</table>{{end}}
+{{with .InitiativeModesSummary}}<h2>Initiative profiles</h2><p>{{.}}</p>{{end}}
+{{with .ReflexAugmentationSummary}}<h2>Reflex augmentation</h2><p>{{.}}</p>{{end}}
+{{with .LimbArmorSummary}}<h2>Cyberlimb plating and concealability</h2><p>{{.}}</p><table><tr><th>Host</th><th>Location</th><th>Ballistic</th><th>Impact</th><th>Ablative points</th><th>Concealability (inactive)</th></tr>{{range $.LimbArmor.Rows}}<tr><td>{{.Host}}</td><td>{{.Position}}{{if .Provisional}} (provisional){{end}}</td><td>{{.Ballistic}}</td><td>{{.Impact}}</td><td>{{.Ablative}}</td><td>{{if .Synthetic}}{{.Concealability}}{{if .ConcealmentProvisional}} (partial){{end}}{{else}}Obvious{{end}}</td></tr>{{end}}</table>{{end}}
+{{with .ImplantCapacities}}<h2>Cyberlimb capacity</h2><table><tr><th>Host ID</th><th>Implant</th><th>Used ECU</th><th>Available ECU</th></tr>{{range .}}<tr><td>{{.ID}}</td><td>{{.Name}}</td><td>{{.Used}}{{if .Unresolved}} (unresolved){{end}}</td><td>{{.Capacity}}</td></tr>{{end}}</table>{{end}}
+{{with .SensoryCapacities}}<h2>Sensory implant allowances</h2><table><tr><th>Host</th><th>Selected free Essence</th><th>Allowance</th><th>Total accessory Essence</th><th>Limit</th></tr>{{range .}}<tr><td>{{.ID}}</td><td>{{.Exempt}}{{if .Unresolved}} (invalid; charged){{end}}</td><td>{{.Allowance}}</td><td>{{.Total}}</td><td>{{if .Limit}}{{.Limit}}{{else}}—{{end}}</td></tr>{{end}}</table>{{end}}
 <h2>Advancement record</h2><table>{{range .Advancements}}<tr><td>{{.Kind}}: {{.Name}}</td><td>{{.From}} → {{.To}}</td><td>{{.Karma}} karma</td></tr>{{end}}</table>
 <h2>Notes</h2><p class="notes">{{.Notes}}</p>
 {{with .LegacyWarnings}}<h2>Import review</h2><ul>{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+{{with .EquipmentLegalityReview}}<h2>Equipment legality review — Seattle/UCAS</h2><p>Catalog codes require source and jurisdiction review. Permit estimates use the recorded effective item price and quantity, not a purchase or authorization. A valid SIN and authority approval are required.</p><table><tr><th>Item</th><th>Quantity</th><th>Code / classification</th><th>Permit status</th><th>Possess / possess and transport (estimated)</th></tr>{{range .}}<tr><td>{{.Name}} ({{.Group}})</td><td>{{.Quantity}}</td><td>{{.Code}} — {{.Classification}}</td><td>{{.Permit}}</td><td>{{if .HasEstimate}}¥{{.PossessionFee}} / ¥{{.TransportFee}}{{else}}—{{end}}</td></tr>{{end}}</table>{{end}}
+{{with .EquipmentAvailabilityReview}}<h2>Equipment availability review (advisory)</h2><ul>{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
 {{with .Issues}}<h2>Validation review</h2><ul>{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
 <p><small>Creation checks cover supported calculations. Reference text and imported values may need review against the SR3 books.</small></p></body></html>

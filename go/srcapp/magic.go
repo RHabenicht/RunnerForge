@@ -86,8 +86,12 @@ func (ch *Character) MagicAllocation() MagicAllocation {
 func (ch *Character) EdgeFlawPoints() (float64, []string) {
 	var edges, flaws float64
 	edgeCount, flawCount := 0, 0
+	bonusAttributeEdges := 0
 	var issues []string
 	for _, entry := range ch.EdgesFlaws {
+		if entry.CatalogID >= 7410 && entry.CatalogID <= 7415 {
+			bonusAttributeEdges += entry.Count()
+		}
 		if entry.PointCost == nil {
 			issues = append(issues, "Build Point cost not set: "+entry.Name)
 			continue
@@ -106,6 +110,9 @@ func (ch *Character) EdgeFlawPoints() (float64, []string) {
 	}
 	if edgeCount > 5 || flawCount > 5 {
 		issues = append(issues, "Starting characters may have at most five Edges and five Flaws")
+	}
+	if bonusAttributeEdges > 1 {
+		issues = append(issues, "Bonus Attribute Point may be selected only once per character")
 	}
 	if edges > 6 {
 		issues = append(issues, "Edges exceed the recommended 6-point limit")

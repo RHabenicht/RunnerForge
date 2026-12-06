@@ -7,21 +7,253 @@ import "unsafe"
 type rectangle struct{ Left, Top, Right, Bottom int32 }
 
 func workArea() rectangle {
-	r := rectangle{0, 0, 1025, 800}
+	r := rectangle{0, 0, 1200, 800}
 	user32.NewProc("SystemParametersInfoW").Call(0x0030, 0, uintptr(unsafe.Pointer(&r)), 0)
 	return r
 }
-func resizeMain(width, height int) {
-	if width < 1 || height < 1 {
-		return
-	}
-	// Top controls remain at their readable size; lower panels grow with the window.
-	left := max(250, width*62/100-20)
-	rightX := left + 40
-	panelHeight := max(50, height-378)
-	move := user32.NewProc("MoveWindow")
-	move.Call(app.controls[ID_RESULTS], 20, 358, uintptr(left), uintptr(panelHeight), 1)
-	move.Call(app.controls[ID_SUMMARY], uintptr(rightX), 358, uintptr(max(100, width-rightX-20)), uintptr(panelHeight), 1)
-}
 
 type minMaxInfo struct{ Reserved, MaxSize, MaxPosition, MinTrackSize, MaxTrackSize point }
+
+const (
+	ID_SETUP_PAGE         = 113
+	ID_CATALOG_PAGE       = 114
+	ID_BRAND              = 300
+	ID_SUBTITLE           = 301
+	ID_PAGE_TITLE         = 302
+	ID_SUMMARY_TITLE      = 303
+	ID_NAME_LABEL         = 310
+	ID_RACE_LABEL         = 311
+	ID_METHOD_LABEL       = 312
+	ID_BUDGET_LABEL       = 313
+	ID_MAGIC_LABEL        = 314
+	ID_RESOURCES_LABEL    = 315
+	ID_PRIORITY_LABEL     = 320
+	ID_ATTR_LABEL         = 330
+	ID_ATTR_TITLE         = 336
+	ID_SKILL_LABEL        = 337
+	ID_SKILL_RATING_LABEL = 338
+	ID_STATUS             = 340
+	ID_SEARCH_LABEL       = 341
+	ID_CATEGORY_LABEL     = 342
+	ID_RESULT_LABEL       = 343
+	ID_FUNDS_LABEL        = 344
+	ID_FUNDS_VALUE        = 345
+	ID_ESSENCE_LABEL      = 346
+	ID_ESSENCE_VALUE      = 347
+)
+
+var currentPage int
+var uiFonts [4]uintptr
+var uiBackground uintptr
+var uiWhite uintptr
+
+func makeUIFont(size, weight int) uintptr {
+	f, _, _ := gdi32.NewProc("CreateFontW").Call(uintptr(int32(-size)), 0, 0, 0, uintptr(weight), 0, 0, 0, 1, 0, 0, 5, 0, uintptr(unsafe.Pointer(ptr("Segoe UI"))))
+	return f
+}
+func initUIStyle() {
+	if uiFonts[0] != 0 {
+		return
+	}
+	configureContrast()
+	uiFonts = [4]uintptr{makeUIFont(15, 400), makeUIFont(20, 600), makeUIFont(27, 700), makeUIFont(23, 600)}
+	uiBackground = solid(canvasColor)
+	uiWhite = solid(surfaceColor)
+	uiHeaderBrush = solid(headerColor)
+}
+func setUIFont(hwnd uintptr, level int) {
+	f := uiFonts[level]
+	if f == 0 {
+		f, _, _ = procStock.Call(17)
+	}
+	send(hwnd, WM_SETFONT, f, 1)
+}
+func styleStatic(dc, child uintptr, summary bool) uintptr {
+	color := inkColor
+	brush := uiBackground
+	bg := canvasColor
+	if summary {
+		brush = uiWhite
+		bg = surfaceColor
+		color = inkColor
+	}
+	gdi32.NewProc("SetTextColor").Call(dc, color)
+	gdi32.NewProc("SetBkColor").Call(dc, bg)
+	return brush
+}
+func place(hwnd uintptr, r uiRect) {
+	if hwnd != 0 {
+		user32.NewProc("MoveWindow").Call(hwnd, uintptr(r.x), uintptr(r.y), uintptr(max(1, r.w)), uintptr(max(1, r.h)), 1)
+	}
+}
+func mainPlace(id, x, y, w, h int) { place(app.controls[id], uiRect{x, y, w, h}) }
+func mainVisible(id int, visible bool) {
+	s := uintptr(0)
+	if visible {
+		s = SW_SHOW
+	}
+	procShow.Call(app.controls[id], s)
+}
+func refreshMainPage() {
+	if app == nil || app.controls[ID_PAGE_TITLE] == 0 {
+		return
+	}
+	setup := currentPage == 0
+	for _, id := range []int{ID_NAME, ID_RACE, ID_NAME_LABEL, ID_RACE_LABEL, ID_METHOD, ID_METHOD_LABEL, ID_BP_MAGIC, ID_MAGIC_LABEL, ID_ATTR_TITLE, ID_SKILL_LABEL, ID_SKILLNAME, ID_SKILL_RATING_LABEL, ID_SKILLRATING, ID_SKILL, ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE} {
+		mainVisible(id, setup)
+	}
+	bp := comboVal(ID_METHOD) == "Build Points"
+	for i := range pri {
+		mainVisible(ID_PRIORITY+i, setup && !bp)
+		mainVisible(ID_PRIORITY_LABEL+i, setup && !bp)
+	}
+	for _, id := range []int{ID_BP_BUDGET, ID_BP_RESOURCES, ID_BUDGET_LABEL, ID_RESOURCES_LABEL} {
+		mainVisible(id, setup && bp)
+	}
+	for i := range attrs {
+		mainVisible(ID_ATTR+i, setup)
+		mainVisible(ID_ATTR_LABEL+i, setup)
+	}
+	for _, id := range []int{ID_SEARCHTEXT, ID_KIND, ID_SEARCH, ID_ADD, ID_RESULTS, ID_SEARCH_LABEL, ID_CATEGORY_LABEL, ID_RESULT_LABEL} {
+		mainVisible(id, !setup)
+	}
+	if setup {
+		set(app.controls[ID_PAGE_TITLE], "Character setup")
+	} else {
+		set(app.controls[ID_PAGE_TITLE], "Equipment and reference catalog")
+	}
+	enable := user32.NewProc("EnableWindow")
+	for i, id := range []int{ID_SETUP_PAGE, ID_CATALOG_PAGE} {
+		v := uintptr(1)
+		if i == currentPage {
+			v = 0
+		}
+		enable.Call(app.controls[id], v)
+	}
+}
+func resizeMain(width, height int) {
+	if app == nil || width < 1 || height < 1 {
+		return
+	}
+	g := workspaceBounds(width, height)
+	x, w := g.left.x, g.left.w
+	rx, rw := g.right.x, g.right.w
+	mainPlace(ID_BRAND, 24, 5, 260, 32)
+	mainPlace(ID_SUBTITLE, 24, 38, 260, 20)
+	for i, r := range fileToolbarBounds(width) {
+		mainPlace([]int{ID_NEW, ID_OPEN, ID_SAVE, ID_IMPORT, ID_HTML, ID_PDF}[i], r.x, r.y, r.w, r.h)
+	}
+
+	mainPlace(ID_SETUP_PAGE, 24, 78, 160, 34)
+	mainPlace(ID_CATALOG_PAGE, 194, 78, 140, 34)
+	mainPlace(ID_REMOVE, 344, 78, 166, 34)
+	mainPlace(ID_PAGE_TITLE, x, 132, w, 28)
+	mainPlace(ID_SUMMARY_TITLE, rx, 132, rw, 28)
+	metrics := splitRow(rx, 170, rw, 2, 10, 22)
+	mainPlace(ID_FUNDS_LABEL, metrics[0].x, 170, metrics[0].w, 20)
+	mainPlace(ID_FUNDS_VALUE, metrics[0].x, 192, metrics[0].w, 29)
+	mainPlace(ID_ESSENCE_LABEL, metrics[1].x, 170, metrics[1].w, 20)
+	mainPlace(ID_ESSENCE_VALUE, metrics[1].x, 192, metrics[1].w, 29)
+	mainPlace(ID_SUMMARY, rx, 230, rw, max(60, g.bottom-230))
+	mainPlace(ID_STATUS, 24, height-31, width-48, 22)
+	nameW := w * 58 / 100
+	mainPlace(ID_NAME_LABEL, x, 166, nameW, 20)
+	mainPlace(ID_NAME, x, 188, nameW-10, 27)
+	mainPlace(ID_RACE_LABEL, x+nameW, 166, w-nameW, 20)
+	mainPlace(ID_RACE, x+nameW, 188, w-nameW, 260)
+	mainPlace(ID_METHOD_LABEL, x, 228, 117, 20)
+	mainPlace(ID_METHOD, x+120, 224, 130, 120)
+	mainPlace(ID_MAGIC_LABEL, x+260, 228, 45, 20)
+	mainPlace(ID_BP_MAGIC, x+305, 224, w-305, 160)
+	for i, r := range splitRow(x, 262, w, 5, 10, 22) {
+		mainPlace(ID_PRIORITY_LABEL+i, r.x, r.y, r.w, 20)
+		mainPlace(ID_PRIORITY+i, r.x, r.y+22, r.w, 145)
+	}
+	for i, r := range splitRow(x, 262, w, 2, 10, 22) {
+		mainPlace([]int{ID_BUDGET_LABEL, ID_RESOURCES_LABEL}[i], r.x, r.y, r.w, 20)
+		hh := 190
+		if i == 0 {
+			hh = 27
+		}
+		mainPlace([]int{ID_BP_BUDGET, ID_BP_RESOURCES}[i], r.x, r.y+22, r.w, hh)
+	}
+	mainPlace(ID_ATTR_TITLE, x, 326, w, 23)
+	for i, r := range splitRow(x, 354, w, 6, 10, 22) {
+		mainPlace(ID_ATTR_LABEL+i, r.x, r.y, r.w, 20)
+		mainPlace(ID_ATTR+i, r.x, r.y+21, r.w, 27)
+	}
+	mainPlace(ID_SKILL_LABEL, x, 413, w-195, 20)
+	mainPlace(ID_SKILLNAME, x, 434, w-195, 27)
+	mainPlace(ID_SKILL_RATING_LABEL, x+w-185, 413, 65, 20)
+	mainPlace(ID_SKILLRATING, x+w-185, 434, 65, 27)
+	mainPlace(ID_SKILL, x+w-110, 431, 110, 32)
+	for i, r := range splitRow(x, 476, w, 3, 8, 30) {
+		mainPlace([]int{ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE}[i], r.x, r.y, r.w, r.h)
+	}
+	sw := w - 190
+	mainPlace(ID_SEARCH_LABEL, x, 168, sw, 20)
+	mainPlace(ID_SEARCHTEXT, x, 190, sw, 27)
+	mainPlace(ID_CATEGORY_LABEL, x+sw+10, 168, 180, 20)
+	mainPlace(ID_KIND, x+sw+10, 190, 180, 240)
+	mainPlace(ID_SEARCH, x, 226, 110, 30)
+	mainPlace(ID_RESULT_LABEL, x+120, 232, w-120, 20)
+	mainPlace(ID_RESULTS, x, 266, w, max(50, g.bottom-310))
+	mainPlace(ID_ADD, x, g.bottom-34, w, 34)
+}
+func layoutCurrentWindow() {
+	var r rectangle
+	user32.NewProc("GetClientRect").Call(window, uintptr(unsafe.Pointer(&r)))
+	resizeMain(int(r.Right), int(r.Bottom))
+}
+
+// Record editor retains its existing control IDs and application semantics.
+func layoutContentFields() {
+	hwnd := contentsFields[200]
+	if hwnd == 0 {
+		return
+	}
+	var r rectangle
+	user32.NewProc("GetClientRect").Call(hwnd, uintptr(unsafe.Pointer(&r)))
+	w, h := int(r.Right), int(r.Bottom)
+	if w < 1 || h < 1 {
+		return
+	}
+	x := max(245, w*28/100)
+	right := w - x - 24
+	left := x - 36
+	place(contentsFields[1], uiRect{18, 18, left, 300})
+	place(contentsFields[2], uiRect{18, 62, left, max(80, h-126)})
+	// Responsive vertical spacing for all record types, with extra space for deck quotes.
+	bottom := h - 56
+	stride := min(58, max(40, (bottom-170)/6))
+	for id := 10; id <= 14; id++ {
+		y := 18 + (id-10)*stride
+		place(contentsLabels[id], uiRect{x, y, right, 21})
+		place(contentsFields[id], uiRect{x, y + 22, right, 26})
+	}
+	y := 18 + 5*stride
+	notesH := max(52, bottom-y-138)
+	place(contentsLabels[15], uiRect{x, y, right, 20})
+	place(contentsFields[15], uiRect{x, y + 22, right, notesH})
+	rowY := y + 22 + notesH + 10
+	if contentsGroup == "Cyberdeck loadout" {
+		place(contentsLabels[16], uiRect{x, rowY, right, 20})
+		place(contentsFields[16], uiRect{x, rowY + 21, 100, 26})
+		place(contentsFields[106], uiRect{x + 112, rowY + 18, right - 112, 30})
+		rowY += 50
+		place(contentsLabels[17], uiRect{x, rowY, right, 20})
+		place(contentsFields[17], uiRect{x, rowY + 21, right, 26})
+	} else {
+		for i, field := range splitRow(x, rowY, right, 2, 12, 26) {
+			id := 16 + i
+			place(contentsLabels[id], uiRect{field.x, field.y, field.w, 20})
+			place(contentsFields[id], uiRect{field.x, field.y + 21, field.w, 26})
+		}
+	}
+	for i, field := range splitRow(x, bottom-32, right, 2, 12, 28) {
+		place(contentsFields[104+i], field)
+	}
+	for i, field := range splitRow(18, h-44, w-36, 4, 10, 32) {
+		place(contentsFields[100+i], field)
+	}
+}

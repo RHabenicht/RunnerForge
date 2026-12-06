@@ -1,0 +1,11 @@
+# Equipment legality and DNI adaptation
+
+Rules: SR3 pp. 273–274 (Seattle/UCAS legality and permits); Man & Machine pp. 36, 38–39 (DNI and verified implant legality entries).
+
+The equipment review recognizes explicit Legal, numeric restriction codes, optional P designation and the published category letters. Legacy catalog fields LegalCode, Legality and Legal are supported; absent, conflicting, dependent or malformed values remain unverified. Four individually checked catalog entries are corrected in the catalog loader without changing stable IDs: cyberarm gyromount 4P-R, cyberskates (both versions) Legal, DNI 5P-Q. The rest of the catalog is not represented as individually source-verified.
+
+The character summary counts restricted, permit-designated and unverified units. HTML character sheets list the affected items and their recorded codes, classifications and permit fee estimates; the existing Windows PDF pathway uses that HTML. Estimates use the effective recorded unit purchase price multiplied by quantity, at 5% for possession and 10% for possession and transport, rounded up to whole nuyen. They are advisory, are not charged to resource budgets and do not authorize possession. A valid SIN, jurisdiction and authority approval remain GM-controlled. No permit is assumed for a missing code. Criminal penalties and permit grants are not simulated.
+
+The Implant network editor now offers explicit paid DNI adaptation. Select this only for a device requiring adaptation; the device's existing calculated purchase price is multiplied by 1.5, with no additional Essence cost. The separate DNI implant retains its own Essence and purchase cost. Quantities must be split into individual units; complete replacement hosts and network components cannot use this toggle. Already adapted devices must not receive the option. Custom eligibility and original factory adaptation status are still GM review; a network connection alone never adds the fee. The option persists in JSON and is reported in the network summary and exports.
+
+Tests cover parsing and malformed codes, corrected catalog entries, fee estimates and resource separation, HTML reporting, grade-adjusted DNI pricing, invalid grouped/host adaptation and JSON round trips. No native Windows execution or SourceForge publication was performed.

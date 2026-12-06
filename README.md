@@ -1,25 +1,21 @@
 # RunnerForge
 
-## Project platforms
-
-RunnerForge is maintained on both **[GitHub](https://github.com/RHabenicht/RunnerForge)** and **[SourceForge](https://sourceforge.net/projects/runnerforge/)**.
-
-The legacy NSRCG II project is discontinued. RunnerForge is a independent redevelopment. New public builds are planned for both platforms after final assembly, testing and release-content review.
-
 Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.0 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt.
 
 ## NSRCG (New Shadowrun 3 Character Generator) – Community Update
 
-RunnerForge is a standalone redevelopment of the classic NSRCG character creation and management utility for Shadowrun Third Edition, maintained by **NightLife (RHabenicht)**. It is an independent Go-based application, not a claim of ownership of the original Visual Basic program or its data.
+RunnerForge is a standalone community redevelopment of the classic NSRCG character creation and management utility for Shadowrun Third Edition, maintained by **NightLife (RHabenicht)**. It is an independent Go-based application, not a claim of ownership of the original Visual Basic program or its data.
 
 ### What's new in RunnerForge
 
-- Modern native Windows application and per-user installer, with optional desktop shortcut and preservation of user-created saves on uninstall.
+- Native Windows application and per-user installer, with optional desktop shortcut and preservation of user-created saves on uninstall.
 - Priority and adjustable Build Point creation, standard metatypes, 14 Companion metavariants, and an optional external NightLife pack containing all 16 rebuilt races (see [race-pack documentation](race-packs/README.md)).
-- Custom race editor, reusable/importable/exportable race definitions, attribute modifiers and editable point costs.
+- Custom race editor, reusable/importable/exportable race definitions, attribute modifiers, editable point costs and editable Priority A–E race costs.
 - Starting ghoul transformation and seven shapeshifter species with separate physical forms, recorded GM decisions and advancement.
 - Active, Knowledge and Language skill accounting; specializations, literacy, optional Knowledge points, Spell Points and Edge/Flaw accounting.
 - Cyberware grade price and Essence calculations, Bio Index and starting Magic calculations.
+- Individual cyberlimb capacity, grade-dependent space and installed equipment assignments, with capacity and grade validation.
+- Individual full-limb Strength and Quickness, averaged melee Strength and Quickness, paired-limb Body bonuses and coordination penalties, with natural creation/advancement attributes preserved.
 - Editable possessions, equipment quantities and prices, contacts and prepaid lifestyles; unresolved prices are flagged.
 - Career snapshots, karma accounting and stepwise skill, specialization and attribute advancement with purchase history.
 - Legacy character import with retained source records, JSON saves and HTML/PDF character-sheet exports.
@@ -29,17 +25,29 @@ RunnerForge is a standalone redevelopment of the classic NSRCG character creatio
 
 Original RunnerForge code, scripts, original documentation and independently authored modifications owned by NightLife (RHabenicht) are made available under the [MIT License](LICENSE). The grant covers only material for which the project maintainer holds the necessary rights. It does not relicense legacy NSRCG material, third-party code, catalog records derived from third-party materials, artwork, trademarks or Shadowrun publications. Existing third-party license and attribution requirements remain in force.
 
-The original NSRCG was developed by **McMackie**, building on earlier work by **Paolo Marcucci**, with contributions from numerous community members. Their rights and credits are retained. The [historical NSRCG site](https://nsrcg.neocities.org/) documents the original credits and conditions for obtaining and distributing its source code. The original executables, Visual Basic components, base DAT files and other legacy material are not granted an MIT license by this project.
+The original NSRCG was developed by **McMackie**, building on earlier work by **Paolo Marcucci**, with contributions from numerous community members. Their rights and credits are retained. Original executables, Visual Basic components, base DAT files and other legacy material are not granted an MIT license by this project.
 
 Attempts to establish communication concerning the legacy project were made but did not result in contact or a grant of permission. This is a record of the attempt, not authorization to redistribute or relicense legacy files. Material without established redistribution rights must not be included in public release packages. A release-content audit is required before distribution.
 
 Shadowrun and its associated intellectual property remain the property of their respective rights holders. RunnerForge is an unofficial community tool, not a replacement for the published rulebooks, and is not affiliated with or endorsed by the rights holders.
 
+The authoritative project is [RunnerForge on SourceForge](https://sourceforge.net/projects/runnerforge/). Current release files are published through the [SourceForge files page](https://sourceforge.net/projects/runnerforge/files/).
+
+## Implant network configuration
+
+Use Edit / remove… → Implant network to assign individual router ports, connect a limb device through its DNI, and configure smartlink subsystems. See [implant network rules and limits](docs/IMPLANT_NETWORK_2026-11-27.md).
+
+- Equipment legality review and permit fee estimates, verified corrections to selected implant classifications, and optional paid DNI adaptation. See [rules and limitations](docs/EQUIPMENT_LEGALITY_DNI_2026-11-27.md).
+
+## Cyberdeck loadout
+
+Use **Edit / remove… → Cyberdeck loadout** to configure the selected deck, eight core stock hardware presets, persona ratings, utility memory and Detection Factor. The loadout synchronizes with Matrix initiative; purchases remain in the existing inventory. See [loadout rules and limits](docs/CYBERDECK_LOADOUT_2026-11-27.md).
+
 ## Character creation
 
 - Priority and revised Companion Build Points, with an adjustable point budget.
 - Standard metatypes and 14 Companion metavariants at their published costs.
-- Custom races with editable names, point costs, six attribute modifiers and descriptive traits. Race definitions can be imported, exported and stored with a character.
+- Custom races with editable names, Build Point costs, optional Priority A–E costs, six attribute modifiers and descriptive traits. Race definitions can be imported, exported and stored with a character. The editor preserves the current creation method for Priority-capable races; choosing Build Points only selects Build Point creation. See [custom race Priority costs](docs/CUSTOM_RACE_PRIORITY.md).
 - Active skill costs based on linked natural attributes; Knowledge and Language allowances; creation specializations and derived read/write ratings.
 - Optional extra Knowledge points, Spell Point purchases/sales, and Edge/Flaw point accounting.
 - Cyberware grade price/Essence calculations and bioware's effect on starting Magic.
@@ -52,25 +60,33 @@ Starting ghouls: choose Build Points, build the ordinary character, then open **
 
 Shapeshifters: open **Edit / remove… → Shapeshifter creation**, choose a species and buy its animal physical attributes separately. Main-window attributes are human-form purchases. Select the active form and movement there; both forms are saved and exported. Skill costs use human form. Resources are fixed at ¥5,000; cyberware and free starting contacts are disallowed. After career start, **Raise attribute** advances the active form only. Seals require an explicit GM interpretation of the conflicting printed tables. See [source decisions and implementation limits](docs/SPECIAL_CHARACTERS_2026-11-13.md).
 
+## Cyberlimb installation
+
+Add the individual replacement limbs and accessories under **Cyberware**. Open **Edit / remove… → Implant installation**, give each supported single limb a unique host ID (for example `Left arm`), then select an accessory and enter that ID in **Installed in host ID**. Published ECU values are calculated automatically for verified catalog entries. Use a custom ECU only for entries whose values are not implemented, based on the applicable book or GM ruling. For arms and legs, enter the left/right anatomical position in the installation editor. A capacity and physical-augmentation report appears in the character summary and exported sheets. See [physical augmentation scope](docs/LIMB_ATTRIBUTES_2026-11-27.md). Paired entries must be separated before capacity is assigned. Verified installed accessories use their published installed Essence costs; additional full-limb enhancement types incur a 10% price surcharge. Unsupported entries retain their base charges and are flagged. See [implementation scope](docs/IMPLANT_CAPACITY_2026-11-27.md).
+
+For cybereyes and cyberears, assign the replacement a host ID and assign each accessory to it. Use **Single cybereye?** for a single eye, retaining the ungraded full-pair price and Essence in the purchase editor. Mark individual accessory rows **Free Essence?** to select complete accessories within the host allowance. Unassigned accessories retain their ordinary charges. The summary and exported sheets show the allowance and validation. See [sensory and compound implant rules](docs/SENSORY_AND_COMPOUND_IMPLANTS_2026-11-27.md).
+
+Starting equipment checks now flag known Availability above 8 and device ratings above 6, and report unknown or relative Availability for manual review. Selected anatomical and implant dependencies and torso-assisted enhancements are validated; see [implementation scope](docs/EQUIPMENT_ELIGIBILITY_2026-11-27.md).
+
 ## Files and Windows installation
 
 JSON character files retain custom definitions and legacy import bytes. HTML and PDF sheets include all stored possession groups, notes, sources, karma and validation findings. PDF export uses a separate local Microsoft Edge process. Character data stays on the computer.
 
 Legacy contacts and lifestyles are available in **Edit / remove…** and on exported sheets. Imported lifestyles retain their saved total as one purchase, avoiding a second multiplication by prepaid months. Missing or invalid saved prices remain unresolved. Original records remain attached to each imported entry.
 
-The Windows workflow builds the executable and a per-user Inno Setup installer. Download the **RunnerForge-Windows-development** artifact from a successful [Actions run](https://github.com/RHabenicht/RunnerForge/actions). The installer adds RunnerForge to the Start menu and offers an optional desktop shortcut. User-created files are preserved by uninstall.
+Development source is hosted on [SourceForge](https://sourceforge.net/p/runnerforge/code/), with preserved Windows downloads under [Files](https://sourceforge.net/projects/runnerforge/files/). Those backups predate the November 27 custom-race editor source update. The installer adds RunnerForge to the Start menu and offers an optional desktop shortcut. User-created files are preserved by uninstall.
 
-CI tests use Windows Server 2022 and exercise native controls, PDF output, installer launch and uninstallation. Direct Windows 10/11 acceptance testing remains outstanding.
+Historical CI tests used Windows Server 2022 to exercise native controls, PDF output, installer launch and uninstallation. Direct Windows 10/11 acceptance testing remains outstanding.
 
 ## Catalog and limits
 
 The embedded catalog contains 6,484 active records, including 35 individually checked additions. The original quarantine archive contains 2,633 records, of which 24 have reviewed active counterparts. Source filtering does not establish that each record was verified against its book.
 
-Custom racial traits and many catalog modifiers are reference text. Compound implants, augmentation stacking, advanced magic, otaku and full legacy-field fidelity still need implementation or verification. The application does not yet provide complete SR3 legality checking.
+Custom racial traits and many catalog modifiers are reference text. Remaining compound implant combinations, complete limb enhancement effects, augmentation stacking, advanced magic, otaku and full legacy-field fidelity still need implementation or verification. The application does not yet provide complete SR3 legality checking.
 
 ## Development
 
-Build with Go using the version in go/go.mod. Python 3 is required for catalog tools. Inno Setup 6 builds the installer on Windows.
+Build with Go using the version in go/go.mod. Python 3 is required for catalog tools. Inno Setup 6 builds the installer on Windows. From the source root, run `powershell -NoProfile -ExecutionPolicy Bypass -File installer/Build-RunnerForge.ps1` to test, build, compile the installer and write SHA-256 checksums locally without GitHub Actions. Use `-IsolatedInstallTest` only in a disposable Windows VM or fresh test account. This script is not yet verified on Windows.
 
 ```sh
 python -m unittest discover -s . -p 'test_*.py'
@@ -96,3 +112,54 @@ Thanks to the maintainers of these projects for their work on Shadowrun Third Ed
 - **apampuch/PySRCG** provided an implementation reference for SR3 character creation and character data modeling. Calculations require verification against the primary sourcebooks. [PySRCG repository](https://github.com/apampuch/PySRCG)
 
 The November 5, 2026 project audit recorded PySRCG as MIT-licensed and found no declared repository license for sr3data. The audit and integration notes document how these references informed development.
+
+### Cyberlimb plating and natural-tissue purchases
+
+Use **Edit / remove… → Implant installation** to assign armor to an identified host. On torso armor entries, choose front or back. Character sheets show local undamaged plating, averaged armor and supported synthetic concealability. Known natural-tissue implants receive replacement-dependent purchase discounts; supported cyberware receives the corresponding Essence adjustment. See [scope, rules and unresolved cases](docs/LIMB_ARMOR_NATURAL_TISSUE_2026-11-27.md).
+
+### Protective and reflex augmentation
+
+Protective implant bonuses and physical reflex augmentation now appear in the character summary and exported sheets. The program checks selected incompatible implants and adjusts bone-lacing, dermal and orthoskin protection for identified replacements. Natural attributes remain separate. See [implementation scope and rules references](docs/PROTECTIVE_REFLEX_AUGMENTATION_2026-11-27.md). Conflicting known systems produce validation findings; unidentified legacy modifiers remain provisional.
+
+### Bioware quality and partial-limb enhancements
+
+In **Edit / remove… → Bioware**, set Quality to Catalog (default), Basic,
+Cultured or Used as applicable. Prices and Bio Index are entered before the
+quality adjustment. Intrinsically cultured catalog entries are already
+priced. Used implants and cultured starting implants require GM review.
+The sheet reports Essence Index and validation flags excessive bioware.
+Partial limb Strength upgrades of 1–3 points use the full-limb base price
+with the appropriate host discount; their situational effects are not
+included in whole-limb averages. See [implementation notes](docs/BIOWARE_QUALITY_PARTIAL_LIMBS_2026-11-27.md).
+
+### Biological attributes and activation
+
+Permanent muscle augmentation, muscle toner, suprathyroid gland and cerebral
+booster benefits contribute to natural career attribute and linked-skill costs.
+Purchased base ratings remain separate. For an installed adrenal pump, use
+**Edit / remove… → Bioware** and set its active field to yes or no during career
+mode. The character summary and exported sheets show permanent and temporary
+biological effects, bioware burden, and advisory recurring lifestyle adjustments.
+See [biological attribute rules and limitations](docs/BIOLOGICAL_ATTRIBUTES_2026-11-27.md).
+
+### Initiative profiles
+
+Open **Edit / remove… → Initiative profiles** to set a wired reflex activation level (requires the appropriate trigger) and optionally enter Matrix interface and deck statistics. Separate undamaged rigged, Matrix and astral projection profiles appear in the summary and exported sheets when applicable. The Matrix profile is manually configured; deck design and purchase validation are separate outstanding work. See [initiative profile rules and limitations](docs/INITIATIVE_PROFILES_2026-11-27.md).
+
+### Standard cyberdeck utility sizing and purchase records
+
+The Cyberdeck loadout editor accepts `auto` in the utility Mp field for verified core programs. The optional Record missing standard purchases setting records matching stock deck and utility entries at verified standard retail prices through the existing inventory accounting. See [utility sizing and purchases](docs/DECK_UTILITY_PURCHASES_2026-11-30.md) for scope and manual-price cases.
+
+Custom external cyberdeck shop quotations are available from the Cyberdeck loadout editor. See [construction quote documentation](docs/CUSTOM_DECK_QUOTES_2026-11-30.md).
+
+### Extended custom deck quotations
+
+Additional wireless and maser connections, accessory costs and commissioned hardwiring are available in the quote editor. See [Deck interfaces and hardwiring](docs/DECK_INTERFACES_2026-11-30.md) for the backward-compatible extended input format and limitations.
+
+### Native workspace redesign (December 3, 2026)
+
+The new desktop workspace separates **Character setup** and **Catalog** while keeping the character summary visible. Use **Manage records…** (formerly Edit / remove…) for the detailed record editor. In Cyberdeck loadout, **Construction options…** opens a labeled configuration form; use **Apply** in the record editor to validate and save the draft. Existing character files and rules remain compatible. See [workspace design and acceptance limitations](docs/NATIVE_WORKSPACE_REDESIGN_2026-12-03.md).
+
+## Modern native workspace
+
+The December 3 visual update adds a dark header, flat rounded action buttons, white workspace cards, a character overview, and two-line Catalog entries. Native visual styles are embedded in the Windows x64 executable. See [design and acceptance checklist](docs/MODERN_NATIVE_THEME_2026-12-03.md). No character data or rule changes were introduced.

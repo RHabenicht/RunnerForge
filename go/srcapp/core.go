@@ -54,6 +54,12 @@ func LoadCatalogue() (*Catalogue, error) {
 	if e = x.loadEquipmentSupplement(); e != nil {
 		return nil, e
 	}
+	for n := range x.Entries {
+		if raw, ok := verifiedLegality[x.Entries[n].ID]; ok {
+			x.Entries[n].Fields["LegalCode"] = raw
+			x.Entries[n].Fields["Legality verification"] = "Man & Machine pp. 36, 38–39"
+		}
+	}
 	return &x, nil
 }
 func (c *Catalogue) Search(q, kind string, limit int) []Item {
@@ -87,23 +93,40 @@ type Rated struct {
 	LinkedAttribute           string         `json:"linked_attribute,omitempty"`
 }
 type Possession struct {
-	Grade             string   `json:"grade,omitempty"`
-	BioIndex          *float64 `json:"bio_index,omitempty"`
-	EssenceUnresolved bool     `json:"essence_unresolved,omitempty"`
-	PointCost         *float64 `json:"point_cost,omitempty"`
-	Name              string   `json:"name"`
-	UnitCost          *int     `json:"unit_cost,omitempty"`
-	Quantity          int      `json:"quantity,omitempty"`
-	Rating            int      `json:"rating,omitempty"`
-	CatalogID         int      `json:"catalog_id,omitempty"`
-	Kind              string   `json:"kind"`
-	Notes             string   `json:"notes,omitempty"`
-	EssenceCost       float64  `json:"essence_cost,omitempty"`
-	Modifiers         string   `json:"modifiers,omitempty"`
-	Source            string   `json:"source,omitempty"`
-	Raw               string   `json:"raw,omitempty"`
+	DNIAdapted           bool     `json:"dni_adapted,omitempty"`
+	NetworkID            string   `json:"network_id,omitempty"`
+	NetworkHost          string   `json:"network_host,omitempty"`
+	NetworkTarget        string   `json:"network_target,omitempty"`
+	ExternalSmartDisplay bool     `json:"external_smart_display,omitempty"`
+	AdrenalActive        bool     `json:"adrenal_active,omitempty"`
+	BioQuality           string   `json:"bio_quality,omitempty"`
+	ArmorFacing          string   `json:"armor_facing,omitempty"`
+	LimbPosition         string   `json:"limb_position,omitempty"`
+	SingleEye            bool     `json:"single_eye,omitempty"`
+	EssenceFree          bool     `json:"essence_free,omitempty"`
+	InstallID            string   `json:"install_id,omitempty"`
+	InstalledIn          string   `json:"installed_in,omitempty"`
+	CustomECU            *float64 `json:"custom_ecu,omitempty"`
+	Grade                string   `json:"grade,omitempty"`
+	BioIndex             *float64 `json:"bio_index,omitempty"`
+	EssenceUnresolved    bool     `json:"essence_unresolved,omitempty"`
+	PointCost            *float64 `json:"point_cost,omitempty"`
+	Name                 string   `json:"name"`
+	UnitCost             *int     `json:"unit_cost,omitempty"`
+	Quantity             int      `json:"quantity,omitempty"`
+	Rating               int      `json:"rating,omitempty"`
+	CatalogID            int      `json:"catalog_id,omitempty"`
+	Kind                 string   `json:"kind"`
+	Notes                string   `json:"notes,omitempty"`
+	EssenceCost          float64  `json:"essence_cost,omitempty"`
+	Modifiers            string   `json:"modifiers,omitempty"`
+	Source               string   `json:"source,omitempty"`
+	Raw                  string   `json:"raw,omitempty"`
 }
 type Character struct {
+	DeckLoadout          *DeckLoadout          `json:"deck_loadout,omitempty"`
+	WiredActiveLevel     *int                  `json:"wired_active_level,omitempty"`
+	MatrixSetup          *MatrixSetup          `json:"matrix_setup,omitempty"`
 	Shapeshifter         *ShapeshifterCreation `json:"shapeshifter_creation,omitempty"`
 	Ghoul                *GhoulCreation        `json:"ghoul_creation,omitempty"`
 	Career               bool                  `json:"career,omitempty"`
@@ -257,7 +280,7 @@ func (ch *Character) Reaction() int {
 	if ch.Shapeshifter != nil {
 		return ch.FormReaction(ch.Shapeshifter.Form)
 	}
-	return (ch.EffectiveAttribute("Quickness")+ch.EffectiveAttribute("Intelligence"))/2 + ch.CyberReactionMod()
+	return (ch.ReactionQuickness()+ch.BiologicalNaturalAttribute("Intelligence"))/2 + ch.CyberReactionMod()
 }
 
 var reMod = regexp.MustCompile(`(?i)([+\-]\d+)\s*RCT`)
@@ -273,21 +296,21 @@ func totalMods(cys []Possession, re *regexp.Regexp) int {
 	}
 	return s
 }
-func (ch *Character) CyberReactionMod() int { return totalMods(ch.Cyberware, reMod) }
+func (ch *Character) CyberReactionMod() int { return ch.ReflexAugmentation().Reaction }
 func (ch *Character) InitiativeDice() int {
 	if ch.Shapeshifter != nil {
 		return ch.FormInitiativeDice(ch.Shapeshifter.Form)
 	}
-	return 1 + totalMods(ch.Cyberware, reInit)
+	return 1 + ch.ReflexAugmentation().Dice
 }
 func (ch *Character) CombatPool() int {
-	return (ch.EffectiveAttribute("Quickness") + ch.EffectiveAttribute("Intelligence") + ch.EffectiveAttribute("Willpower")) / 2
+	return (ch.AugmentedQuickness() + ch.BiologicalNaturalAttribute("Intelligence") + ch.EffectiveAttribute("Willpower") + ch.BiologicalAugmentation().Adrenal) / 2
 }
 func (ch *Character) SpellPool() int {
 	if !ch.Awakened() || ch.MagicChoice() == "Adept" {
 		return 0
 	}
-	return (ch.EffectiveAttribute("Intelligence") + ch.EffectiveAttribute("Willpower") + ch.Magic()) / 3
+	return (ch.BiologicalNaturalAttribute("Intelligence") + ch.EffectiveAttribute("Willpower") + ch.Magic()) / 3
 }
 func (ch *Character) Validate() []string {
 	issues := []string{}
@@ -350,6 +373,21 @@ func (ch *Character) Validate() []string {
 		issues = append(issues, ch.MagicAllocation().Issues...)
 	}
 	issues = append(issues, ch.AugmentationIssues()...)
+	issues = append(issues, ch.CreationEquipmentIssues()...)
+	issues = append(issues, ch.EquipmentDependencyIssues()...)
+	_, networkIssues := ch.ImplantNetworkReport()
+	issues = append(issues, networkIssues...)
+	issues = append(issues, ch.PhysicalAugmentation().Issues...)
+	issues = append(issues, ch.LimbArmor().Issues...)
+	issues = append(issues, ch.ProtectiveAugmentation().Issues...)
+	issues = append(issues, ch.ReflexAugmentation().Issues...)
+	issues = append(issues, ch.ModeIssues()...)
+	issues = append(issues, ch.DeckIssues()...)
+	issues = append(issues, ch.BiologicalAugmentation().Issues...)
+	_, installationIssues := ch.ImplantCapacityReport()
+	issues = append(issues, installationIssues...)
+	_, sensoryIssues := ch.SensoryCapacityReport()
+	issues = append(issues, sensoryIssues...)
 	issues = append(issues, ch.GhoulIssues()...)
 	issues = append(issues, ch.ShapeshifterIssues()...)
 	if !ch.Career {
@@ -435,6 +473,9 @@ func (ch *Character) AddItem(it Item) {
 	if rating, err := strconv.Atoi(fmt.Sprint(it.Fields["Rating"])); err == nil && rating > 0 {
 		p.Rating = rating
 	}
+	if rating, ok := coreUtilityCatalogueRating(it); ok {
+		p.Rating = rating
+	}
 	if price, err := strconv.Atoi(strings.ReplaceAll(fmt.Sprint(it.Fields["$Cost"]), ",", "")); err == nil && price >= 0 {
 		p.UnitCost = &price
 	}
@@ -450,9 +491,19 @@ func (ch *Character) AddItem(it Item) {
 		p.EssenceCost, parseError = strconv.ParseFloat(fmt.Sprint(it.Fields["EssCost"]), 64)
 		p.EssenceUnresolved = parseError != nil
 		p.Modifiers = fmt.Sprint(it.Fields["Mods"])
+		before := 0.0
+		if ch.LegacyEssence != nil {
+			for _, cy := range ch.Cyberware {
+				before += ch.CyberwareEssence(cy)
+			}
+		}
 		ch.Cyberware = append(ch.Cyberware, p)
 		if ch.LegacyEssence != nil {
-			v := *ch.LegacyEssence - p.ChargedEssence()
+			after := 0.0
+			for _, cy := range ch.Cyberware {
+				after += ch.CyberwareEssence(cy)
+			}
+			v := *ch.LegacyEssence + before - after
 			ch.LegacyEssence = &v
 		}
 	case "skills":
@@ -508,7 +559,7 @@ type kv struct {
 func (ch *Character) ExportHTML(w io.Writer) error {
 	attrs := []kv{}
 	for _, k := range attributeKeys {
-		attrs = append(attrs, kv{k, ch.EffectiveAttribute(k)})
+		attrs = append(attrs, kv{k, ch.BiologicalNaturalAttribute(k)})
 	}
 	prs := []kv{}
 	if ch.BuildPoints != nil {
@@ -558,7 +609,11 @@ func (ch *Character) Summary() string {
 		fmt.Fprintf(&sb, "%s\r\n%s\r\n", description, ch.ShapeFormSummary())
 	}
 	for _, k := range attributeKeys {
-		fmt.Fprintf(&sb, "%s: %d (base %d)\r\n", k, ch.EffectiveAttribute(k), ch.Attributes[k])
+		if ch.bonusAttributePoint(k) != 0 {
+			fmt.Fprintf(&sb, "%s: %d (base %d; +1 Bonus Attribute Point Edge)\r\n", k, ch.BiologicalNaturalAttribute(k), ch.Attributes[k])
+		} else {
+			fmt.Fprintf(&sb, "%s: %d (base %d)\r\n", k, ch.BiologicalNaturalAttribute(k), ch.Attributes[k])
+		}
 	}
 	fmt.Fprintf(&sb, "\r\nReaction %d • Initiative %d + %dD6\r\nEssence %.2f • Magic %d\r\nCombat Pool %d • Spell Pool %d\r\n", ch.Reaction(), ch.Reaction(), ch.InitiativeDice(), ch.Essence(), ch.Magic(), ch.CombatPool(), ch.SpellPool())
 	if ch.BuildPoints != nil {
@@ -566,6 +621,43 @@ func (ch *Character) Summary() string {
 		fmt.Fprintf(&sb, "\r\nBuild Points used: %d / %d (known costs)\r\nResources: ¥%d\r\n", total, ch.BuildPoints.Budget, ch.ResourceBudget())
 	} else {
 		fmt.Fprintf(&sb, "\r\nAttributes %d / %d points\r\nActive skills %d / %d points\r\nResources: ¥%d\r\n", ch.AttributeSpent(), ch.AttributeBudget(), ch.SkillSpent(), ch.SkillBudget(), ch.ResourceBudget())
+	}
+	if physical := ch.PhysicalAugmentationSummary(); physical != "" {
+		fmt.Fprintf(&sb, "%s\r\n", physical)
+	}
+	if armor := ch.LimbArmorSummary(); armor != "" {
+		fmt.Fprintf(&sb, "%s\r\n", armor)
+	}
+	if protection := ch.ProtectiveAugmentationSummary(); protection != "" {
+		fmt.Fprintf(&sb, "%s\r\n", protection)
+	}
+	if reflex := ch.ReflexAugmentationSummary(); reflex != "" {
+		fmt.Fprintf(&sb, "%s\r\n", reflex)
+	}
+	if network := ch.ImplantNetworkSummary(); network != "" {
+		fmt.Fprintf(&sb, "%s\r\n", network)
+	}
+	if deck := ch.DeckLoadoutSummary(); deck != "" {
+		fmt.Fprintf(&sb, "%s\r\n", deck)
+	}
+	if modes := ch.InitiativeModesSummary(); modes != "" {
+		fmt.Fprintf(&sb, "%s\r\n", modes)
+	}
+	if bio := ch.BiologicalAugmentationSummary(); bio != "" {
+		fmt.Fprintf(&sb, "%s\r\n", bio)
+	}
+	if burden := ch.BiowareBurdenSummary(); burden != "" {
+		fmt.Fprintf(&sb, "%s\r\n", burden)
+	}
+	for _, limb := range ch.ImplantCapacities() {
+		fmt.Fprintf(&sb, "Implant %s: %.2f / %.2f ECU", limb.ID, limb.Used, limb.Capacity)
+		if limb.Unresolved {
+			sb.WriteString(" (unresolved equipment)")
+		}
+		sb.WriteString("\r\n")
+	}
+	for _, r := range ch.SensoryCapacities() {
+		fmt.Fprintf(&sb, "Sensory implant %s: %.2f / %.2f free Essence (%.2f total accessories)\r\n", r.ID, r.Exempt, r.Allowance, r.Total)
 	}
 	allocation := ch.SkillAllocation()
 	fmt.Fprintf(&sb, "Knowledge %d / %d • Languages %d / %d (Knowledge may cover excess)\r\n", allocation.Knowledge, allocation.KnowledgeBudget, allocation.Language, allocation.LanguageBudget)
@@ -575,6 +667,12 @@ func (ch *Character) Summary() string {
 	fmt.Fprintf(&sb, "Spell Points %d / %d; Power Points %.2f / %d\r\n", magic.SpellSpent, magic.SpellBudget, magic.PowerSpent, ch.Magic())
 	money := ch.ResourceAllocation()
 	fmt.Fprintf(&sb, "Resources spent (priced entries): ¥%d; remaining ¥%d\r\n", money.Spent, ch.ResourceBudget()-money.Spent)
+	if legal := ch.EquipmentLegalitySummary(); legal != "" {
+		fmt.Fprintf(&sb, "%s\r\n", legal)
+	}
+	if review := ch.EquipmentAvailabilityReview(); len(review) > 0 {
+		sb.WriteString("\r\nAvailability review (advisory):\r\n - " + strings.Join(review, "\r\n - ") + "\r\n")
+	}
 	issues := ch.Validate()
 	if len(issues) == 0 {
 		sb.WriteString("\r\nBasic creation checks passed. Advanced SR3 validation incomplete.")

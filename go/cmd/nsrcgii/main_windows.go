@@ -3,18 +3,13 @@
 package main
 
 import (
-	"context"
 	"fmt"
-	"net/url"
 	"nsrcgii/srcapp"
-	"os"
-	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strconv"
 	"strings"
 	"syscall"
-	"time"
 	"unicode/utf16"
 	"unsafe"
 )
@@ -167,13 +162,13 @@ type ofn struct {
 	FlagsEx         uint32
 }
 type application struct {
-	char      *srcapp.Character
-	catalogue *srcapp.Catalogue
-	controls  map[int]uintptr
-	matches   []srcapp.Item
-	dirty     bool
-	savePath  string
-	loading   bool
+	char     *srcapp.Character
+	catalog  *srcapp.Catalogue
+	controls map[int]uintptr
+	matches  []srcapp.Item
+	dirty    bool
+	savePath string
+	loading  bool
 }
 
 func ptr(s string) *uint16 { return syscall.StringToUTF16Ptr(s) }
@@ -196,9 +191,10 @@ func msgbox(s string, flags uintptr) int {
 	return int(v)
 }
 func ctl(class, label string, style uint32, x, y, w, h, id int) uintptr {
-	v, _, _ := procCreate.Call(0, uintptr(unsafe.Pointer(ptr(class))), uintptr(unsafe.Pointer(ptr(label))), uintptr(style|WS_CHILD|WS_VISIBLE), uintptr(x), uintptr(y), uintptr(w), uintptr(h), window, uintptr(id), 0, 0)
-	font, _, _ := procStock.Call(17)
-	send(v, WM_SETFONT, font, 1)
+	ex, style := modernControlStyle(class, style)
+	v, _, _ := procCreate.Call(ex, uintptr(unsafe.Pointer(ptr(class))), uintptr(unsafe.Pointer(ptr(label))), uintptr(style|WS_CHILD|WS_VISIBLE), uintptr(x), uintptr(y), uintptr(w), uintptr(h), window, uintptr(id), 0, 0)
+	setUIFont(v, 0)
+	styleInput(v, class)
 	if id > 0 {
 		app.controls[id] = v
 	}
@@ -287,59 +283,73 @@ var attrs = []string{"Body", "Quickness", "Strength", "Charisma", "Intelligence"
 var pri = []string{"Resources", "Attributes", "Race", "Skills", "Magic"}
 
 func setupUI() {
-	text("Character name", 20, 17, 150, 18)
-	edit("", 20, 36, 240, 25, ID_NAME, false)
-	text("Metatype", 280, 17, 130, 18)
-	combo(nil, 280, 34, 145, 260, ID_RACE, "")
-	button("New", 455, 30, 73, 32, ID_NEW)
-	button("Open", 535, 30, 73, 32, ID_OPEN)
-	button("Save", 615, 30, 73, 32, ID_SAVE)
-	button("Import .sr3", 694, 30, 100, 32, ID_IMPORT)
-	button("Export HTML", 800, 30, 108, 32, ID_HTML)
-	button("PDF", 914, 30, 70, 32, ID_PDF)
-	text("Priorities (A–E)", 20, 75, 135, 18)
-	combo(creationMethods, 155, 70, 125, 100, ID_METHOD, "Priority")
-	text("BP budget", 300, 75, 75, 18)
-	edit("120", 378, 70, 55, 24, ID_BP_BUDGET, false)
-	text("Magic", 454, 75, 55, 18)
-	combo(buildMagicOptions, 510, 70, 170, 140, ID_BP_MAGIC, "Mundane")
-	text("Resources (¥)", 700, 75, 108, 18)
-	combo(buildResourceOptions, 812, 70, 150, 190, ID_BP_RESOURCES, "5000")
+	initUIStyle()
+	currentPage = 0
+	label := func(id int, value string, level int) {
+		h := ctl("STATIC", value, 0, 0, 0, 1, 1, id)
+		setUIFont(h, level)
+	}
+	label(ID_BRAND, "RunnerForge", 2)
+	label(ID_SUBTITLE, "Shadowrun Third Edition", 0)
+	label(ID_PAGE_TITLE, "Character setup", 1)
+	label(ID_SUMMARY_TITLE, "Character overview", 1)
+	label(ID_FUNDS_LABEL, "Resources remaining", 0)
+	label(ID_FUNDS_VALUE, "", 3)
+	label(ID_ESSENCE_LABEL, "Essence", 0)
+	label(ID_ESSENCE_VALUE, "", 3)
+	label(ID_STATUS, "Ready  |  SR3 rules and source-checked catalog", 0)
+	for i, id := range []int{ID_NEW, ID_OPEN, ID_SAVE, ID_IMPORT, ID_HTML, ID_PDF, ID_SETUP_PAGE, ID_CATALOG_PAGE, ID_REMOVE} {
+		button([]string{"New", "Open…", "Save", "Import .sr3…", "Export HTML…", "Export PDF…", "Character setup", "Catalog", "Manage records…"}[i], 0, 0, 1, 1, id)
+	}
+	label(ID_NAME_LABEL, "Character name", 0)
+	edit("", 0, 0, 1, 1, ID_NAME, false)
+	label(ID_RACE_LABEL, "Metatype", 0)
+	combo(nil, 0, 0, 1, 1, ID_RACE, "")
+	label(ID_METHOD_LABEL, "Creation method", 0)
+	combo(creationMethods, 0, 0, 1, 1, ID_METHOD, "Priority")
+	label(ID_BUDGET_LABEL, "BP budget", 0)
+	edit("120", 0, 0, 1, 1, ID_BP_BUDGET, false)
+	label(ID_MAGIC_LABEL, "Magic", 0)
+	combo(buildMagicOptions, 0, 0, 1, 1, ID_BP_MAGIC, "Mundane")
+	label(ID_RESOURCES_LABEL, "Resources (¥)", 0)
+	combo(buildResourceOptions, 0, 0, 1, 1, ID_BP_RESOURCES, "5000")
 	for i, k := range pri {
-		xx := 20 + i*193
-		text(k, xx, 98, 155, 18)
-		sel := app.char.Priority[k]
-		combo([]string{"A", "B", "C", "D", "E"}, xx, 119, 178, 145, ID_PRIORITY+i, sel)
+		label(ID_PRIORITY_LABEL+i, k, 0)
+		combo([]string{"A", "B", "C", "D", "E"}, 0, 0, 1, 1, ID_PRIORITY+i, app.char.Priority[k])
 	}
-	text("Attributes — unaugmented base ratings", 20, 162, 430, 20)
+	label(ID_ATTR_TITLE, "Base attributes", 1)
 	for i, k := range attrs {
-		xx := 20 + i*161
-		text(k, xx, 190, 150, 20)
-		edit(strconv.Itoa(app.char.Attributes[k]), xx, 211, 145, 25, ID_ATTR+i, false)
+		label(ID_ATTR_LABEL+i, k, 0)
+		edit(strconv.Itoa(app.char.Attributes[k]), 0, 0, 1, 1, ID_ATTR+i, false)
 	}
-	button("Recalculate / Validate", 20, 247, 220, 32, ID_CALC)
-	text("Add skill", 265, 250, 85, 19)
-	edit("", 345, 246, 220, 27, ID_SKILLNAME, false)
-	text("Rating", 578, 250, 65, 19)
-	edit("1", 636, 246, 45, 27, ID_SKILLRATING, false)
-	button("Add skill", 692, 246, 100, 31, ID_SKILL)
-	button("Edit race…", 800, 246, 85, 31, ID_EDIT_RACE)
-	button("Load race…", 895, 246, 85, 31, ID_CUSTOM_RACE)
-	text("Reference catalogue — approved sources only", 20, 300, 410, 20)
-	edit("", 20, 325, 390, 25, ID_SEARCHTEXT, false)
-	combo([]string{"all", "gear", "cyberware", "bioware", "adept_powers", "skills", "spells", "vehicles", "cyberdecks", "edges_flaws", "totems", "magic_gear"}, 420, 325, 185, 180, ID_KIND, "all")
-	button("Search", 616, 323, 100, 30, ID_SEARCH)
-	button("Add selected", 725, 323, 125, 30, ID_ADD)
-	ctl("LISTBOX", "", WS_BORDER|LBS_NOTIFY|WS_VSCROLL, 20, 358, 610, 365, ID_RESULTS)
-	text("Character summary and validation", 651, 300, 340, 22)
-	edit("", 651, 358, 333, 365, ID_SUMMARY, true)
-	button("Edit / remove…", 862, 323, 122, 30, ID_REMOVE)
+	label(ID_SKILL_LABEL, "Quick-add active skill", 0)
+	edit("", 0, 0, 1, 1, ID_SKILLNAME, false)
+	label(ID_SKILL_RATING_LABEL, "Rating", 0)
+	edit("1", 0, 0, 1, 1, ID_SKILLRATING, false)
+	button("Add skill", 0, 0, 1, 1, ID_SKILL)
+	button("Validate", 0, 0, 1, 1, ID_CALC)
+	button("Edit race…", 0, 0, 1, 1, ID_EDIT_RACE)
+	button("Load race…", 0, 0, 1, 1, ID_CUSTOM_RACE)
+	label(ID_SEARCH_LABEL, "Search catalog", 0)
+	edit("", 0, 0, 1, 1, ID_SEARCHTEXT, false)
+	label(ID_CATEGORY_LABEL, "Category", 0)
+	combo([]string{"all", "gear", "cyberware", "bioware", "adept_powers", "skills", "spells", "vehicles", "cyberdecks", "edges_flaws", "totems", "magic_gear"}, 0, 0, 1, 1, ID_KIND, "all")
+	button("Search", 0, 0, 1, 1, ID_SEARCH)
+	label(ID_RESULT_LABEL, "Catalog results", 0)
+	results := ctl("LISTBOX", "", catalogListStyle(), 0, 0, 1, 1, ID_RESULTS)
+	if drawThemeEnabled {
+		send(results, 0x01a0, 0, 44)
+	} // LB_SETITEMHEIGHT
+	button("Add selected item", 0, 0, 1, 1, ID_ADD)
+	ctl("EDIT", "", WS_BORDER|WS_VSCROLL|WS_TABSTOP|ES_MULTILINE|ES_AUTOVSCROLL|ES_READONLY, 0, 0, 1, 1, ID_SUMMARY)
 	app.search()
 	app.populate()
+	layoutCurrentWindow()
+	refreshMainPage()
 }
 func (a *application) populate() {
 	a.loading = true
-	defer func() { a.loading = false; a.dirty = false }()
+	defer func() { a.loading = false; a.dirty = false; refreshMainPage(); a.updateStatus() }()
 	set(a.controls[ID_NAME], a.char.Name)
 	a.populateRaces()
 	method := "Priority"
@@ -358,7 +368,7 @@ func (a *application) populate() {
 	for i, k := range attrs {
 		set(a.controls[ID_ATTR+i], strconv.Itoa(a.char.Attributes[k]))
 	}
-	set(a.controls[ID_SUMMARY], a.char.Summary())
+	a.updateOverview()
 }
 
 var loadedRaces []srcapp.RaceDefinition
@@ -430,17 +440,41 @@ func (a *application) sync() {
 		a.char.Attributes[k] = n
 	}
 }
-func (a *application) update() { a.sync(); set(a.controls[ID_SUMMARY], a.char.Summary()) }
+func (a *application) update() {
+	a.sync()
+	a.updateOverview()
+	refreshMainPage()
+	a.updateStatus()
+}
+func (a *application) updateOverview() {
+	set(a.controls[ID_SUMMARY], a.char.Summary())
+	set(a.controls[ID_FUNDS_VALUE], fmt.Sprintf("¥%d", a.char.ResourceBudget()-a.char.ResourceAllocation().Spent))
+	set(a.controls[ID_ESSENCE_VALUE], fmt.Sprintf("%.2f", a.char.Essence()))
+}
+func (a *application) updateStatus() {
+	status := "Ready"
+	if a.dirty {
+		status = "Unsaved changes"
+	}
+	if a.savePath != "" {
+		status += "  |  " + filepath.Base(a.savePath)
+	}
+	set(a.controls[ID_STATUS], status+"  |  SR3 character workspace")
+}
 func (a *application) search() {
 	q := get(a.controls[ID_SEARCHTEXT])
 	kind := comboVal(ID_KIND)
-	a.matches = a.catalogue.Search(q, kind, 400)
+	a.matches = a.catalog.Search(q, kind, 400)
 	h := a.controls[ID_RESULTS]
 	send(h, LB_RESETCONTENT, 0, 0)
+	set(a.controls[ID_RESULT_LABEL], fmt.Sprintf("%d results (up to 400)", len(a.matches)))
+	longest := 0
 	for _, v := range a.matches {
 		s := fmt.Sprintf("%s  [%s]  (%s)", v.Name, v.Kind, strings.Join(v.Sources, ","))
 		send(h, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(s))))
+		longest = max(longest, len([]rune(s)))
 	}
+	send(h, 0x0194, uintptr(longest*9+20), 0) // horizontal extent
 }
 func (a *application) beforeReplace() bool {
 	if !a.dirty {
@@ -532,6 +566,7 @@ func (a *application) perform(id int) {
 		} else {
 			a.savePath = path
 			a.dirty = false
+			a.updateStatus()
 			msgbox("Character saved.", MB_OK)
 		}
 	case ID_OPEN:
@@ -584,55 +619,12 @@ func (a *application) perform(id int) {
 		if path == "" {
 			return
 		}
-		if e := pdfFromHTML(a.char, path); e != nil {
-			msgbox("PDF export failed: "+e.Error()+"\r\nTry HTML export instead.", MB_OK|MB_ICONWARNING)
+		if e := a.char.SavePDF(path); e != nil {
+			msgbox("PDF export failed: "+e.Error(), MB_OK|MB_ICONWARNING)
 		} else {
-			msgbox("PDF exported using local Microsoft Edge rendering.", MB_OK)
+			msgbox("PDF character sheet exported.", MB_OK)
 		}
 	}
-}
-func pdfFromHTML(c *srcapp.Character, target string) error {
-	dir, e := os.MkdirTemp(filepath.Dir(target), ".runnerforge-print-*")
-	if e != nil {
-		return e
-	}
-	defer os.RemoveAll(dir)
-	path := filepath.Join(dir, "sheet.html")
-	if e = c.SaveHTML(path); e != nil {
-		return e
-	}
-	candidates := []string{`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`, `C:\Program Files\Microsoft\Edge\Application\msedge.exe`}
-	if p, err := exec.LookPath("msedge.exe"); err == nil {
-		candidates = append([]string{p}, candidates...)
-	}
-	var exe string
-	for _, p := range candidates {
-		if _, err := os.Stat(p); err == nil {
-			exe = p
-			break
-		}
-	}
-	if exe == "" {
-		return fmt.Errorf("Microsoft Edge not found; HTML export is available")
-	}
-	absolute, e := filepath.Abs(path)
-	if e != nil {
-		return e
-	}
-	uri := url.URL{Scheme: "file", Path: "/" + strings.ReplaceAll(absolute, "\\", "/")}
-	output := filepath.Join(dir, "sheet.pdf")
-	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
-	defer cancel()
-	args := []string{"--headless", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer", "--user-data-dir=" + filepath.Join(dir, "profile"), "--print-to-pdf=" + output, uri.String()}
-	command := exec.CommandContext(ctx, exe, args...)
-	if data, err := command.CombinedOutput(); err != nil {
-		return fmt.Errorf("Edge printing: %v (%s)", err, string(data))
-	}
-	data, e := os.ReadFile(output)
-	if e != nil || len(data) < 100 || !strings.HasPrefix(string(data), "%PDF-") {
-		return fmt.Errorf("Edge did not produce a valid PDF")
-	}
-	return os.Rename(output, target)
 }
 func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 	switch ev {
@@ -643,7 +635,7 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			msgbox("Could not load bundled catalog: "+e.Error(), MB_OK|MB_ICONWARNING)
 			return 0
 		}
-		app = &application{char: srcapp.NewCharacter(), catalogue: cat, controls: map[int]uintptr{}}
+		app = &application{char: srcapp.NewCharacter(), catalog: cat, controls: map[int]uintptr{}}
 		setupUI()
 		return 0
 	case 0x0024: // WM_GETMINMAXINFO
@@ -651,7 +643,7 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		copyMemory := kernel32.NewProc("RtlMoveMemory")
 		copyMemory.Call(uintptr(unsafe.Pointer(&limits)), lp, unsafe.Sizeof(limits))
 		bounds := workArea()
-		limits.MinTrackSize = point{int32(min(1000, int(bounds.Right-bounds.Left))), int32(min(500, int(bounds.Bottom-bounds.Top)))}
+		limits.MinTrackSize = point{int32(min(960, int(bounds.Right-bounds.Left))), int32(min(640, int(bounds.Bottom-bounds.Top)))}
 		copyMemory.Call(lp, uintptr(unsafe.Pointer(&limits)), unsafe.Sizeof(limits))
 		return 0
 	case 0x0005: // WM_SIZE
@@ -659,16 +651,39 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			resizeMain(int(lp&0xffff), int((lp>>16)&0xffff))
 		}
 		return 0
+	case 0x0014: // WM_ERASEBKGND
+		paintWorkspace(hwnd, wp)
+		return 1
+	case 0x002b: // WM_DRAWITEM
+		if drawModernButton(hwnd, lp) {
+			return 1
+		}
+	case 0x0133, 0x0134: // WM_CTLCOLOREDIT / LISTBOX
+		return styleEditColor(wp)
+	case 0x0138:
+		return mainStatic(wp, lp)
 	case WM_COMMAND:
 		if app == nil {
 			return 0
 		}
 		id := int(wp & 0xFFFF)
 		notif := int((wp >> 16) & 0xFFFF)
-		if id >= 100 && id <= ID_EDIT_RACE {
+		if id == ID_SETUP_PAGE || id == ID_CATALOG_PAGE {
+			if id == ID_SETUP_PAGE {
+				currentPage = 0
+			} else {
+				currentPage = 1
+				app.update()
+			}
+			refreshMainPage()
+		} else if id >= 100 && id <= ID_EDIT_RACE {
 			app.perform(id)
 		} else if !app.loading && (notif == EN_CHANGE || notif == CBN_SELCHANGE) && id != ID_SUMMARY && id != ID_SEARCHTEXT && id != ID_RESULTS {
 			app.dirty = true
+			app.updateStatus()
+			if id == ID_METHOD {
+				refreshMainPage()
+			}
 		}
 		return 0
 	case WM_CLOSE:
@@ -686,9 +701,22 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 }
 func main() {
 	runtime.LockOSThread()
+	initUIStyle()
+	defer func() {
+		for _, f := range uiFonts {
+			if f != 0 {
+				gdi32.NewProc("DeleteObject").Call(f)
+			}
+		}
+		for _, b := range []uintptr{uiBackground, uiWhite, uiHeaderBrush} {
+			if b != 0 {
+				gdi32.NewProc("DeleteObject").Call(b)
+			}
+		}
+	}()
 	inst, _, _ := procModule.Call(0)
 	class := ptr("NSRCGIIWindow")
-	wc := wndclassex{Style: CS_HREDRAW | CS_VREDRAW, WndProc: syscall.NewCallback(wndProc), Instance: inst, Background: 6 + 1, ClassName: class}
+	wc := wndclassex{Style: CS_HREDRAW | CS_VREDRAW, WndProc: syscall.NewCallback(wndProc), Instance: inst, Background: uiBackground, ClassName: class}
 	wc.CbSize = uint32(unsafe.Sizeof(wc))
 	v, _, e := procReg.Call(uintptr(unsafe.Pointer(&wc)))
 	if v == 0 {
@@ -696,9 +724,9 @@ func main() {
 		return
 	}
 	bounds := workArea()
-	width := min(1025, int(bounds.Right-bounds.Left))
-	height := min(800, int(bounds.Bottom-bounds.Top))
-	hwnd, _, e := procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr(title))), WS_OVERLAPPEDWINDOW|WS_VISIBLE, uintptr(bounds.Left), uintptr(bounds.Top), uintptr(width), uintptr(height), 0, 0, inst, 0)
+	width := min(1240, int(bounds.Right-bounds.Left))
+	height := min(840, int(bounds.Bottom-bounds.Top))
+	hwnd, _, e := procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr(title))), WS_OVERLAPPEDWINDOW|WS_VISIBLE|0x02000000, uintptr(bounds.Left), uintptr(bounds.Top), uintptr(width), uintptr(height), 0, 0, inst, 0)
 	if hwnd == 0 {
 		fmt.Println("Window creation failed", e)
 		return
@@ -718,6 +746,9 @@ func main() {
 		}
 		if contentsWindow != 0 {
 			dialog = contentsWindow
+		}
+		if quoteWindow != 0 {
+			dialog = quoteWindow
 		}
 		handled, _, _ := user32.NewProc("IsDialogMessageW").Call(dialog, uintptr(unsafe.Pointer(&m)))
 		if handled != 0 {

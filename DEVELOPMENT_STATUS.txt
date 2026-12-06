@@ -1,6 +1,25 @@
 RunnerForge 0.2.0 development checkpoint — 2026-11-23
 Development build, not a complete SR3 rules release.
 
+Source update — 2026-11-27:
+Custom-race editor now offers Priority A–E or Build Points only. Applying a
+Priority-capable race preserves the selected creation method; BP-only races
+select Build Points. Existing Priority assignments are retained and mismatches
+remain visible in validation. Race exports and character saves retain the cost.
+The optional NightLife race pack remains separate from default races.
+Existing Windows downloads predate this source update.
+Verification: portable Go tests and vet passed; Windows amd64 vet, GUI build
+and native-test compilation passed. Four Python importer tests passed.
+Native Win32 tests and installer execution for this update have not run;
+this Linux environment has no Windows runtime. No updated installer is claimed.
+
+SourceForge continuation — 2026-11-27:
+Baseline 41ce4ef retained. Community README, scoped MIT license, original
+attribution and unsuccessful contact notice merged. Added a local Windows
+build script independent of GitHub Actions. Installer includes LICENSE and
+acceptance test checks installed documentation and race pack hashes. Public
+release still requires rights review for third-party/legacy-derived data.
+
 Implemented:
 Priority and adjustable Build Point creation; 14 Companion metavariants;
 custom-race editing and reusable definitions; linked-attribute skill costs;
@@ -47,8 +66,10 @@ Windows Server testing does not establish Windows 10/11 desktop acceptance.
 
 Still required for complete SR3 coverage:
 - Career-acquired ghoul infection and otaku creation.
-- Compound implants, cyberlimb/cybereye capacity, augmentation stacking,
-  attribute modifiers, cultured bioware rules and equipment dependencies.
+- Remaining compound implant coverage (including partial limbs and torso-assisted
+  enhancements), detailed anatomy, armor/concealability, remaining limb attribute
+  effects and stacking, natural-tissue reductions, other attribute modifiers,
+  cultured bioware rules and dependencies.
 - Full magical eligibility, foci bonding, spirits, initiation and tradition/
   aspect restrictions. Edge/Flaw effects beyond their point accounting.
 - Remaining advancement: spells/foci, training and automatic karma-pool progression.
@@ -61,3 +82,148 @@ The original quarantine archive has 2,633 rows; 24 now have checked active
 counterparts. Its raw count is not the number of unresolved records.
 Do not treat a successful automated test as proof of complete book accuracy.
 The separate VB project is not part of RunnerForge.
+
+Continuation verification — 2026-11-27:
+Go 1.23.2 on Linux: portable go test -count=1 ./..., go vet ./...,
+Windows amd64 go vet ./..., GUI cross-build and native GUI test binary
+compilation all passed. Four Python importer tests passed. The source update
+includes a cross-compiled Windows executable for private acceptance testing;
+no native Windows execution or Inno Setup compilation has been performed.
+
+Cyberlimb installation checkpoint — 2026-11-27:
+Individual replacement capacity and grade reductions (Man & Machine pp.35–37,
+40,45), explicit host IDs, a verified ECU subset, custom ECU for unresolved
+entries, grade matching for implemented enhancements, quantity accounting,
+capacity overflow and missing/duplicate host warnings. JSON, summary and
+HTML/PDF exports preserve and report installations. No automatic changes to
+Essence, price, physical attributes, concealability, DNI or armor effects.
+Paired entries must be individually purchased for capacity assignment.
+See docs/IMPLANT_CAPACITY_2026-11-27.md. Portable regression tests, Go vet,
+Windows cross-vet/build and Windows native test compilation passed; Windows
+execution and actual installer compilation remain outstanding.
+
+Sensory and compound installation checkpoint — 2026-11-27:
+Explicit eye/ear host assignments and whole-accessory Essence allowances,
+paired-eye modification limit, single-eye cost/Essence and selected accessory
+discounts, same-grade validation, verified limb-installed Essence, additional
+full-limb enhancement type price premium, legacy Essence delta accounting,
+JSON and sheet reporting. See docs/SENSORY_AND_COMPOUND_IMPLANTS_2026-11-27.md.
+Remaining: individual eye-side placement, broader compound devices, anatomy,
+partial/torso-assisted enhancement pricing, limb-derived stats and stacking.
+
+Physical augmentation checkpoint — 2026-11-27:
+Explicit limb positions, full-limb Strength/Quickness, parent-metatype bases,
+paired-limb Body and unarmed Power, coordination modifiers, averaged melee
+Strength and Quickness, supported natural muscle bonuses, Reaction and Combat
+Pool integration. Natural attributes remain the basis of creation and karma.
+See docs/LIMB_ATTRIBUTES_2026-11-27.md for scope and unresolved configurations.
+
+Cyberlimb armor and natural-tissue checkpoint — 2026-11-27:
+Undamaged local plating, front/rear torso assignments, five-zone average,
+10-point local limits, synthetic concealability for verified modifiers, and
+natural-tissue cost/Essence discounts for supported identified replacements.
+Bio Index reductions, asymmetric and partial coverage interpretations, combat
+armor penalties and degradation, and historical pricing require review. See
+docs/LIMB_ARMOR_NATURAL_TISSUE_2026-11-27.md.
+
+Protective and reflex augmentation checkpoint — 2026-11-27:
+Bone lacing, dermal protection, orthoskin, replacement-dependent bonus
+reductions, cybertorso Body, separate damage resistance and implant armor
+summary; physical reflex bonuses and explicit incompatible systems for
+identified catalog entries. Unknown legacy modifiers remain provisional.
+See docs/PROTECTIVE_REFLEX_AUGMENTATION_2026-11-27.md. Partial-limb pricing,
+Bio Index discounts, remaining dependencies, activation, magic/rigging
+interactions and muscle replacement Reaction treatment still require work.
+
+Bioware quality and partial-limb checkpoint — 2026-11-27:
+Cultured/basic/used accounting, catalog-priced cultured records, corrected
+Essence Index threshold and fatal Bio Index limit, nine explicit additional
+bioware incompatibility checks, partial limb Strength 1–3 pricing and muscle
+replacement Reaction correction. See docs/BIOWARE_QUALITY_PARTIAL_LIMBS_2026-11-27.md.
+Remaining: torso-assisted pricing, tissue Bio Index discounts, adrenal and
+suprathyroid effects, activation/alternate initiative, natural-bioware
+advancement treatment, broader dependencies and availability rules.
+
+Biological attributes checkpoint — 2026-11-27:
+Suprathyroid and cerebral booster bonuses; manually toggled adrenal pump in
+career mode; permanent biological attributes used for career advancement;
+healing/overflow/overstress and advisory recurring lifestyle modifiers.
+See docs/BIOLOGICAL_ATTRIBUTES_2026-11-27.md for source decisions and limits.
+Remaining: torso-assisted enhancements, natural-tissue Bio Index discount,
+creation skill allocation with bioware, detailed activation/Stress, magical
+stacking, alternate initiative modes, implant dependencies and availability.
+
+Initiative profiles checkpoint — 2026-11-27:
+Saved wired activation with compatible normal/stepped trigger validation;
+separate rigged Reaction/Initiative and Control Pool; manually configured
+Matrix hot/cold ASIST, DNI/manual/trodes, effective reality filter, Response
+Increase and Hacking Pool; full-magician astral projection initiative and pool.
+See docs/INITIATIVE_PROFILES_2026-11-27.md for calculation scope and limitations.
+Remaining: deck construction, alternate-mode limb/biological edge cases,
+magical stacking, exceptional astral eligibility, remote control and turn timing.
+
+Equipment eligibility checkpoint — 2026-11-27:
+Known catalog creation Availability/device-rating limits, advisory unresolved
+Availability, verified host restrictions, selected implant prerequisites,
+router port limit and duplicate bioware checks. Cybertorso reduces additional
+full-limb enhancement Essence by half, including existing torso catalog aliases;
+no price discount. See docs/EQUIPMENT_ELIGIBILITY_2026-11-27.md.
+Remaining: full legality and permit rules, inherited Availability, source-specific
+exceptions, detailed implant linking, natural-tissue Bio Index interpretation,
+magic stacking, deck construction and other previously listed rules.
+
+Implant network checkpoint — 2026-11-27:
+Individual router/port assignments, ten-port limits, reciprocal router links,
+DNI device/host assignments, smartlink processor/component configuration and
+external display checks. See docs/IMPLANT_NETWORK_2026-11-27.md.
+Remaining: broader port classification, dedicated datajack port accounting,
+DNI adaptation pricing, equipment legality and permits, natural-tissue Bio
+Index interpretation, magical stacking, deck construction and prior open work.
+
+Equipment legality / DNI adaptation checkpoint — 2026-11-27:
+Seattle/UCAS code parsing and classification, permit-designation and fee
+estimates, unknown-data review, four source-verified cyberware legality
+corrections and explicit paid DNI adaptation in the network editor. See
+docs/EQUIPMENT_LEGALITY_DNI_2026-11-27.md. Remaining: actual permit records,
+jurisdiction-specific restrictions, broader catalog verification, natural-tissue
+Bio Index interpretation, magical stacking, deck construction and prior open work.
+
+Cyberdeck loadout checkpoint — 2026-11-27:
+Eight SR3 stock hardware presets, selected custom deck specifications, persona
+rating and Response Increase validation, active/storage memory accounting,
+Detection Factor, native loadout editor and synchronized Matrix profile.
+JSON and HTML sheet integration. See docs/CYBERDECK_LOADOUT_2026-11-27.md.
+Remaining: program-size calculation, custom shop/DIY pricing, inventory linking,
+construction components, multiple deck profiles, natural-tissue Bio Index,
+magical stacking and earlier unresolved tasks.
+
+Standard utility sizing and inventory checkpoint — 2026-11-30:
+Verified core utility multipliers and retail tiers, optional automatic Mp,
+standard stock deck and utility inventory recording with price verification,
+no duplicate charges, missing purchase quote, and fixed-rating core utility
+creation validation. See docs/DECK_UTILITY_PURCHASES_2026-11-30.md.
+Remaining: full Matrix supplement program options, custom shop/DIY pricing,
+construction components, multiple individual deck profiles, natural-tissue
+Bio Index, magical stacking and earlier unresolved tasks.
+
+Custom deck quotation checkpoint — 2026-11-30:
+Verified the full Matrix appendix price table and implemented commissioned
+external wired cyberdeck hardware/software/other pricing, selectable ASIST,
+ICCM, reality filter, RAS override, cable, extra ports and order discount.
+Corrected the source example's RI hardware arithmetic using the table.
+Quotes remain nonbinding and require separate inventory purchase recording.
+See docs/CUSTOM_DECK_QUOTES_2026-11-30.md for scope and unresolved items.
+
+Custom deck interfaces checkpoint — 2026-11-30:
+Added optional cellular, radio, laser, microwave, satellite and maser interfaces, accessory markup and selected commissioned hardwiring. See docs/DECK_INTERFACES_2026-11-30.md.
+
+Native workspace redesign — 2026-12-03:
+Separated creation and catalog workspaces with persistent summary, Segoe UI typography,
+status line, expanded record editor and labeled construction-options dialog. Priority magic
+selection retained. No core rules or JSON changes. Go tests and vet, Windows cross-vet,
+GUI build and native-test compilation, and Python tests passed. Native GUI rendering and
+installer remain unverified. SourceForge publication pending. See docs/NATIVE_WORKSPACE_REDESIGN_2026-12-03.md.
+
+2026-12-03: Standardized visible Catalog spelling; retained legacy bioware save compatibility.
+
+2026-12-03 — modern native theme: owner-drawn action buttons and catalog rows, dark header, cards, overview metrics, flat edit borders, embedded Common Controls v6 manifest and launch-time high contrast fallback. Rules and save schema unchanged. Windows visual acceptance still pending.

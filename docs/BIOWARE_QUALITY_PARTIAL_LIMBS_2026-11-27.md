@@ -1,0 +1,11 @@
+# Bioware quality and partial limb checkpoint
+
+Source: Man & Machine pp. 33, 62–63, 77–78; SR3 p. 301.
+
+Bioware quality is saved separately from cyberware grade. Catalog/default retains listed values; basic implants converted to cultured cost four times the base price and use 75% of base Bio Index. Intrinsically cultured records already have their published costs and are not multiplied again. Used basic implants cost 60% of base, with a permanent Stress/transplantability warning; cosmetic treatments and unknown entries are not automatically treated as reusable. Starting cultured implants require GM review (the rulebook recommends against availability, rather than making a categorical prohibition). Availability multipliers, clinic access, Stress tracking and surgery are not automated. Existing imported records stay in catalog mode unless explicitly changed. The Bioware editor uses field 12 for quality instead of source; existing source metadata is preserved. New custom entries retain their default source.
+
+Essence Index = current Essence + 3. Reaching it triggers an excessive-bioware warning; more than 9 Bio Index is flagged as fatal under the rules. No automatic condition damage is applied. Additional explicit incompatibilities are validated for identified M&M entries. These warnings do not remove purchases. Tissue-specific Bio Index discount is still unresolved.
+
+A single 1–3 point Strength enhancement installed in a hand/foot or lower arm/leg uses 40% or 70% respectively of the stored full-limb base price (20,000 or 35,000 per point); no additional Essence or capacity for those ratings. This uses the existing full-limb enhancement record and requires a unique compatible host. The price field is still the full-limb base price, before host and grade multipliers. Partial-limb use remains situational and is not incorporated as a full limb in averaged melee Strength. Torso-assisted enhancement records still require review.
+
+Muscle replacement increases physical Quickness and Combat Pool but not Reaction, per SR3 p.301. Reaction uses the separate average without the muscle replacement Quickness contribution. Mixed partial limbs remain provisional, as before. Bioware natural-attribute advancement treatment, gland effects, and alternate initiative modes remain to be reviewed.

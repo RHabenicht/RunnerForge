@@ -1,0 +1,13 @@
+# Implant networks — 2026-11-27
+
+Rules basis: Man & Machine (SR3), pp. 21–22 (router communication and ports), 32 (smartlink subsystems), 38 (DNI), and 45 (accessory grades).
+
+In Edit / remove… → Implant network, assign unique case-insensitive network IDs to individual cyberware purchases. Network IDs are independent of anatomical installation IDs. Split quantity purchases before assigning them individually. Existing saved characters remain readable; the new fields are optional.
+
+- Router: identify each router and target device; assign each purchased port to a router and target. The maximum is ten assigned ports per router. Router-to-router links consume a port at both endpoints; enter each end separately. Duplicate connections and dangling targets are reported. Known headware endpoints (including a limb DNI) require a headware port. The earlier aggregate port-count check remains in force. Unassigned port purchases are flagged when router configuration is in use.
+- DNI: assign an individual DNI purchase to a named device in the same identified cyberlimb. A router must communicate through the DNI rather than directly with the limb-installed device. This records the connection, not a guarantee that the device is adapted for neural control.
+- Smartlink: a separately purchased processor must have a system ID, and its core parts must be assigned to it: induction pad or eligible datajack, eye display or image link, and limited simsense rig or supported cybernetic simrig. Accessories and separately purchased components must match the system grade. Existing complete smartlinks retain their packaged components. An explicitly selected external smart-goggle display requires owned supported goggles and gives only the external-display modifier. Reports assume the appropriate smartlinked weapon; they do not apply attack modifiers to skill ratings.
+
+No purchases or charges are created automatically. Invalid configurations remain visible rather than being silently repaired. Unknown port classifications, dedicated datajack port accounting, shared component wiring, individual goggles/device pairing, custom DNI adaptation and external simrig configurations require review. This is a configuration checker, not a live neural-network simulator. Router/DNI wiring and smartlink reports are included in the summary and HTML sheet; native PDF rendering still requires Windows verification.
+
+Tests: individual router capacity and reciprocal links; dangling targets; same-limb DNI assignment and prohibited direct router link; sensory/headware port class; smartlink missing parts, grade checks, external goggles and purchase prerequisite; duplicate IDs; JSON round-trip; HTML reporting.

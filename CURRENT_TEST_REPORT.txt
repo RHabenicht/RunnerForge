@@ -1,0 +1,4 @@
+RunnerForge — Modern native theme
+2026-12-03 | Development version 0.2.0
+PASS: Go regression tests, Python catalog tests (4/4), Go vet, Windows amd64 cross-vet, GUI build, native test compilation, embedded manifest payload/RVA verification in both binaries.
+Native Windows rendering, scaling, focus, high contrast and installation remain untested. No rules or save schema changes.

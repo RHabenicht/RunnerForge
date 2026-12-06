@@ -1,6 +1,9 @@
 package srcapp
 
-import "fmt"
+import (
+	"fmt"
+	"math"
+)
 
 var PossessionGroups = []string{"Gear", "Cyberware", "Bioware", "Spells", "Adept powers", "Vehicles", "Cyberdecks", "Edges / Flaws", "Contacts", "Totems", "Magic gear", "Lifestyles"}
 
@@ -44,16 +47,24 @@ func (ch *Character) ReplacePossession(group string, index int, p *Possession) e
 	if list == nil || index < 0 || index >= len(*list) {
 		return fmt.Errorf("no selected item")
 	}
-	old := (*list)[index]
+	before := 0.0
+	if group == "Cyberware" && ch.LegacyEssence != nil {
+		for _, cy := range ch.Cyberware {
+			before += ch.CyberwareEssence(cy)
+		}
+	}
 	if p == nil {
 		*list = append((*list)[:index], (*list)[index+1:]...)
 	} else {
 		(*list)[index] = *p
 	}
 	if group == "Cyberware" && ch.LegacyEssence != nil {
-		change := old.ChargedEssence()
-		if p != nil {
-			change -= p.ChargedEssence()
+		change := before
+		for _, cy := range ch.Cyberware {
+			change -= ch.CyberwareEssence(cy)
+		}
+		if math.Abs(change) < 1e-9 {
+			change = 0
 		}
 		value := *ch.LegacyEssence + change
 		ch.LegacyEssence = &value
@@ -84,7 +95,13 @@ func (ch *Character) ResourceAllocation() ResourceAllocation {
 				result.Issues = append(result.Issues, "Invalid price or quantity: "+p.Name)
 				continue
 			}
-			result.Spent += p.ChargedUnitCost() * p.Count()
+			if group == "Cyberware" {
+				result.Spent += ch.CyberwareUnitCost(p) * p.Count()
+			} else if group == "Bioware" {
+				result.Spent += ch.BiowareUnitCost(p) * p.Count()
+			} else {
+				result.Spent += p.ChargedUnitCost() * p.Count()
+			}
 		}
 	}
 	if !ch.Career && result.Spent > ch.ResourceBudget() {
