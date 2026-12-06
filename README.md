@@ -2,9 +2,9 @@
 
 Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.0 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt.
 
-## NSRCG (New Shadowrun 3 Character Generator) – Community Update
+## RunnerForge (New Shadowrun 3 Character Generator) – Community Update
 
-RunnerForge is a standalone community redevelopment of the classic NSRCG character creation and management utility for Shadowrun Third Edition, maintained by **NightLife (RHabenicht)**. It is an independent Go-based application, not a claim of ownership of the original Visual Basic program or its data.
+RunnerForge is a standalone redevelopment of the classic NSRCG character creation and management utility for Shadowrun Third Edition, maintained by **NightLife (RHabenicht)**. It is an independent Go-based application, not a claim of ownership of the original Visual Basic program or its data.
 
 ### What's new in RunnerForge
 
