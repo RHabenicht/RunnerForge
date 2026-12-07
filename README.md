@@ -81,7 +81,7 @@ Historical CI tests used Windows Server 2022 to exercise native controls, PDF ou
 
 ## Catalog and limits
 
-The embedded catalog contains 6,553 active records, including 35 individually checked additions and 69 vehicle rows checked against *Rigger 3 Revised* (11 bikes and 58 cars). The quarantine archive contains 2,564 records, of which 24 have reviewed active counterparts. See [vehicle catalog audit](docs/VEHICLE_CATALOG_AUDIT_2026-12-07.md) for the remaining source checks. Source filtering alone does not establish that each record was verified against its book.
+The embedded catalog contains 6,553 active records, including 35 individually checked additions and 69 vehicle rows checked against *Rigger 3 Revised* (11 bikes and 58 cars). The quarantine archive contains 2,564 records, of which 24 have reviewed active counterparts. See [vehicle catalog audit](docs/VEHICLE_CATALOG_AUDIT_2026-12-06.md) for the remaining source checks. Source filtering alone does not establish that each record was verified against its book.
 
 Custom racial traits and many catalog modifiers are reference text. Remaining compound implant combinations, complete limb enhancement effects, augmentation stacking, advanced magic, otaku and full legacy-field fidelity still need implementation or verification. The application does not yet provide complete SR3 legality checking.
 

@@ -1,4 +1,4 @@
-# Vehicle catalog audit — December 7, 2026
+# Vehicle catalog audit — December 6, 2026
 
 The legacy NSRCG `vehicles.dat` contained motorcycles and cars that RunnerForge
 quarantined because their records cited the original `r3` source code, including
