@@ -16,7 +16,7 @@ func TestCatalogFilteredAndSearch(t *testing.T) {
 		t.Fatal(e)
 	}
 
-	approved := map[string]bool{"sr3": true, "src": true, "cc": true, "mits": true, "mm": true, "mat": true, "sota": true, "sta2": true, "twl": true, "yotc": true, "ssg": true, "tal": true}
+	approved := map[string]bool{"sr3": true, "src": true, "cc": true, "mits": true, "mm": true, "mat": true, "sota": true, "sta2": true, "twl": true, "yotc": true, "r3r": true, "ssg": true, "tal": true}
 	for _, book := range c.Books {
 		if book.Allowed != approved[book.Code] {
 			t.Fatalf("incorrect approval for %s", book.Code)
@@ -43,6 +43,16 @@ func TestCatalogFilteredAndSearch(t *testing.T) {
 	}
 	if len(c.Search("", "contacts", 999)) != 0 {
 		t.Fatal("unattributed contacts escaped quarantine")
+	}
+	for _, name := range []string{"Harley-Davidson Scorpion", "Yamaha Rapier", "Dodge Scoot", "Ford Americar", "Ares Roadmaster"} {
+		found := c.Search(name, "vehicles", 10)
+		present := false
+		for _, vehicle := range found {
+			present = present || vehicle.Name == name
+		}
+		if !present {
+			t.Fatalf("missing restored vehicle %s: %v", name, found)
+		}
 	}
 }
 func TestPriorityRacialAndModifiers(t *testing.T) {

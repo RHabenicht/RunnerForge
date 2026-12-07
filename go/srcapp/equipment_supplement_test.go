@@ -116,7 +116,7 @@ func TestSupplementCoverageAndLegacyIdentifiers(t *testing.T) {
 			t.Fatalf("incorrect utility price at rating %d", rating)
 		}
 	}
-	if len(cat.Entries) != 6484 {
+	if len(cat.Entries) != 6553 {
 		t.Fatalf("unexpected active count: %d", len(cat.Entries))
 	}
 	// A future importer must not silently double-add a curated legacy identifier.

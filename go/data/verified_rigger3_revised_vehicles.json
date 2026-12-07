@@ -1,0 +1,426 @@
+[
+  {
+    "id": 5170,
+    "name": "Thundercloud Pinto",
+    "page": 158,
+    "legacy_fields_sha256": "3f8f25e9ff0efd020885653d6786f7c857be571a885cd943b49a215c93490db1"
+  },
+  {
+    "id": 5156,
+    "name": "BMW Blitzen 2050",
+    "page": 158,
+    "legacy_fields_sha256": "21f8720393994c3da020e990be6a12398da590527a60008b5f961a50f1d95a97"
+  },
+  {
+    "id": 5161,
+    "name": "Harley-Davidson Electroglide",
+    "page": 158,
+    "legacy_fields_sha256": "ea9273c9258ceef8b0fb5c9710052c9d64fd37750591a51cb5db6955c3530663"
+  },
+  {
+    "id": 5162,
+    "name": "Harley-Davidson Scorpion",
+    "page": 158,
+    "legacy_fields_sha256": "063568bf6f4c0dd6b1c45c7ecc8441c214e0ac176e1e08ace187a4b9480e2cc9"
+  },
+  {
+    "id": 5163,
+    "name": "Honda Viking",
+    "page": 159,
+    "legacy_fields_sha256": "6c848cd052aaa1ca9cfd75c0198153af275ca521d1c5715b91ab6c7993b295fa"
+  },
+  {
+    "id": 5166,
+    "name": "Gaz-Niki White Eagle",
+    "page": 159,
+    "legacy_fields_sha256": "d6dc1a4cdc1e8975b2978eec7e6f405535a7d3e0ab161396c1260d7fcf5fe14e"
+  },
+  {
+    "id": 5167,
+    "name": "Hyundai Offroader",
+    "page": 159,
+    "legacy_fields_sha256": "cf5911867775969fd82f795a4b004540f6df0aae1fc1b946659b319f53e89d41"
+  },
+  {
+    "id": 5177,
+    "name": "Suzuki Aurora",
+    "page": 159,
+    "legacy_fields_sha256": "0555a7a3e121b35af89d3aa82ed34264da4bf92fbc144884ea71d4df44e8301a"
+  },
+  {
+    "id": 5178,
+    "name": "Yamaha Rapier",
+    "page": 159,
+    "legacy_fields_sha256": "6a2f380e809d94afa51464c74d21536d355a9d597e2e8a42d63d166b1f72f71b"
+  },
+  {
+    "id": 5179,
+    "name": "Dodge Scoot",
+    "page": 160,
+    "legacy_fields_sha256": "202d71552de62c0d950a5cd00d41617fb427a437e32af1a3ec04d6b16c8d3232"
+  },
+  {
+    "id": 5180,
+    "name": "Entertainment Systems Papoose",
+    "page": 160,
+    "legacy_fields_sha256": "5324e7d49d5a4bc98c966ff4eff3d7177e29ff94669ec07a4164b800ccbc855e"
+  },
+  {
+    "id": 5226,
+    "name": "Ferrari Appaloosa Light Scout",
+    "page": 163,
+    "legacy_fields_sha256": "4fe8189ac33b1302027733770d7cfbf39325d8a4f02f8b8040bb05a72209f83a"
+  },
+  {
+    "id": 5227,
+    "name": "LAV-93 Devil Rat",
+    "page": 163,
+    "rename": "LAV-98 Devil Rat",
+    "legacy_fields_sha256": "d58ff98392dfc7e8be487c7c671ded27d8e18d9c3ebbf639c087771e39b3826c"
+  },
+  {
+    "id": 5228,
+    "name": "LAV-103 Striker Light Tank",
+    "page": 164,
+    "legacy_fields_sha256": "f61e4ffe5c4075bd0542766de005d13d8a3044b428fb5cdc526cce1f0447f289"
+  },
+  {
+    "id": 5236,
+    "name": "Mesametric Kodiak",
+    "page": 164,
+    "legacy_fields_sha256": "8b5a48ec4d33affe0d34255e62f145f84cd4fa7e6283d7c402af0f2987350e2c"
+  },
+  {
+    "id": 5237,
+    "name": "Mitsubishi Nightsky",
+    "page": 164,
+    "legacy_fields_sha256": "24e336cb108177477f923d17efa7920edf0932487170c5f730963e04a0a903e8"
+  },
+  {
+    "id": 5238,
+    "name": "Rolls-Royce Phaeton",
+    "page": 164,
+    "legacy_fields_sha256": "0640636386052dc0168d05d0c662ea75b11951b523a3eaf67d92aa598fda78e1"
+  },
+  {
+    "id": 5239,
+    "name": "Ford-Canada Bison",
+    "page": 165,
+    "legacy_fields_sha256": "024147b98f73fa516cee4d20330dbdfcca86d5aa0404a19c1fb0d5a84ebffe0d"
+  },
+  {
+    "id": 5240,
+    "name": "Rolls-Royce Prairie Cat",
+    "page": 165,
+    "legacy_fields_sha256": "f8b381b59f6a061ca03064e383fdd7af72eeefdf2816356ded6f0063a22e2ed1"
+  },
+  {
+    "id": 5241,
+    "name": "Lockheed-Chenowth LSV",
+    "page": 165,
+    "legacy_fields_sha256": "78275e904b57c4189827ef6f6d409257c381536e159be1c966efbb1fef8db579"
+  },
+  {
+    "id": 5243,
+    "name": "Chrysler-Nissan Patrol-1",
+    "page": 165,
+    "legacy_fields_sha256": "5f68cd239d5fec5bdd5bf76e44667b58d000690fecd4cff692e544bd4b19baf3"
+  },
+  {
+    "id": 5248,
+    "name": "Ford Americar",
+    "page": 165,
+    "legacy_fields_sha256": "84fba7e34b26c53d87f64fdc2348d7f110b22f65ae58a25620482dd849850c64"
+  },
+  {
+    "id": 5249,
+    "name": "General Products COP",
+    "page": 166,
+    "legacy_fields_sha256": "3aa535da8cb851a9a4f11baa48bb8c8b2273fc64e70f5bd8442aac177b4add0e"
+  },
+  {
+    "id": 5250,
+    "name": "Lone Star Ford Americar",
+    "page": 166,
+    "legacy_fields_sha256": "fe18fc160ded67986783d3f43d02de1e30b928c4aff12fb5874449124a9ceb8c"
+  },
+  {
+    "id": 5252,
+    "name": "Toyota Elite",
+    "page": 166,
+    "legacy_fields_sha256": "0aba2d55023fe292073251bf52ef825ed6f099ef75ff2391fbaf2d16782a667a"
+  },
+  {
+    "id": 5255,
+    "name": "Gaz-Willys Nomad",
+    "page": 166,
+    "legacy_fields_sha256": "dc697c789134752c224a7c831dfe55d5984265aca818fcd85693578641798d30"
+  },
+  {
+    "id": 5256,
+    "name": "GMC MPUV",
+    "page": 166,
+    "legacy_fields_sha256": "1c7d770a344e7278452ec69f6a557ed783a2a62eaabc14cfff6394df062e735a"
+  },
+  {
+    "id": 5257,
+    "name": "Land Rover Model 2046(Van)",
+    "page": 167,
+    "legacy_fields_sha256": "59b56e1469f8fe3acd0b8b39a21cf613c5cfc0f00be4a174c8a69eda775da280"
+  },
+  {
+    "id": 5258,
+    "name": "Land Rover Model 2046(Pickup)",
+    "page": 167,
+    "legacy_fields_sha256": "c0d241fc1ef3d8b9f3cc446852285f7d3c4e731daf78d692c9977d0b27e1e408"
+  },
+  {
+    "id": 5259,
+    "name": "Nissan-Holden Brumby",
+    "page": 167,
+    "legacy_fields_sha256": "6d236e7965d69c452096467c5c84e3b0114b99398bda9ad571d1fbecca94be5a"
+  },
+  {
+    "id": 5261,
+    "name": "Toyota Gopher",
+    "page": 167,
+    "legacy_fields_sha256": "6e5c987cb264300789802444c650668c07472ed2dcdb072eaf31699f3eb8e22b"
+  },
+  {
+    "id": 5267,
+    "name": "Eurocar Westwind 2000",
+    "page": 167,
+    "legacy_fields_sha256": "672644f1370c6c762fe1bf84fc7eda143318fda697bb96fb315bbad485fd51d3"
+  },
+  {
+    "id": 5268,
+    "name": "Eurocar Westwind 2000 Turbo",
+    "page": 167,
+    "legacy_fields_sha256": "c773d171d81630508146dc54b121f719093f229619e2266d6d35d74c55e43cb9"
+  },
+  {
+    "id": 5269,
+    "name": "Ferrari Open-Wheel Racer",
+    "page": 167,
+    "legacy_fields_sha256": "618c9f01630c66dee688bb5ffcaf8b3a8c61f22bf914f7203882c91f16729d4a"
+  },
+  {
+    "id": 5270,
+    "name": "Honda-GM 3220",
+    "page": 168,
+    "legacy_fields_sha256": "c917a54b56eb29af579867f851d77bb3150d4f77be4370aa881e013e2388b06f"
+  },
+  {
+    "id": 5271,
+    "name": "Honda-GM 3220 Turbo",
+    "page": 168,
+    "legacy_fields_sha256": "ccf483dfbca8865206a86b3368694a3ef88293a767ae9cca5b867755b2334860"
+  },
+  {
+    "id": 5273,
+    "name": "Lone Star Honda-GM 3220 Turbo",
+    "page": 168,
+    "legacy_fields_sha256": "ac1a13ec14a66f33d40783a3faea6dc3f38218c49386622d9efd063f6117ede7"
+  },
+  {
+    "id": 5274,
+    "name": "Saab Dynamit 778 TI",
+    "page": 168,
+    "legacy_fields_sha256": "13fa24a2ac769d9f4d6793a253d0113407dbee13a820c6b871d5501d9323c6d2"
+  },
+  {
+    "id": 5276,
+    "name": "Chrysler-Nissan Jackrabbit(E)",
+    "page": 168,
+    "legacy_fields_sha256": "b8377d8986a6552e91829129dee62766ce3c329fa7e1696eb3de381be8a9c329"
+  },
+  {
+    "id": 5277,
+    "name": "Chrysler-Nissan Jackrabbit(M)",
+    "page": 168,
+    "legacy_fields_sha256": "ad2add4a82e68f6baa709c8453084a3613b589cb5aa0ee779cf2ecd16a05fa1a"
+  },
+  {
+    "id": 5281,
+    "name": "Leyland-Zil Tsarina(E)",
+    "page": 169,
+    "legacy_fields_sha256": "e11ffee115bcce009ba7124fa2de91adacb4b997110f9ba46b99d29f9c6d6eef"
+  },
+  {
+    "id": 5282,
+    "name": "Leyland-Zil Tsarina(M)",
+    "page": 169,
+    "legacy_fields_sha256": "f6e74bdcc120621d54dbff50496741b9e1b1a11b4c89bf6b95017fc555b3a7a3"
+  },
+  {
+    "id": 5284,
+    "name": "Mitsubishi Runabout",
+    "page": 169,
+    "legacy_fields_sha256": "1945b43ee6a66ef2acd847938e23221bd5c974115b5be2dd339dd939e1b6c3d4"
+  },
+  {
+    "id": 5287,
+    "name": "Volkswagen Elektro",
+    "page": 169,
+    "legacy_fields_sha256": "a4d0669ce13d69299a2fcae1eff3d457fd2e9a19d943b5c699441e8d89b3c471"
+  },
+  {
+    "id": 5289,
+    "name": "Conestoga Trailblazer",
+    "page": 169,
+    "legacy_fields_sha256": "fdceb89d030289edc0e88eb0a36c1a2fd015a9fc6c68aa845607e7b46690f1d7"
+  },
+  {
+    "id": 5291,
+    "name": "GMC 4201",
+    "page": 169,
+    "legacy_fields_sha256": "c32af99b59f72f08c4b6e49e0ad5a87c964edad9384be78b4ce3668b574e5af3"
+  },
+  {
+    "id": 5292,
+    "name": "Ares Citymaster",
+    "page": 170,
+    "legacy_fields_sha256": "50592d821f87a2b8dc9070ddbd012de05a09b10c5e718e578c9e249d568a04c9"
+  },
+  {
+    "id": 5293,
+    "name": "Ares Mobmaster",
+    "page": 170,
+    "legacy_fields_sha256": "317251fedb65a61b83da01ca961a979d55d48a07f0548c8af094f3e7922e5c49"
+  },
+  {
+    "id": 5294,
+    "name": "Ares Roadmaster",
+    "page": 170,
+    "legacy_fields_sha256": "f7afbb50341847c03bb6e1fb133e208b8e08e3404a2f1e5a9ee7d2a2cc002311"
+  },
+  {
+    "id": 5295,
+    "name": "DocWagon Ares Citymaster",
+    "page": 170,
+    "legacy_fields_sha256": "b3fd8ff2a596d29503bf3c5b25549b2bfd9664dab59370523bd17dadb5b50433"
+  },
+  {
+    "id": 5296,
+    "name": "DocWagon CRT Ambulance",
+    "page": 170,
+    "legacy_fields_sha256": "752a2b0e0d25ff602a39a4b2bb1b6503d64792bcf4b93d3a8736509aed2812fb"
+  },
+  {
+    "id": 5297,
+    "name": "DocWagon SRT Ambulance",
+    "page": 171,
+    "corrections": {
+      "$Cost": "341200"
+    },
+    "legacy_fields_sha256": "75c62b70df0d354b87668d723c20cd46e987ec0cb150c78bbe28df1de2d14871"
+  },
+  {
+    "id": 5299,
+    "name": "GMC Bulldog Step-Van",
+    "page": 171,
+    "legacy_fields_sha256": "28575776e88b9e6299721916539abd671fe8ab9170dd159933a27732ccdf6603"
+  },
+  {
+    "id": 5300,
+    "name": "GMC Bulldog Step-Van(Security)",
+    "page": 171,
+    "legacy_fields_sha256": "161f84343e5d8356fb96cc9a3a5ce48633f45751685ab508b196edd2f04447ac"
+  },
+  {
+    "id": 5301,
+    "name": "Leyland-Rover Trans(E Cl Bed)",
+    "page": 171,
+    "legacy_fields_sha256": "370dd29dfee34c1fbb2ebfcf7f0be6d7bca1a2e523f0ae6bcbfdc8ae44763e69"
+  },
+  {
+    "id": 5302,
+    "name": "Leyland-Rover Trans(E Mini)",
+    "page": 171,
+    "legacy_fields_sha256": "40f204ddd20790a1cb3322baaea625d6e67c3b22052f0cc283f4839735de788a"
+  },
+  {
+    "id": 5303,
+    "name": "Leyland-Rover Trans(E Pickup)",
+    "page": 171,
+    "legacy_fields_sha256": "bcf3b2e3e910805a53f0e88346b4731bbcb9fe6e0692c063bb9936cda292cb89"
+  },
+  {
+    "id": 5304,
+    "name": "Leyland-Rover Trans(G Cl Bed)",
+    "page": 171,
+    "legacy_fields_sha256": "9db0d6ee19870f433d56e8fbd23e99624a326a02a1000103bc90677076126f5a"
+  },
+  {
+    "id": 5305,
+    "name": "Leyland-Rover Trans(G Mini)",
+    "page": 171,
+    "legacy_fields_sha256": "6c395b4e24d4e521a93b9f119c04e9264dd042af95a0811fd9dfcad0c43e1bc7"
+  },
+  {
+    "id": 5306,
+    "name": "Leyland-Rover Trans(G Pickup)",
+    "page": 171,
+    "corrections": {
+      "Cargo/Load": "50/1350"
+    },
+    "legacy_fields_sha256": "5593ce3516856f4ed1c4a3932b98657ed74e5637318886b32e938bcab77c330b"
+  },
+  {
+    "id": 5307,
+    "name": "Lone Star Black Mariah USPTV",
+    "page": 171,
+    "legacy_fields_sha256": "b6b4c6420f75b340e4c46be841481b0f1984236d9ad6cfa50f91b437829584d8"
+  },
+  {
+    "id": 5308,
+    "name": "Renault-Fiat Eurovan(Camper)",
+    "page": 172,
+    "legacy_fields_sha256": "7a84eacc6b80e2c6a7c3d784497f423e5975827a2a57715008d5ed37b299e4a4"
+  },
+  {
+    "id": 5309,
+    "name": "Renault-Fiat Eurovan(Cov. Bed)",
+    "page": 172,
+    "legacy_fields_sha256": "a05a502c2269e9ba9825182f0f07f6227e53ad515aea8693f4bace90df453336"
+  },
+  {
+    "id": 5310,
+    "name": "Renault-Fiat Eurovan(Pickup)",
+    "page": 172,
+    "legacy_fields_sha256": "af73ca5d2f5768adb5fd3c438648a3100da0d06857ceb57f0da30892a3ded025"
+  },
+  {
+    "id": 5312,
+    "name": "V-W Superkombi III",
+    "page": 172,
+    "legacy_fields_sha256": "eb66675504b3774f0b854b7e1792d9bae8ef72ba035c4b2034dcf42e9f0cbc90"
+  },
+  {
+    "id": 5313,
+    "name": "V-W Superkombi III(Cov. Bed)",
+    "page": 172,
+    "legacy_fields_sha256": "cfbc89be5041fb6f4e02aa19d8b330d8d150dff162fd7fce42acdd9fe2b56cc8"
+  },
+  {
+    "id": 5314,
+    "name": "V-W Superkombi III(Flat Bed)",
+    "page": 172,
+    "legacy_fields_sha256": "b97844c3c19874188c1a2a00ce41d76a60720b20a24e6f6e1eabf7bddb6a4031"
+  },
+  {
+    "id": 5315,
+    "name": "V-W Superkombi III(Pickup)",
+    "page": 172,
+    "corrections": {
+      "Cargo/Load": "4/340"
+    },
+    "legacy_fields_sha256": "8d398dbebc896bf6befb2f9a8e68837782603a03048b1453446c91139e151d40"
+  },
+  {
+    "id": 5316,
+    "name": "V-W Superkombi III(RV)",
+    "page": 172,
+    "legacy_fields_sha256": "e8471d126bbedc42d33ba8377597556000e250a7458f5d2cbf2a0bf65ca039c0"
+  }
+]

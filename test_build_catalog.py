@@ -11,7 +11,8 @@ class CatalogTests(unittest.TestCase):
     def test_policy(self):
         for sources, expected in [
             ([], False), (['sr3'], True), (['sr3', 'sr2'], False),
-            (['tss'], False), (['r3'], False), (['unknown'], False),
+            (['tss'], False), (['r3'], False), (['r3r'], True),
+            (['unknown'], False),
         ]:
             with self.subTest(sources=sources):
                 self.assertEqual(catalog.valid({'sources': sources}, catalog.APPROVED), expected)
@@ -45,6 +46,32 @@ class CatalogTests(unittest.TestCase):
                 catalog.write_catalog([], [{'id': 1}, {'id': 1}], [],
                                       output, pathlib.Path(directory) / 'quarantine.json')
             self.assertFalse(output.exists())
+
+    def test_revised_bikes_cars_and_remaining_legacy_exclusions(self):
+        root = pathlib.Path(__file__).parent
+        active = json.loads((root / 'go/srcapp/catalog.json').read_text())
+        excluded = json.loads((root / 'go/data/quarantine.json').read_text())
+        with tempfile.TemporaryDirectory() as directory:
+            output = pathlib.Path(directory) / 'catalog.json'
+            quarantine = pathlib.Path(directory) / 'quarantine.json'
+            result = catalog.write_catalog(
+                copy.deepcopy(active['books']), copy.deepcopy(active['entries'] + excluded),
+                active['parser_warnings'], output, quarantine,
+            )
+            by_id = {row['id']: row for row in result['entries']}
+            self.assertEqual(by_id[5162]['sources'], ['r3r', 'sr3'])
+            self.assertEqual(by_id[5162]['fields']['Book.Page'], 'sr3.308, r3r.158')
+            self.assertEqual(by_id[5227]['name'], 'LAV-98 Devil Rat')
+            self.assertEqual(by_id[5297]['fields']['$Cost'], '341200')
+            self.assertEqual(by_id[5315]['fields']['Cargo/Load'], '4/340')
+            self.assertEqual(result['statistics']['vehicles']['retained'], 135)
+            remaining = json.loads(quarantine.read_text())
+            self.assertTrue(any(row['kind'] == 'vehicles' and 'sr2' in row['sources']
+                                for row in remaining))
+            first = (output.read_bytes(), quarantine.read_bytes())
+            catalog.write_catalog(result['books'], result['entries'] + remaining,
+                                  active['parser_warnings'], output, quarantine)
+            self.assertEqual(first, (output.read_bytes(), quarantine.read_bytes()))
 
 
 if __name__ == '__main__':
