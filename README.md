@@ -10,6 +10,7 @@ RunnerForge is a standalone redevelopment of the classic NSRCG character creatio
 
 - Native Windows application and per-user installer, with optional desktop shortcut and preservation of user-created saves on uninstall.
 - Six-second Windows startup splash using the embedded violet RunnerForge banner, with NightLife, Spoon and original NSRCG credits.
+- Neon violet serpent application icon on the executable, main window, taskbar, shortcuts and installer.
 - Priority and adjustable Build Point creation, standard metatypes, 14 Companion metavariants, and an optional external NightLife pack containing all 16 rebuilt races (see [race-pack documentation](race-packs/README.md)).
 - Custom race editor, reusable/importable/exportable race definitions, attribute modifiers, editable point costs and editable Priority A–E race costs.
 - Starting ghoul transformation and seven shapeshifter species with separate physical forms, recorded GM decisions and advancement.
@@ -81,13 +82,17 @@ Historical CI tests used Windows Server 2022 to exercise native controls, PDF ou
 
 ## Catalog and limits
 
-The embedded catalog contains 6,484 active records, including 35 individually checked additions. The original quarantine archive contains 2,633 records, of which 24 have reviewed active counterparts. Source filtering does not establish that each record was verified against its book.
+The current development catalog loads 6,518 base records plus 38 curated supplement entries (6,556 unique IDs), including 69 vehicle rows checked against *Rigger 3 Revised* (11 bikes and 58 cars). The quarantine archive contains 2,564 records, of which 24 have reviewed active counterparts. See [vehicle catalog audit](docs/VEHICLE_CATALOG_AUDIT_2026-12-06.md) for the remaining source checks. Source filtering alone does not establish that each record was verified against its book.
+
+On the Catalog page, choose **Enter custom weapon…** or **Enter custom vehicle…** to record an item made in the shop. Enter its name, shop price, statistics and modifications manually, then check **Authorize custom weapon/vehicle shop import** before applying. The entry appears in Gear or Vehicles with its authorization and manual details on the character sheet. It does not change the published catalog.
 
 Custom racial traits and many catalog modifiers are reference text. Remaining compound implant combinations, complete limb enhancement effects, augmentation stacking, advanced magic, otaku and full legacy-field fidelity still need implementation or verification. The application does not yet provide complete SR3 legality checking.
 
 ## Development
 
 Build with Go using the version in go/go.mod. Python 3 is required for catalog tools. Inno Setup 6 builds the installer on Windows. From the source root, run `powershell -NoProfile -ExecutionPolicy Bypass -File installer/Build-RunnerForge.ps1` to test, build, compile the installer and write SHA-256 checksums locally without GitHub Actions. Use `-IsolatedInstallTest` only in a disposable Windows VM or fresh test account. This script is not yet verified on Windows.
+
+When changing the icon or manifest, run `python tools/build_manifest_resource.py` to regenerate the checked-in Windows resource before building. `python tools/verify_manifest.py go/RunnerForge.exe` checks both embedded resources.
 
 ```sh
 python -m unittest discover -s . -p 'test_*.py'

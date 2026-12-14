@@ -20,6 +20,7 @@ var contentsGroup string
 var contentsIndex = -1
 var contentsLoading bool
 var contentsDirty bool
+var contentsImportType string
 
 func editorGroups() []string {
 	return append([]string{"Skills", "Character", "Attributes", "Ghoul creation", "Shapeshifter creation", "Implant installation", "Implant network", "Initiative profiles", "Cyberdeck loadout"}, srcapp.PossessionGroups...)
@@ -47,6 +48,30 @@ func openContents() {
 	if contentsWindow != 0 {
 		user32.NewProc("EnableWindow").Call(window, 0)
 	}
+}
+func openCustomShopImport(kind string) {
+	if kind != "vehicle" && kind != "weapon" {
+		return
+	}
+	if contentsWindow != 0 && !contentsMayDiscard(contentsWindow) {
+		return
+	}
+	openContents()
+	if contentsWindow == 0 {
+		return
+	}
+	contentsGroup = "Gear"
+	if kind == "vehicle" {
+		contentsGroup = "Vehicles"
+	}
+	for i, group := range editorGroups() {
+		if group == contentsGroup {
+			send(contentsFields[1], CB_SETCURSEL, uintptr(i), 0)
+			break
+		}
+	}
+	contentsImportType = kind
+	contentsRefresh()
 }
 func contentCtl(parent uintptr, class, label string, style uint32, x, y, w, h, id int) uintptr {
 	ex, style := modernControlStyle(class, style)
@@ -129,6 +154,15 @@ func contentsRefresh() {
 }
 func contentsLoad() {
 	enable := user32.NewProc("EnableWindow")
+	procShow.Call(contentsFields[109], 0)
+	selectedImportApproved := false
+	if (contentsGroup == "Gear" || contentsGroup == "Vehicles") && contentsIndex >= 0 {
+		list := *app.char.Possessions(contentsGroup)
+		if contentsIndex < len(list) {
+			contentsImportType = list[contentsIndex].CustomShopType
+			selectedImportApproved = list[contentsIndex].CustomShopAuthorized
+		}
+	}
 	for _, id := range []int{100, 101, 102} {
 		allowed := uintptr(1)
 		if ((contentsGroup == "Initiative profiles" || contentsGroup == "Cyberdeck loadout") && id != 101) || contentsGroup == "Attributes" || ((contentsGroup == "Implant installation" || contentsGroup == "Implant network") && (id != 101 || contentsIndex < 0)) || ((contentsGroup == "Ghoul creation" || contentsGroup == "Shapeshifter creation") && (id != 101 || (contentsGroup == "Ghoul creation" && app.char.Career))) {
@@ -187,6 +221,11 @@ func contentsLoad() {
 	if contentsGroup == "Lifestyles" {
 		labels[16] = "Price per paid period ¥ (blank = unresolved)"
 		labels[17] = "Paid periods (1 for a lump-sum purchase)"
+	}
+	if contentsImportType != "" {
+		labels[12] = "Shop / source (optional)"
+		labels[15] = "Custom " + contentsImportType + " statistics and modifications (enter manually)"
+		labels[16] = "Shop price ¥ (required)"
 	}
 	if contentsGroup == "Shapeshifter creation" {
 		loadShapeshifterContents()
@@ -333,6 +372,20 @@ func contentsLoad() {
 			set(contentsFields[16], strconv.Itoa(*p.UnitCost))
 		}
 	}
+	showImport := (contentsGroup == "Vehicles" && contentsImportType == "vehicle") || (contentsGroup == "Gear" && contentsImportType == "weapon")
+	if showImport {
+		set(contentsFields[109], "Authorize custom "+contentsImportType+" shop import")
+	}
+	checked := uintptr(0)
+	if selectedImportApproved {
+		checked = BST_CHECKED
+	}
+	send(contentsFields[109], BM_SETCHECK, checked, 0)
+	show = uintptr(0)
+	if showImport {
+		show = SW_SHOW
+	}
+	procShow.Call(contentsFields[109], show)
 }
 func extraKnowledge(ch *srcapp.Character) int {
 	if ch.BuildPoints != nil {
@@ -543,6 +596,11 @@ func contentsApply() error {
 		}
 		p.Notes = get(contentsFields[15])
 		p.Quantity = quantity
+		if contentsImportType != "" {
+			if err := p.AuthorizeCustomShopImport(contentsImportType, send(contentsFields[109], BM_GETCHECK, 0, 0) == BST_CHECKED); err != nil {
+				return err
+			}
+		}
 		if contentsIndex < 0 {
 			*list = append(*list, p)
 			if contentsGroup == "Cyberware" && app.char.LegacyEssence != nil {
@@ -557,6 +615,7 @@ func contentsApply() error {
 	}
 	app.dirty = true
 	app.update()
+	contentsImportType = ""
 	contentsRefresh()
 	return nil
 }
@@ -575,6 +634,7 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		contentsLabels = map[int]uintptr{}
 		contentsGroup = "Skills"
 		contentsIndex = -1
+		contentsImportType = ""
 		group := contentCtl(hwnd, "COMBOBOX", "", CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL, 15, 15, 230, 300, 1)
 		for _, s := range editorGroups() {
 			send(group, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(s))))
@@ -612,6 +672,7 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		contentCtl(hwnd, "BUTTON", "Raise skill (karma)", WS_TABSTOP, 265, 475, 210, 30, 104)
 		contentCtl(hwnd, "BUTTON", "Learn / raise specialization", WS_TABSTOP, 490, 475, 230, 30, 105)
 		contentCtl(hwnd, "BUTTON", "Construction options…", WS_TABSTOP, 265, 475, 210, 30, 106)
+		contentCtl(hwnd, "BUTTON", "", BS_AUTOCHECKBOX|WS_TABSTOP, 265, 475, 455, 28, 109)
 		contentsFields[200] = hwnd
 		contentsRefresh()
 		return 0
@@ -634,9 +695,13 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		if !contentsLoading && notification == EN_CHANGE && id >= 10 && id <= 17 {
 			contentsDirty = true
 		}
+		if !contentsLoading && id == 109 && notification == 0 { // BN_CLICKED
+			contentsDirty = true
+		}
 		if id == 1 && notification == CBN_SELCHANGE {
 			if contentsMayDiscard(hwnd) {
 				contentsGroup = contentComboValue(1)
+				contentsImportType = ""
 				contentsRefresh()
 			} else {
 				for i, g := range editorGroups() {
@@ -651,6 +716,7 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 				i := send(contentsFields[2], LB_GETCURSEL, 0, 0)
 				if i != LB_ERR {
 					contentsIndex = int(i)
+					contentsImportType = ""
 					contentsLoad()
 				}
 			} else {

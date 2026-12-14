@@ -63,12 +63,24 @@ func LoadCatalogue() (*Catalogue, error) {
 	return &x, nil
 }
 func (c *Catalogue) Search(q, kind string, limit int) []Item {
+	return c.search(q, kind, limit, false)
+}
+
+// SearchPlayer omits catalog records unavailable to player characters.
+func (c *Catalogue) SearchPlayer(q, kind string, limit int) []Item {
+	return c.search(q, kind, limit, true)
+}
+
+func (c *Catalogue) search(q, kind string, limit int, playerOnly bool) []Item {
 	q = strings.ToLower(strings.TrimSpace(q))
 	xs := make([]Item, 0)
 	if limit <= 0 {
 		limit = 100
 	}
 	for _, v := range c.Entries {
+		if playerOnly && v.PlayerMedicalGearRestricted() {
+			continue
+		}
 		if kind != "" && kind != "all" && v.Kind != kind {
 			continue
 		}
@@ -93,6 +105,10 @@ type Rated struct {
 	LinkedAttribute           string         `json:"linked_attribute,omitempty"`
 }
 type Possession struct {
+	GMApproved           bool     `json:"gm_approved,omitempty"`
+	GMPriceEntered       bool     `json:"gm_price_entered,omitempty"`
+	CustomShopType       string   `json:"custom_shop_type,omitempty"`
+	CustomShopAuthorized bool     `json:"custom_shop_authorized,omitempty"`
 	DNIAdapted           bool     `json:"dni_adapted,omitempty"`
 	NetworkID            string   `json:"network_id,omitempty"`
 	NetworkHost          string   `json:"network_host,omitempty"`
@@ -124,6 +140,7 @@ type Possession struct {
 	Raw                  string   `json:"raw,omitempty"`
 }
 type Character struct {
+	StressRules          bool                  `json:"stress_rules,omitempty"`
 	DeckLoadout          *DeckLoadout          `json:"deck_loadout,omitempty"`
 	WiredActiveLevel     *int                  `json:"wired_active_level,omitempty"`
 	MatrixSetup          *MatrixSetup          `json:"matrix_setup,omitempty"`
@@ -280,7 +297,7 @@ func (ch *Character) Reaction() int {
 	if ch.Shapeshifter != nil {
 		return ch.FormReaction(ch.Shapeshifter.Form)
 	}
-	return (ch.ReactionQuickness()+ch.BiologicalNaturalAttribute("Intelligence"))/2 + ch.CyberReactionMod()
+	return (ch.ReactionQuickness()+ch.BiologicalNaturalAttribute("Intelligence"))/2 + ch.ReflexAugmentation().Reaction
 }
 
 var reMod = regexp.MustCompile(`(?i)([+\-]\d+)\s*RCT`)
@@ -296,7 +313,7 @@ func totalMods(cys []Possession, re *regexp.Regexp) int {
 	}
 	return s
 }
-func (ch *Character) CyberReactionMod() int { return ch.ReflexAugmentation().Reaction }
+func (ch *Character) CyberReactionMod() int { return ch.technologicalReflexAugmentation().Reaction }
 func (ch *Character) InitiativeDice() int {
 	if ch.Shapeshifter != nil {
 		return ch.FormInitiativeDice(ch.Shapeshifter.Form)
@@ -469,7 +486,11 @@ func LoadJSON(path string) (*Character, error) {
 	return &c, nil
 }
 func (ch *Character) AddItem(it Item) {
-	p := Possession{Name: it.Name, CatalogID: it.ID, Kind: it.Kind, Source: strings.Join(it.Sources, ", "), Quantity: 1}
+	ch.addItem(it, false, nil)
+}
+
+func (ch *Character) addItem(it Item, approved bool, gmPrice *int) {
+	p := Possession{GMApproved: approved, GMPriceEntered: gmPrice != nil, Name: it.Name, CatalogID: it.ID, Kind: it.Kind, Source: strings.Join(it.Sources, ", "), Quantity: 1}
 	if rating, err := strconv.Atoi(fmt.Sprint(it.Fields["Rating"])); err == nil && rating > 0 {
 		p.Rating = rating
 	}
@@ -477,6 +498,10 @@ func (ch *Character) AddItem(it Item) {
 		p.Rating = rating
 	}
 	if price, err := strconv.Atoi(strings.ReplaceAll(fmt.Sprint(it.Fields["$Cost"]), ",", "")); err == nil && price >= 0 {
+		p.UnitCost = &price
+	}
+	if gmPrice != nil {
+		price := *gmPrice
 		p.UnitCost = &price
 	}
 	if notes, ok := it.Fields["Notes"].(string); ok {

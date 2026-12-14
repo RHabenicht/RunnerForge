@@ -166,7 +166,7 @@ func (ch *Character) BiowareBurdenSummary() string {
 	}
 	r := ch.BiowareBurden()
 	s := fmt.Sprintf("Bioware burden (undamaged): healing TN +%d; physical overflow %d boxes; excessive-bioware resistance dice -%d and healing dice -%d; recurring lifestyle adjustment %+d%% (advisory; existing purchases unchanged).", r.HealingTargetModifier, r.Overflow, r.ExcessResistanceDice, r.ExcessHealingDice, r.LifestylePercent)
-	if r.Overstressed {
+	if r.Overstressed && ch.StressRules {
 		s += " System overstress: all bioware treated as Light Stress."
 	}
 	if r.Provisional {

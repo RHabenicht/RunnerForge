@@ -380,6 +380,30 @@ func TestNativeCustomRaceEditor(t *testing.T) {
 	if m, ok := app.char.MatrixProfile(); !ok || m.Dice != 4 {
 		t.Fatalf("native Matrix setting: %+v", m)
 	}
+	app.char.Decks = []srcapp.Possession{{Name: "CMT Avatar"}}
+	contentsGroup = "Cyberdeck loadout"
+	contentsRefresh()
+	set(contentsFields[10], "CMT Avatar")
+	set(contentsFields[11], "7/5/5/6/5")
+	set(contentsFields[14], "20")
+	set(contentsFields[15], "Sleaze|6|108|active\r\nBrowse|6|36|active\r\nArmor|6|108|stored")
+	if err := contentsApply(); err != nil {
+		t.Fatalf("native stock deck editor: %v", err)
+	}
+	if app.char.DeckLoadout == nil || app.char.DeckLoadout.DetectionFactor() != 6 || app.char.DeckLoadout.StorageMP != 1400 || len(app.char.DeckIssues()) != 0 {
+		t.Fatalf("native deck loadout: %+v, issues: %v", app.char.DeckLoadout, app.char.DeckIssues())
+	}
+	if app.char.MatrixSetup.MPCP != 7 || app.char.MatrixSetup.ResponseIncrease != 1 || app.char.MatrixSetup.Interface != "hot" {
+		t.Fatalf("native Matrix synchronization: %+v", app.char.MatrixSetup)
+	}
+	set(contentsFields[15], "Sleaze|8|108|active")
+	if err := contentsApply(); err == nil || app.char.DeckLoadout.Utilities[0].Rating != 6 {
+		t.Fatal("invalid native deck edit changed the saved loadout")
+	}
+	set(contentsFields[10], "")
+	if err := contentsApply(); err != nil || app.char.DeckLoadout != nil || app.char.MatrixSetup.MPCP != 7 {
+		t.Fatalf("native deck clear did not retain independent Matrix profile: %v", err)
+	}
 	contentsDirty = false
 	procDestroy.Call(contentsWindow)
 	resizeMain(1000, 550)

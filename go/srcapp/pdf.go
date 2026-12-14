@@ -118,6 +118,9 @@ func (ch *Character) ExportPDF(w io.Writer) error {
 		section(group)
 		for _, item := range *items {
 			s := item.Name
+			if item.CustomShopType != "" {
+				s += "  •  Custom " + item.CustomShopType + " shop import (authorized)"
+			}
 			if item.Rating != 0 {
 				s += fmt.Sprintf("  •  Rating %d", item.Rating)
 			}

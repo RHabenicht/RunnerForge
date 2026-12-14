@@ -4,6 +4,7 @@ AppName=RunnerForge
 AppVersion=0.2.0
 AppVerName=RunnerForge 0.2.0 development
 AppPublisher=NightLife
+SetupIconFile=..\go\cmd\nsrcgii\assets\runnerforge.ico
 DefaultDirName={localappdata}\Programs\RunnerForge
 DefaultGroupName=RunnerForge
 PrivilegesRequired=lowest

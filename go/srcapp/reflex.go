@@ -1,6 +1,11 @@
 package srcapp
 
-import "fmt"
+import (
+	"fmt"
+	"regexp"
+	"strconv"
+	"strings"
+)
 
 // SR3 pp.300–303; M&M pp.30,66,74,77. Physical mode only, installed
 // active reflex systems. Unknown legacy modifiers remain provisional.
@@ -9,7 +14,7 @@ type ReflexAugmentation struct {
 	Issues                    []string
 }
 
-func (ch *Character) ReflexAugmentation() ReflexAugmentation {
+func (ch *Character) technologicalReflexAugmentation() ReflexAugmentation {
 	var r ReflexAugmentation
 	if ch.Shapeshifter != nil {
 		return r
@@ -139,6 +144,69 @@ func (ch *Character) ReflexAugmentation() ReflexAugmentation {
 	}
 	return r
 }
+
+// SR3 p.169: each level adds +2 Reaction and +1 initiative die. The
+// catalogue stores three distinct powers, not a repeatable rating-1 power.
+var improvedReflexesName = regexp.MustCompile(`(?i)^(?:imp\.?|improved)\s+reflexes(?:\s+(?:level|lev\.?)\s*|\s*)([123])?$`)
+
+func improvedReflexesLevel(p Possession) (int, bool) {
+	if p.CatalogID >= 4838 && p.CatalogID <= 4840 {
+		return p.CatalogID - 4837, true
+	}
+	// Legacy/manual possessions may not carry the current catalogue ID.
+	match := improvedReflexesName.FindStringSubmatch(strings.TrimSpace(p.Name))
+	if match == nil {
+		return 0, false
+	}
+	if match[1] != "" {
+		n, _ := strconv.Atoi(match[1])
+		return n, true
+	}
+	return p.Rating, true
+}
+
+func (ch *Character) adeptReflexAugmentation() ReflexAugmentation {
+	var r ReflexAugmentation
+	level, count := 0, 0
+	for _, p := range ch.AdeptPowers {
+		n, ok := improvedReflexesLevel(p)
+		if !ok {
+			continue
+		}
+		if n < 1 || n > 3 || p.Count() < 1 {
+			r.Issues = append(r.Issues, "Improved Reflexes requires level 1, 2 or 3 and quantity 1")
+			continue
+		}
+		count += p.Count()
+		level = max(level, n)
+	}
+	if count > 1 {
+		r.Issues = append(r.Issues, "Improved Reflexes: select only one level; levels do not stack")
+	}
+	if count > 0 && ch.MagicChoice() == "Adept" && ch.Magic() > 0 {
+		r.Reaction, r.Dice = 2*level, level
+	}
+	return r
+}
+
+func (ch *Character) ReflexAugmentation() ReflexAugmentation {
+	r := ch.technologicalReflexAugmentation()
+	a := ch.adeptReflexAugmentation()
+	r.Issues = append(r.Issues, a.Issues...)
+	if !ch.AdeptPowersActive() || a.Dice == 0 {
+		return r
+	}
+	if r.Reaction != 0 || r.Dice != 0 || r.Quickness != 0 {
+		// Preserve the existing technological profile on an invalid combined
+		// loadout; explicitly flag the conflict rather than stacking bonuses.
+		r.Issues = append(r.Issues, "Improved Reflexes cannot combine with other Reaction or Initiative enhancements (SR3 p.169)")
+		return r
+	}
+	r.Reaction += a.Reaction
+	r.Dice += a.Dice
+	return r
+}
+
 func (ch *Character) articulationApplies() bool {
 	p := ch.PhysicalAugmentation()
 	n, delta := 0, 0

@@ -74,6 +74,8 @@ func (ch *Character) FormReaction(form string) int {
 	n := (ch.FormAttribute("Quickness", form) + ch.FormAttribute("Intelligence", form)) / 2
 	if form == "Animal" {
 		n++
+	} else if form == "Human" {
+		n += ch.adeptReflexAugmentation().Reaction
 	}
 	return n
 }
@@ -87,6 +89,8 @@ func (ch *Character) FormInitiativeDice(form string) int {
 		if s.movement == "" || s.movement == ch.Shapeshifter.Movement {
 			n += s.initiative
 		}
+	} else if form == "Human" {
+		n += ch.adeptReflexAugmentation().Dice
 	}
 	return n
 }

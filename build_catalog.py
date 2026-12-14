@@ -9,12 +9,14 @@ import argparse, json, re, collections, pathlib, hashlib
 
 REMOVED = {'sr1','sr2','tss','cb1','cb2','cb3','cb4','cp','pw','n/sl','nagee','nagee7','nagee8','nagee9','adh','bjf','ray'}
 # Only explicitly approved legacy source codes may enter the catalog.
-# Original r3 records require individual verification against Revised.
-APPROVED = {'sr3', 'src', 'cc', 'mits', 'mm', 'mat', 'sota', 'sta2', 'twl', 'yotc'}
+# Original r3 records require individual verification against Revised. The
+# verified subset below receives a separate r3r citation; r3 stays excluded.
+APPROVED = {'sr3', 'src', 'cc', 'mits', 'mm', 'mat', 'sota', 'sta2', 'twl', 'yotc', 'r3r'}
 FILES = {'gear':'GEAR.DAT','cyberware':'cyber.dat','bioware':'bioware.dat','adept_powers':'adept.dat','spells':'SPELLS.DAT','vehicles':'vehicles.dat','cyberdecks':'DECK.dat','edges_flaws':'EDGE.DAT','magic_gear':'MAGEGEAR.DAT','contacts':'contacts.dat','skills':'SKILLS.DAT','totems':'TOTEMS.DAT'}
 TYPE_LINE=re.compile(r'^0-(\d+)\|')
 ITEM_LINE=re.compile(r'^(\d+)-\*\s*(.*?)\s+(\d+)$')
 SOURCE_REF=re.compile(r'\b([a-z][a-z0-9/]+)\.(\d+|[x?]{2,3}|[a-z]\d+)\b',re.I)
+REVISED_VEHICLES = pathlib.Path(__file__).parent / 'go/data/verified_rigger3_revised_vehicles.json'
 
 def load_books(base):
     books=[]
@@ -34,6 +36,57 @@ def refs(fields,known):
 def valid(rec, allowed):
     rr=rec['sources']
     return bool(rr) and all(r in allowed for r in rr)
+
+
+def verify_revised_vehicles(books, records):
+    """Promote only vehicle rows checked against the user's Revised scan.
+
+    The manifest pins names and printed pages to the original stable IDs.
+    A changed source row must be reviewed before it can be promoted.
+    """
+    checked = json.loads(REVISED_VEHICLES.read_text(encoding='utf-8'))
+    if len({row['id'] for row in checked}) != len(checked):
+        raise ValueError('Duplicate verified vehicle ID')
+    verified = {row['id']: row for row in checked}
+    for record in records:
+        row = verified.get(record['id'])
+        if row is None:
+            continue
+        if record['kind'] != 'vehicles' or record['name'] not in (row['name'], row.get('rename')):
+            raise ValueError(f'Vehicle {record["id"]} no longer matches the verified source row')
+        if 'r3r' in record['sources']:
+            if record['id'] == 5291:
+                fields = record['fields']
+                if (fields.get('Seating') not in ('2d+1x', '2+1b') or
+                        fields.get('Entry') not in (None, '2d+1x')):
+                    raise ValueError('GMC 4201 changed since Revised p. 169 seating verification')
+                fields.update(row['corrections'])
+            continue  # Rechecking an already curated catalog is idempotent.
+        if 'r3' not in record['sources'] or not re.search(r'\br3\.\d+\b', record['fields'].get('Book.Page', '')):
+            raise ValueError(f'Vehicle {record["id"]} lost its original Rigger 3 citation')
+        digest = hashlib.sha256(json.dumps(record['fields'], sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
+        if digest != row['legacy_fields_sha256']:
+            raise ValueError(f'Vehicle {record["id"]} changed since its Revised comparison')
+        record['name'] = row.get('rename', row['name'])
+        record['sources'] = ['r3r' if code == 'r3' else code for code in record['sources']]
+        record['fields']['Book.Page'] = re.sub(
+            r'\br3\.\d+\b', f'r3r.{row["page"]}', record['fields']['Book.Page']
+        )
+        record['fields'].update(row.get('corrections', {}))
+    if not any(book['code'] == 'r3r' for book in books):
+        books.append(dict(name='Rigger 3 Revised', code='r3r', default=True, allowed=True))
+
+def verify_core_name_corrections(records):
+    for record in records:
+        if record['id'] != 2490:
+            continue
+        if (record['kind'] != 'gear' or record['name'] not in
+                ('Sony CB500 Cybercam', 'Sony CB5000 Cybercam') or
+                'sr3' not in record['sources'] or
+                record['fields'].get('Book.Page') != 'sr3.292' or
+                record['fields'].get('$Cost') != '2700'):
+            raise ValueError('Sony Cybercam ID 2490 changed since SR3 p. 292 verification')
+        record['name'] = 'Sony CB5000 Cybercam'
 
 def parse_generic(path,kind,known):
     types={};branch=[];out=[];warnings=[]
@@ -119,6 +172,8 @@ def parse_totems(path,known):
 
 def write_catalog(books, records, warnings, outpath, quarantine_path):
     """Partition records without renumbering existing character references."""
+    verify_revised_vehicles(books, records)
+    verify_core_name_corrections(records)
     allowed = {book['code'] for book in books if book['code'] in APPROVED}
     for book in books:
         book['allowed'] = book['code'] in allowed

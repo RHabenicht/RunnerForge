@@ -15,31 +15,38 @@ func workArea() rectangle {
 type minMaxInfo struct{ Reserved, MaxSize, MaxPosition, MinTrackSize, MaxTrackSize point }
 
 const (
-	ID_SETUP_PAGE         = 113
-	ID_CATALOG_PAGE       = 114
-	ID_BRAND              = 300
-	ID_SUBTITLE           = 301
-	ID_PAGE_TITLE         = 302
-	ID_SUMMARY_TITLE      = 303
-	ID_NAME_LABEL         = 310
-	ID_RACE_LABEL         = 311
-	ID_METHOD_LABEL       = 312
-	ID_BUDGET_LABEL       = 313
-	ID_MAGIC_LABEL        = 314
-	ID_RESOURCES_LABEL    = 315
-	ID_PRIORITY_LABEL     = 320
-	ID_ATTR_LABEL         = 330
-	ID_ATTR_TITLE         = 336
-	ID_SKILL_LABEL        = 337
-	ID_SKILL_RATING_LABEL = 338
-	ID_STATUS             = 340
-	ID_SEARCH_LABEL       = 341
-	ID_CATEGORY_LABEL     = 342
-	ID_RESULT_LABEL       = 343
-	ID_FUNDS_LABEL        = 344
-	ID_FUNDS_VALUE        = 345
-	ID_ESSENCE_LABEL      = 346
-	ID_ESSENCE_VALUE      = 347
+	ID_SETUP_PAGE           = 113
+	ID_CATALOG_PAGE         = 114
+	ID_BRAND                = 300
+	ID_SUBTITLE             = 301
+	ID_PAGE_TITLE           = 302
+	ID_SUMMARY_TITLE        = 303
+	ID_NAME_LABEL           = 310
+	ID_RACE_LABEL           = 311
+	ID_METHOD_LABEL         = 312
+	ID_BUDGET_LABEL         = 313
+	ID_MAGIC_LABEL          = 314
+	ID_RESOURCES_LABEL      = 315
+	ID_PRIORITY_LABEL       = 320
+	ID_ATTR_LABEL           = 330
+	ID_ATTR_TITLE           = 336
+	ID_SKILL_LABEL          = 337
+	ID_SKILL_RATING_LABEL   = 338
+	ID_STATUS               = 340
+	ID_SEARCH_LABEL         = 341
+	ID_CATEGORY_LABEL       = 342
+	ID_RESULT_LABEL         = 343
+	ID_FUNDS_LABEL          = 344
+	ID_FUNDS_VALUE          = 345
+	ID_ESSENCE_LABEL        = 346
+	ID_ESSENCE_VALUE        = 347
+	ID_OPTIONAL_RULES_LABEL = 348
+	ID_STRESS_RULES         = 349
+	ID_GM_APPROVAL          = 350
+	ID_GM_PRICE_LABEL       = 351
+	ID_GM_PRICE             = 352
+	ID_CUSTOM_WEAPON        = 353
+	ID_CUSTOM_VEHICLE       = 354
 )
 
 var currentPage int
@@ -99,7 +106,7 @@ func refreshMainPage() {
 		return
 	}
 	setup := currentPage == 0
-	for _, id := range []int{ID_NAME, ID_RACE, ID_NAME_LABEL, ID_RACE_LABEL, ID_METHOD, ID_METHOD_LABEL, ID_BP_MAGIC, ID_MAGIC_LABEL, ID_ATTR_TITLE, ID_SKILL_LABEL, ID_SKILLNAME, ID_SKILL_RATING_LABEL, ID_SKILLRATING, ID_SKILL, ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE} {
+	for _, id := range []int{ID_NAME, ID_RACE, ID_NAME_LABEL, ID_RACE_LABEL, ID_METHOD, ID_METHOD_LABEL, ID_BP_MAGIC, ID_MAGIC_LABEL, ID_ATTR_TITLE, ID_SKILL_LABEL, ID_SKILLNAME, ID_SKILL_RATING_LABEL, ID_SKILLRATING, ID_SKILL, ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE, ID_OPTIONAL_RULES_LABEL, ID_STRESS_RULES} {
 		mainVisible(id, setup)
 	}
 	bp := comboVal(ID_METHOD) == "Build Points"
@@ -114,9 +121,10 @@ func refreshMainPage() {
 		mainVisible(ID_ATTR+i, setup)
 		mainVisible(ID_ATTR_LABEL+i, setup)
 	}
-	for _, id := range []int{ID_SEARCHTEXT, ID_KIND, ID_SEARCH, ID_ADD, ID_RESULTS, ID_SEARCH_LABEL, ID_CATEGORY_LABEL, ID_RESULT_LABEL} {
+	for _, id := range []int{ID_SEARCHTEXT, ID_KIND, ID_SEARCH, ID_ADD, ID_RESULTS, ID_SEARCH_LABEL, ID_CATEGORY_LABEL, ID_RESULT_LABEL, ID_CUSTOM_WEAPON, ID_CUSTOM_VEHICLE} {
 		mainVisible(id, !setup)
 	}
+	app.refreshGMApproval()
 	if setup {
 		set(app.controls[ID_PAGE_TITLE], "Character setup")
 	} else {
@@ -190,6 +198,8 @@ func resizeMain(width, height int) {
 	for i, r := range splitRow(x, 476, w, 3, 8, 30) {
 		mainPlace([]int{ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE}[i], r.x, r.y, r.w, r.h)
 	}
+	mainPlace(ID_OPTIONAL_RULES_LABEL, x, 518, w, 24)
+	mainPlace(ID_STRESS_RULES, x, 544, w, 26)
 	sw := w - 190
 	mainPlace(ID_SEARCH_LABEL, x, 168, sw, 20)
 	mainPlace(ID_SEARCHTEXT, x, 190, sw, 27)
@@ -197,7 +207,13 @@ func resizeMain(width, height int) {
 	mainPlace(ID_KIND, x+sw+10, 190, 180, 240)
 	mainPlace(ID_SEARCH, x, 226, 110, 30)
 	mainPlace(ID_RESULT_LABEL, x+120, 232, w-120, 20)
-	mainPlace(ID_RESULTS, x, 266, w, max(50, g.bottom-310))
+	mainPlace(ID_RESULTS, x, 266, w, max(50, g.bottom-390))
+	for i, r := range splitRow(x, g.bottom-116, w, 2, 10, 32) {
+		mainPlace([]int{ID_CUSTOM_WEAPON, ID_CUSTOM_VEHICLE}[i], r.x, r.y, r.w, r.h)
+	}
+	mainPlace(ID_GM_APPROVAL, x, g.bottom-76, w/2, 28)
+	mainPlace(ID_GM_PRICE_LABEL, x+w/2, g.bottom-73, 100, 22)
+	mainPlace(ID_GM_PRICE, x+w/2+100, g.bottom-76, max(60, w/2-100), 28)
 	mainPlace(ID_ADD, x, g.bottom-34, w, 34)
 }
 func layoutCurrentWindow() {
@@ -253,6 +269,7 @@ func layoutContentFields() {
 	for i, field := range splitRow(x, bottom-32, right, 2, 12, 28) {
 		place(contentsFields[104+i], field)
 	}
+	place(contentsFields[109], uiRect{x, bottom - 32, right, 28})
 	for i, field := range splitRow(18, h-44, w-36, 4, 10, 32) {
 		place(contentsFields[100+i], field)
 	}

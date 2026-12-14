@@ -26,6 +26,10 @@ const (
 	ES_READONLY         = 0x800
 	ES_AUTOHSCROLL      = 0x80
 	BS_PUSHBUTTON       = 0
+	BS_AUTOCHECKBOX     = 3
+	BM_GETCHECK         = 0x00f0
+	BM_SETCHECK         = 0x00f1
+	BST_CHECKED         = 1
 	CBS_DROPDOWNLIST    = 3
 	LBS_NOTIFY          = 1
 	WS_EX_CLIENTEDGE    = 0x200
@@ -50,6 +54,12 @@ const (
 	LB_GETCURSEL        = 0x0188
 	LB_ERR              = 0xFFFFFFFF
 	SW_SHOW             = 5
+	IMAGE_ICON          = 1
+	LR_SHARED           = 0x8000
+	SM_CXICON           = 11
+	SM_CYICON           = 12
+	SM_CXSMICON         = 49
+	SM_CYSMICON         = 50
 	CS_HREDRAW          = 2
 	CS_VREDRAW          = 1
 	CW_USEDEFAULT       = 0x80000000
@@ -330,16 +340,23 @@ func setupUI() {
 	button("Validate", 0, 0, 1, 1, ID_CALC)
 	button("Edit race…", 0, 0, 1, 1, ID_EDIT_RACE)
 	button("Load race…", 0, 0, 1, 1, ID_CUSTOM_RACE)
+	label(ID_OPTIONAL_RULES_LABEL, "Optional Rules", 1)
+	ctl("BUTTON", "Stress Rules (Man & Machine)", BS_AUTOCHECKBOX|WS_TABSTOP, 0, 0, 1, 1, ID_STRESS_RULES)
 	label(ID_SEARCH_LABEL, "Search catalog", 0)
 	edit("", 0, 0, 1, 1, ID_SEARCHTEXT, false)
 	label(ID_CATEGORY_LABEL, "Category", 0)
 	combo([]string{"all", "gear", "cyberware", "bioware", "adept_powers", "skills", "spells", "vehicles", "cyberdecks", "edges_flaws", "totems", "magic_gear"}, 0, 0, 1, 1, ID_KIND, "all")
 	button("Search", 0, 0, 1, 1, ID_SEARCH)
+	button("Enter custom weapon…", 0, 0, 1, 1, ID_CUSTOM_WEAPON)
+	button("Enter custom vehicle…", 0, 0, 1, 1, ID_CUSTOM_VEHICLE)
 	label(ID_RESULT_LABEL, "Catalog results", 0)
 	results := ctl("LISTBOX", "", catalogListStyle(), 0, 0, 1, 1, ID_RESULTS)
 	if drawThemeEnabled {
 		send(results, 0x01a0, 0, 44)
 	} // LB_SETITEMHEIGHT
+	ctl("BUTTON", "GM Approval", BS_AUTOCHECKBOX|WS_TABSTOP, 0, 0, 1, 1, ID_GM_APPROVAL)
+	label(ID_GM_PRICE_LABEL, "GM price (¥)", 0)
+	edit("", 0, 0, 1, 1, ID_GM_PRICE, false)
 	button("Add selected item", 0, 0, 1, 1, ID_ADD)
 	ctl("EDIT", "", WS_BORDER|WS_VSCROLL|WS_TABSTOP|ES_MULTILINE|ES_AUTOVSCROLL|ES_READONLY, 0, 0, 1, 1, ID_SUMMARY)
 	app.search()
@@ -349,8 +366,14 @@ func setupUI() {
 }
 func (a *application) populate() {
 	a.loading = true
+	a.resetGMApproval()
 	defer func() { a.loading = false; a.dirty = false; refreshMainPage(); a.updateStatus() }()
 	set(a.controls[ID_NAME], a.char.Name)
+	checked := uintptr(0)
+	if a.char.StressRules {
+		checked = BST_CHECKED
+	}
+	send(a.controls[ID_STRESS_RULES], BM_SETCHECK, checked, 0)
 	a.populateRaces()
 	method := "Priority"
 	allocation := srcapp.BuildPointAllocation{Budget: 120, Resources: 5000, Magic: a.char.MagicChoice()}
@@ -404,6 +427,9 @@ func (a *application) populateRaces() {
 
 func (a *application) sync() {
 	a.char.Name = get(a.controls[ID_NAME])
+	if h := a.controls[ID_STRESS_RULES]; h != 0 {
+		a.char.StressRules = send(h, BM_GETCHECK, 0, 0) == BST_CHECKED
+	}
 	a.char.MagicType = comboVal(ID_BP_MAGIC)
 	if race := comboVal(ID_RACE); race != "" {
 		if race != a.char.Race {
@@ -464,13 +490,17 @@ func (a *application) updateStatus() {
 func (a *application) search() {
 	q := get(a.controls[ID_SEARCHTEXT])
 	kind := comboVal(ID_KIND)
-	a.matches = a.catalog.Search(q, kind, 400)
+	a.matches = a.catalog.SearchPlayer(q, kind, 400)
 	h := a.controls[ID_RESULTS]
 	send(h, LB_RESETCONTENT, 0, 0)
 	set(a.controls[ID_RESULT_LABEL], fmt.Sprintf("%d results (up to 400)", len(a.matches)))
+	a.resetGMApproval()
 	longest := 0
 	for _, v := range a.matches {
 		s := fmt.Sprintf("%s  [%s]  (%s)", v.Name, v.Kind, strings.Join(v.Sources, ","))
+		if v.RequiresGMApproval() {
+			s += " [GM Approval]"
+		}
 		send(h, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(s))))
 		longest = max(longest, len([]rune(s)))
 	}
@@ -530,6 +560,10 @@ func (a *application) perform(id int) {
 		a.update()
 	case ID_SEARCH:
 		a.search()
+	case ID_CUSTOM_WEAPON:
+		openCustomShopImport("weapon")
+	case ID_CUSTOM_VEHICLE:
+		openCustomShopImport("vehicle")
 	case ID_SKILL:
 		a.sync()
 		n := strings.TrimSpace(get(a.controls[ID_SKILLNAME]))
@@ -547,7 +581,20 @@ func (a *application) perform(id int) {
 		if index == LB_ERR || int(index) >= len(a.matches) {
 			return
 		}
-		a.char.AddItem(a.matches[index])
+		item := a.matches[index]
+		approved := send(a.controls[ID_GM_APPROVAL], BM_GETCHECK, 0, 0) == BST_CHECKED
+		var price *int
+		if item.RequiresGMPrice() {
+			value, err := strconv.Atoi(strings.TrimSpace(get(a.controls[ID_GM_PRICE])))
+			if err == nil {
+				price = &value
+			}
+		}
+		if err := a.char.AddPlayerItemWithApproval(item, approved, price); err != nil {
+			msgbox(err.Error(), MB_OK|MB_ICONWARNING)
+			return
+		}
+		a.resetGMApproval()
 		a.dirty = true
 		a.update()
 	case ID_REMOVE:
@@ -676,7 +723,14 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 				app.update()
 			}
 			refreshMainPage()
-		} else if id >= 100 && id <= ID_EDIT_RACE {
+		} else if id == ID_RESULTS && notif == 1 {
+			app.resetGMApproval()
+		} else if id == ID_GM_APPROVAL || id == ID_GM_PRICE {
+			// Acquisition input is transient; approval is saved only on the purchased item.
+		} else if id == ID_STRESS_RULES && notif == 0 && !app.loading {
+			app.dirty = true
+			app.update()
+		} else if id == ID_CUSTOM_WEAPON || id == ID_CUSTOM_VEHICLE || id >= 100 && id <= ID_EDIT_RACE {
 			app.perform(id)
 		} else if !app.loading && (notif == EN_CHANGE || notif == CBN_SELCHANGE) && id != ID_SUMMARY && id != ID_SEARCHTEXT && id != ID_RESULTS {
 			app.dirty = true
@@ -719,7 +773,15 @@ func main() {
 	}()
 	inst, _, _ := procModule.Call(0)
 	class := ptr("NSRCGIIWindow")
-	wc := wndclassex{Style: CS_HREDRAW | CS_VREDRAW, WndProc: syscall.NewCallback(wndProc), Instance: inst, Background: uiBackground, ClassName: class}
+	iconSize := user32.NewProc("GetSystemMetrics")
+	loadIcon := user32.NewProc("LoadImageW")
+	largeWidth, _, _ := iconSize.Call(SM_CXICON)
+	largeHeight, _, _ := iconSize.Call(SM_CYICON)
+	smallWidth, _, _ := iconSize.Call(SM_CXSMICON)
+	smallHeight, _, _ := iconSize.Call(SM_CYSMICON)
+	largeIcon, _, _ := loadIcon.Call(inst, 1, IMAGE_ICON, largeWidth, largeHeight, LR_SHARED)
+	smallIcon, _, _ := loadIcon.Call(inst, 1, IMAGE_ICON, smallWidth, smallHeight, LR_SHARED)
+	wc := wndclassex{Style: CS_HREDRAW | CS_VREDRAW, WndProc: syscall.NewCallback(wndProc), Instance: inst, Icon: largeIcon, IconSm: smallIcon, Background: uiBackground, ClassName: class}
 	wc.CbSize = uint32(unsafe.Sizeof(wc))
 	v, _, e := procReg.Call(uintptr(unsafe.Pointer(&wc)))
 	if v == 0 {
@@ -760,4 +822,26 @@ func main() {
 		procTranslate.Call(uintptr(unsafe.Pointer(&m)))
 		procDispatch.Call(uintptr(unsafe.Pointer(&m)))
 	}
+}
+
+// Reset approval on each selection/search/character change and after acquisition.
+func (a *application) resetGMApproval() {
+	send(a.controls[ID_GM_APPROVAL], BM_SETCHECK, 0, 0)
+	set(a.controls[ID_GM_PRICE], "")
+	a.refreshGMApproval()
+}
+func (a *application) refreshGMApproval() {
+	if a.controls[ID_GM_APPROVAL] == 0 {
+		return
+	}
+	index := send(a.controls[ID_RESULTS], LB_GETCURSEL, 0, 0)
+	selected := index != LB_ERR && index < uintptr(len(a.matches))
+	required, price := false, false
+	if selected {
+		required = a.matches[index].RequiresGMApproval()
+		price = a.matches[index].RequiresGMPrice()
+	}
+	mainVisible(ID_GM_APPROVAL, currentPage != 0 && required)
+	mainVisible(ID_GM_PRICE_LABEL, currentPage != 0 && price)
+	mainVisible(ID_GM_PRICE, currentPage != 0 && price)
 }

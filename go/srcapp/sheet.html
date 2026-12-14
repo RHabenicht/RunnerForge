@@ -14,7 +14,8 @@
 <h2>Skills</h2><table><thead><tr><th>Skill</th><th>Category</th><th>Base</th><th>Specialization</th><th>Read/write</th></tr></thead><tbody>{{range .SortedSkills}}<tr><td>{{.Name}}</td><td>{{.Class}}</td><td>{{.Rating}}</td><td>{{.SpecializationText}}</td><td>{{if eq .Class "Language"}}{{.ReadWriteRating}}{{end}}</td></tr>{{end}}</tbody></table>
 {{range .Sections}}{{$section := .Name}}{{if .Items}}<h2>{{.Name}}</h2><table><thead><tr><th>Entry</th><th>Rating / Force</th><th>Quantity</th><th>Unit price</th><th>Source</th></tr></thead><tbody>{{range .Items}}
 <tr><td>{{.Name}}</td><td>{{if .Rating}}{{.Rating}}{{end}}</td><td>{{.Count}}</td><td>{{if ne .UnitCost nil}}¥{{if eq $section "Cyberware"}}{{$.CyberwareUnitCost .}}{{else if eq $section "Bioware"}}{{$.BiowareUnitCost .}}{{else}}{{.ChargedUnitCost}}{{end}}{{else}}—{{end}}</td><td>{{.Source}}</td></tr>
-{{if or .Notes .Modifiers .EssenceCost .PointCost .BioIndex .Grade .BioQuality .InstallID .InstalledIn .SingleEye .EssenceFree .LimbPosition .ArmorFacing}}<tr><td colspan="5" class="notes details">{{with .Grade}}Grade: {{.}}
+{{if or .Notes .Modifiers .EssenceCost .PointCost .BioIndex .Grade .BioQuality .InstallID .InstalledIn .SingleEye .EssenceFree .LimbPosition .ArmorFacing .CustomShopType}}<tr><td colspan="5" class="notes details">{{with .CustomShopType}}Custom {{.}} shop import (authorized; player-entered statistics)
+{{end}}{{with .Grade}}Grade: {{.}}
 {{end}}{{with .BioQualityDisplay}}Bioware quality: {{.}}
 {{end}}{{if ne .BioIndex nil}}Bio Index: {{.ChargedBioIndex}} (total; base per unit {{.BioIndex}})
 {{end}}{{if ne .PointCost nil}}Point cost: {{.PointCost}}

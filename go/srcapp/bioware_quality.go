@@ -62,7 +62,11 @@ func (ch *Character) BiowareQualityIssues() []string {
 			issues = append(issues, "Cultured bioware at creation requires GM review (M&M recommends against it): "+p.Name)
 		}
 		if strings.EqualFold(strings.TrimSpace(p.BioQuality), "used") {
-			issues = append(issues, "Used bioware: verify transplantability; one permanent Stress point per implant: "+p.Name)
+			message := "Used bioware: verify transplantability"
+			if ch.StressRules {
+				message += "; one permanent Stress point per implant"
+			}
+			issues = append(issues, message+": "+p.Name)
 		}
 	}
 	if ch.BioIndex() > 9+1e-9 {

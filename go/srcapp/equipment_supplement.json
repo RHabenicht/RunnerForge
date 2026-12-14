@@ -9,6 +9,11 @@
       "name": "Target: Awakened Lands",
       "code": "tal",
       "allowed": true
+    },
+    {
+      "name": "Shadows of Latin America (SR3 author draft v1.2.1)",
+      "code": "sola",
+      "allowed": true
     }
   ],
   "entries": [
@@ -26,7 +31,9 @@
         "Street Index": "-",
         "Book.Page": "tal.109",
         "Vector": "Contact",
-        "Notes": "Allows astral projection as Astral Gateway. Mundane users can reach the metaplanes with a spirit guide or initiate mage. Afterward: unresisted Deadly Stun. Price and availability are not specified in Target: Awakened Lands. Magical compound rules: Man & Machine p.122."
+        "Notes": "Allows astral projection as Astral Gateway. Mundane users can reach the metaplanes with a spirit guide or initiate mage. Afterward: unresisted Deadly Stun. Price and availability are not specified in Target: Awakened Lands. Magical compound rules: Man & Machine p.122.",
+        "GMApprovalRequired": true,
+        "GMPriceRequired": true
       },
       "sources": [
         "tal"
@@ -48,7 +55,9 @@
         "Street Index": "-",
         "Book.Page": "tal.109",
         "Vector": "Ingestion",
-        "Notes": "Doubles resistance dice against non-magical Stun. Afterward: unresisted Serious Stun; halve Quickness and Strength (round down) for as long as the effect lasted. Price and availability are not specified in Target: Awakened Lands. Magical compound rules: Man & Machine p.122."
+        "Notes": "Doubles resistance dice against non-magical Stun. Afterward: unresisted Serious Stun; halve Quickness and Strength (round down) for as long as the effect lasted. Price and availability are not specified in Target: Awakened Lands. Magical compound rules: Man & Machine p.122.",
+        "GMApprovalRequired": true,
+        "GMPriceRequired": true
       },
       "sources": [
         "tal"
@@ -70,7 +79,9 @@
         "Street Index": "-",
         "Book.Page": "tal.109",
         "Vector": "Ingestion",
-        "Notes": "Ancestor spirits: +2 Conjuring dice and +2 effective Charisma. Other spirits: -2 Conjuring dice and -2 effective Charisma for 24 hours after use. Price and availability are not specified in Target: Awakened Lands. Magical compound rules: Man & Machine p.122."
+        "Notes": "Ancestor spirits: +2 Conjuring dice and +2 effective Charisma. Other spirits: -2 Conjuring dice and -2 effective Charisma for 24 hours after use. Price and availability are not specified in Target: Awakened Lands. Magical compound rules: Man & Machine p.122.",
+        "GMApprovalRequired": true,
+        "GMPriceRequired": true
       },
       "sources": [
         "tal"
@@ -842,6 +853,72 @@
         "tal"
       ],
       "origin": "Book-verified supplement 2026-11-12"
+    },
+    {
+      "id": 100012,
+      "name": "Overdrive",
+      "kind": "gear",
+      "group": "Drugs",
+      "category": "Drugs and Chemicals (per dose) / Magical Compounds",
+      "fields": {
+        "$Cost": "750",
+        "Availability": "Not specified outside Latin America",
+        "Street Index": "Not specified outside Latin America",
+        "Book.Page": "sola.136",
+        "GMApprovalRequired": true,
+        "GMPriceRequired": false,
+        "Source availability (Latin America)": "6/3 days",
+        "Source street index (Latin America)": "4",
+        "Notes": "SR3 unreleased author draft v1.2.1; regional acquisition figures are reference only."
+      },
+      "sources": [
+        "sola"
+      ],
+      "origin": "SR3 gear audit 2026-12-07; Shadows of Latin America v1.2.1 p. 136"
+    },
+    {
+      "id": 100013,
+      "name": "Trance",
+      "kind": "gear",
+      "group": "Drugs",
+      "category": "Drugs and Chemicals (per dose) / Magical Compounds",
+      "fields": {
+        "$Cost": "300",
+        "Availability": "Not specified outside Latin America",
+        "Street Index": "Not specified outside Latin America",
+        "Book.Page": "sola.136",
+        "GMApprovalRequired": true,
+        "GMPriceRequired": false,
+        "Source availability (Latin America)": "5/2 days",
+        "Source street index (Latin America)": "2",
+        "Notes": "SR3 unreleased author draft v1.2.1; regional acquisition figures are reference only."
+      },
+      "sources": [
+        "sola"
+      ],
+      "origin": "SR3 gear audit 2026-12-07; Shadows of Latin America v1.2.1 p. 136"
+    },
+    {
+      "id": 100014,
+      "name": "Ecuadorian Gold",
+      "kind": "gear",
+      "group": "Drugs",
+      "category": "Drugs and Chemicals (per dose) / Magical Compounds",
+      "fields": {
+        "$Cost": "450",
+        "Availability": "Not specified outside Latin America",
+        "Street Index": "Not specified outside Latin America",
+        "Book.Page": "sola.136",
+        "GMApprovalRequired": true,
+        "GMPriceRequired": false,
+        "Source availability (Latin America)": "5/3 days",
+        "Source street index (Latin America)": "2",
+        "Notes": "SR3 unreleased author draft v1.2.1; regional acquisition figures are reference only."
+      },
+      "sources": [
+        "sola"
+      ],
+      "origin": "SR3 gear audit 2026-12-07; Shadows of Latin America v1.2.1 p. 136"
     }
   ]
 }
