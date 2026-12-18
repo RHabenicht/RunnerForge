@@ -121,7 +121,7 @@ func contentCtl(parent uintptr, class, label string, style uint32, x, y, w, h, i
 func contentComboValue(id int) string {
 	h := contentsFields[id]
 	i := send(h, CB_GETCURSEL, 0, 0)
-	if i == LB_ERR {
+	if invalidSelection(i) {
 		return ""
 	}
 	b := make([]uint16, 256)
@@ -943,7 +943,7 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		if id == 2 && notification == 1 {
 			if contentsMayDiscard(hwnd) {
 				i := send(contentsFields[2], LB_GETCURSEL, 0, 0)
-				if i != LB_ERR {
+				if !invalidSelection(i) {
 					contentsIndex = int(i)
 					contentsImportType = ""
 					contentsAreaEntry = false

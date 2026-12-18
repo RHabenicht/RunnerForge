@@ -188,6 +188,9 @@ func send(hwnd uintptr, m uint32, w, l uintptr) uintptr {
 	r, _, _ := procSend.Call(hwnd, uintptr(m), w, l)
 	return r
 }
+// Win32 returns -1 for an empty list or combo selection. On 64-bit Windows
+// syscall.Proc.Call sign-extends that value, so compare its low 32 bits.
+func invalidSelection(index uintptr) bool { return uint32(index) == LB_ERR }
 func set(hwnd uintptr, s string) { procSet.Call(hwnd, uintptr(unsafe.Pointer(ptr(s)))) }
 func get(hwnd uintptr) string {
 	if hwnd == 0 {
@@ -235,7 +238,7 @@ func combo(values []string, x, y, w, h, id int, selected string) {
 func comboVal(id int) string {
 	h := app.controls[id]
 	i := send(h, CB_GETCURSEL, 0, 0)
-	if i == LB_ERR {
+	if invalidSelection(i) {
 		return ""
 	}
 	s := make([]uint16, 256)
@@ -568,7 +571,7 @@ func (a *application) search() {
 
 func (a *application) selectedCatalogItem() (*srcapp.Item, bool) {
 	index := send(a.controls[ID_RESULTS], LB_GETCURSEL, 0, 0)
-	if index == LB_ERR || int(index) >= len(a.matches) {
+	if invalidSelection(index) || index >= uintptr(len(a.matches)) {
 		return nil, false
 	}
 	return &a.matches[index], true
@@ -1082,7 +1085,7 @@ func (a *application) refreshGMApproval() {
 		return
 	}
 	index := send(a.controls[ID_RESULTS], LB_GETCURSEL, 0, 0)
-	selected := index != LB_ERR && index < uintptr(len(a.matches))
+	selected := !invalidSelection(index) && index < uintptr(len(a.matches))
 	required, price := false, false
 	if selected {
 		required = a.matches[index].RequiresGMApproval() && a.matches[index].Kind != "skills"
