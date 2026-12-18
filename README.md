@@ -79,7 +79,7 @@ JSON character files retain custom definitions and legacy import bytes. HTML and
 
 Legacy contacts and lifestyles are available in **Edit character…** and on exported sheets. Imported lifestyles retain their saved total as one purchase, avoiding a second multiplication by prepaid months. Missing or invalid saved prices remain unresolved. Original records remain attached to each imported entry.
 
-Development source is hosted on [SourceForge](https://sourceforge.net/p/runnerforge/code/), with preserved Windows downloads under [Files](https://sourceforge.net/projects/runnerforge/files/). Those backups predate the November 27 custom-race editor source update. The installer adds RunnerForge to the Start menu and offers an optional desktop shortcut. User-created files are preserved by uninstall.
+Development source is hosted on [SourceForge](https://sourceforge.net/p/runnerforge/code/), with preserved Windows downloads under [Files](https://sourceforge.net/projects/runnerforge/files/). Those backups predate the November 27 custom-race editor source update. The installer adds RunnerForge to the Start menu and creates a desktop shortcut by default. It finishes without opening the app automatically. User-created files are preserved by uninstall.
 
 Historical CI tests used Windows Server 2022 to exercise native controls, PDF output, installer launch and uninstallation. Direct Windows 10/11 acceptance testing remains outstanding.
 

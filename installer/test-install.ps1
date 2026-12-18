@@ -5,6 +5,18 @@ $p = Start-Process $setup -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/
 if ($p.ExitCode -ne 0) { throw "Installer failed: $($p.ExitCode)" }
 $exe = Join-Path $root 'RunnerForge.exe'
 if (!(Test-Path $exe)) { throw 'Installed executable missing' }
+$startMenuShortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'RunnerForge\RunnerForge.lnk'
+$desktopShortcut = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'RunnerForge.lnk'
+foreach ($shortcut in @($startMenuShortcut, $desktopShortcut)) {
+  if (!(Test-Path $shortcut)) { throw "Installed shortcut missing: $shortcut" }
+  $target = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut).TargetPath
+  if ($target -ne $exe) { throw "Installed shortcut points to $target instead of $exe" }
+}
+$uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{A3B5E922-60B4-4F52-A8B1-D402DF791510}_is1'
+if (!(Test-Path $uninstallKey)) { throw 'Installed app is missing from the per-user uninstall registry' }
+if ((Get-ItemProperty $uninstallKey).InstallLocation.TrimEnd('\') -ne $root.TrimEnd('\')) {
+  throw 'Installed app registry points to the wrong directory'
+}
 foreach ($relative in @('LICENSE', 'README.md', 'DEVELOPMENT_STATUS.txt', 'race-packs\NightLife-Rebuilt-Races.dat', 'race-packs\README.md')) {
   $installed = Join-Path $root $relative
   $source = Join-Path (Split-Path $PSScriptRoot -Parent) $relative
@@ -57,3 +69,7 @@ $p = Start-Process $uninstall -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES',
 if ($p.ExitCode -ne 0) { throw "Uninstaller failed: $($p.ExitCode)" }
 if (Test-Path $exe) { throw 'Executable left behind after uninstall' }
 if (!(Test-Path $save)) { throw 'Uninstall deleted a user save' }
+foreach ($shortcut in @($startMenuShortcut, $desktopShortcut)) {
+  if (Test-Path $shortcut) { throw "Shortcut left behind after uninstall: $shortcut" }
+}
+if (Test-Path $uninstallKey) { throw 'Uninstall registry entry left behind' }

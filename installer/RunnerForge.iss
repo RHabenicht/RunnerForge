@@ -8,6 +8,7 @@ SetupIconFile=..\go\cmd\nsrcgii\assets\runnerforge.ico
 DefaultDirName={localappdata}\Programs\RunnerForge
 DefaultGroupName=RunnerForge
 PrivilegesRequired=lowest
+UsePreviousTasks=no
 MinVersion=10.0
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -28,11 +29,8 @@ Source: "..\DEVELOPMENT_STATUS.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\race-packs\*"; DestDir: "{app}\race-packs"; Flags: ignoreversion
 
 [Tasks]
-Name: desktopicon; Description: "Create a desktop shortcut"; Flags: unchecked
+Name: desktopicon; Description: "Create a desktop shortcut"
 
 [Icons]
 Name: "{group}\RunnerForge"; Filename: "{app}\RunnerForge.exe"
 Name: "{autodesktop}\RunnerForge"; Filename: "{app}\RunnerForge.exe"; Tasks: desktopicon
-
-[Run]
-Filename: "{app}\RunnerForge.exe"; Description: "Open RunnerForge"; Flags: nowait postinstall skipifsilent
