@@ -17,7 +17,7 @@ import (
 	"strings"
 )
 
-//go:embed catalog.json equipment_supplement.json
+//go:embed catalog.json equipment_supplement.json skill_supplement.json printed_r3r_vehicles.json printed_r3r_gear.json
 var embeddedCatalog embed.FS
 
 type Book struct {
@@ -74,6 +74,12 @@ func (c *Catalogue) SearchPlayer(q, kind string, limit int) []Item {
 func (c *Catalogue) search(q, kind string, limit int, playerOnly bool) []Item {
 	q = strings.ToLower(strings.TrimSpace(q))
 	xs := make([]Item, 0)
+	bookNames := make(map[string]string, len(c.Books))
+	if q != "" {
+		for _, book := range c.Books {
+			bookNames[strings.ToLower(book.Code)] = strings.ToLower(book.Name)
+		}
+	}
 	if limit <= 0 {
 		limit = 100
 	}
@@ -81,11 +87,21 @@ func (c *Catalogue) search(q, kind string, limit int, playerOnly bool) []Item {
 		if playerOnly && v.PlayerMedicalGearRestricted() {
 			continue
 		}
-		if kind != "" && kind != "all" && v.Kind != kind {
+		if strings.HasSuffix(kind, " skills") && kind != "skills" {
+			if v.Kind != "skills" || !strings.EqualFold(v.SkillClass()+" skills", kind) {
+				continue
+			}
+		} else if kind != "" && kind != "all" && v.Kind != kind {
 			continue
 		}
-		if q != "" && !strings.Contains(strings.ToLower(v.Name+" "+v.Category+" "+strings.Join(v.Sources, " ")), q) {
-			continue
+		if q != "" {
+			searchText := strings.ToLower(v.Name + " " + v.Category + " " + v.Group + " " + strings.Join(v.Sources, " "))
+			for _, code := range v.Sources {
+				searchText += " " + bookNames[strings.ToLower(code)]
+			}
+			if !strings.Contains(searchText, q) {
+				continue
+			}
 		}
 		xs = append(xs, v)
 		if len(xs) >= limit {
@@ -532,7 +548,15 @@ func (ch *Character) addItem(it Item, approved bool, gmPrice *int) {
 			ch.LegacyEssence = &v
 		}
 	case "skills":
-		ch.Skills = append(ch.Skills, Rated{Name: it.Name, Category: it.Category, Rating: 1})
+		linked, _ := it.Fields["linked_attribute"].(string)
+		if linked == "" {
+			if it.SkillClass() == "Active" {
+				linked = linkedAttributeName(it.Category)
+			} else {
+				linked = "Intelligence"
+			}
+		}
+		ch.Skills = append(ch.Skills, Rated{Name: it.Name, Category: it.Category, Rating: 1, LinkedAttribute: linked})
 	case "bioware":
 		if index, err := strconv.ParseFloat(fmt.Sprint(it.Fields["BioIndex"]), 64); err == nil {
 			p.BioIndex = &index

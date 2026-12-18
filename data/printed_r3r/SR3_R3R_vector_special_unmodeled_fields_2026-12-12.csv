@@ -1,0 +1,85 @@
+archive_id,archive_name,printed_page,source_field,printed_value,archive_field,scope
+5484,Federated Boeing Eagle,191,Entry,1c,absent,Preserve in structured vehicle model before import
+5484,Federated Boeing Eagle,191,Fuel,"Jet (2,500 l)",absent,Preserve in structured vehicle model before import
+5484,Federated Boeing Eagle,191,Economy,0.2 km/l,absent,Preserve in structured vehicle model before import
+5484,Federated Boeing Eagle,191,S/B,-,absent,Preserve in structured vehicle model before import
+5484,Federated Boeing Eagle,191,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5484,Federated Boeing Eagle,191,Chassis,Jump-Jet,absent,Preserve in structured vehicle model before import
+5485,Aztech Lobo Medium Scout LAV,191,Entry,1c,absent,Preserve in structured vehicle model before import
+5485,Aztech Lobo Medium Scout LAV,191,Fuel,"Jet (7,500 l)",absent,Preserve in structured vehicle model before import
+5485,Aztech Lobo Medium Scout LAV,191,Economy,0.05 km/l,absent,Preserve in structured vehicle model before import
+5485,Aztech Lobo Medium Scout LAV,191,S/B,-,absent,Preserve in structured vehicle model before import
+5485,Aztech Lobo Medium Scout LAV,191,L/T,VSTOL,absent,Preserve in structured vehicle model before import
+5485,Aztech Lobo Medium Scout LAV,191,Chassis,Thunderbird,absent,Preserve in structured vehicle model before import
+5486,GMC Banshee,191,Entry,1c,absent,Preserve in structured vehicle model before import
+5486,GMC Banshee,191,Fuel,"Jet (7,500 l)",absent,Preserve in structured vehicle model before import
+5486,GMC Banshee,191,Economy,0.05 km/l,absent,Preserve in structured vehicle model before import
+5486,GMC Banshee,191,S/B,-,absent,Preserve in structured vehicle model before import
+5486,GMC Banshee,191,L/T,VSTOL,absent,Preserve in structured vehicle model before import
+5486,GMC Banshee,191,Chassis,Thunderbird,absent,Preserve in structured vehicle model before import
+5487,GMC Harpy Scout LAV,191,Entry,1c,absent,Preserve in structured vehicle model before import
+5487,GMC Harpy Scout LAV,191,Fuel,"Jet (7,500 l)",absent,Preserve in structured vehicle model before import
+5487,GMC Harpy Scout LAV,191,Economy,0.05 km/l,absent,Preserve in structured vehicle model before import
+5487,GMC Harpy Scout LAV,191,S/B,-,absent,Preserve in structured vehicle model before import
+5487,GMC Harpy Scout LAV,191,L/T,VSTOL,absent,Preserve in structured vehicle model before import
+5487,GMC Harpy Scout LAV,191,Chassis,Thunderbird,absent,Preserve in structured vehicle model before import
+5496,Airship Industries Skyswimmer,192,Entry,4d,absent,Preserve in structured vehicle model before import
+5496,Airship Industries Skyswimmer,192,Fuel,"E (1,000 PF)",absent,Preserve in structured vehicle model before import
+5496,Airship Industries Skyswimmer,192,Economy,0.25 km/PF,absent,Preserve in structured vehicle model before import
+5496,Airship Industries Skyswimmer,192,S/B,-,absent,Preserve in structured vehicle model before import
+5496,Airship Industries Skyswimmer,192,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5496,Airship Industries Skyswimmer,192,Chassis,Zeppelin,absent,Preserve in structured vehicle model before import
+5497,Goodyear Commuter-47,192,Entry,3d,absent,Preserve in structured vehicle model before import
+5497,Goodyear Commuter-47,192,Fuel,"Jet (2,000 l)",absent,Preserve in structured vehicle model before import
+5497,Goodyear Commuter-47,192,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5497,Goodyear Commuter-47,192,S/B,-,absent,Preserve in structured vehicle model before import
+5497,Goodyear Commuter-47,192,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5497,Goodyear Commuter-47,192,Chassis,Zeppelin,absent,Preserve in structured vehicle model before import
+5498,Luftschiffbau LA-2049,192,Entry,3d + 1s,absent,Preserve in structured vehicle model before import
+5498,Luftschiffbau LA-2049,192,Fuel,"JP (2,500 l)",absent,Preserve in structured vehicle model before import
+5498,Luftschiffbau LA-2049,192,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5498,Luftschiffbau LA-2049,192,S/B,-,absent,Preserve in structured vehicle model before import
+5498,Luftschiffbau LA-2049,192,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5498,Luftschiffbau LA-2049,192,Chassis,Zeppelin,absent,Preserve in structured vehicle model before import
+5499,Luftschiffbau LA-2051-C,192,Entry,1d + 1s,absent,Preserve in structured vehicle model before import
+5499,Luftschiffbau LA-2051-C,192,Fuel,"JP (4,000 l)",absent,Preserve in structured vehicle model before import
+5499,Luftschiffbau LA-2051-C,192,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5499,Luftschiffbau LA-2051-C,192,S/B,-,absent,Preserve in structured vehicle model before import
+5499,Luftschiffbau LA-2051-C,192,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5499,Luftschiffbau LA-2051-C,192,Chassis,Zeppelin,absent,Preserve in structured vehicle model before import
+5509,N-C Bergen(tractor),193,Entry,2d,absent,Preserve in structured vehicle model before import
+5509,N-C Bergen(tractor),193,Fuel,"D (2,000 l)",absent,Preserve in structured vehicle model before import
+5509,N-C Bergen(tractor),193,Economy,2 km/l,absent,Preserve in structured vehicle model before import
+5509,N-C Bergen(tractor),193,S/B,-,absent,Preserve in structured vehicle model before import
+5509,N-C Bergen(tractor),193,L/T,-,absent,Preserve in structured vehicle model before import
+5509,N-C Bergen(tractor),193,Chassis,"Loco., Non-Rail",absent,Preserve in structured vehicle model before import
+5510,N-C Bergen(trailer),193,Entry,2d + 1x,absent,Preserve in structured vehicle model before import
+5510,N-C Bergen(trailer),193,Fuel,-,absent,Preserve in structured vehicle model before import
+5510,N-C Bergen(trailer),193,Economy,-,absent,Preserve in structured vehicle model before import
+5510,N-C Bergen(trailer),193,S/B,-,absent,Preserve in structured vehicle model before import
+5510,N-C Bergen(trailer),193,L/T,-,absent,Preserve in structured vehicle model before import
+5510,N-C Bergen(trailer),193,Chassis,Freight Rail Car,absent,Preserve in structured vehicle model before import
+5511,A/S-K Grande Concorde,193,Entry,6d + 1s,absent,Preserve in structured vehicle model before import
+5511,A/S-K Grande Concorde,193,Fuel,"R (50,000 kg)",absent,Preserve in structured vehicle model before import
+5511,A/S-K Grande Concorde,193,Economy,0.01 km/kg,absent,Preserve in structured vehicle model before import
+5511,A/S-K Grande Concorde,193,S/B,-,absent,Preserve in structured vehicle model before import
+5511,A/S-K Grande Concorde,193,L/T,Special,absent,Preserve in structured vehicle model before import
+5511,A/S-K Grande Concorde,193,Chassis,SB,absent,Preserve in structured vehicle model before import
+5512,GD SV250 Semiballistic,193,Entry,6d + 1s,absent,Preserve in structured vehicle model before import
+5512,GD SV250 Semiballistic,193,Fuel,"R (50,000 kg)",absent,Preserve in structured vehicle model before import
+5512,GD SV250 Semiballistic,193,Economy,0.01 km/kg,absent,Preserve in structured vehicle model before import
+5512,GD SV250 Semiballistic,193,S/B,-,absent,Preserve in structured vehicle model before import
+5512,GD SV250 Semiballistic,193,L/T,Special,absent,Preserve in structured vehicle model before import
+5512,GD SV250 Semiballistic,193,Chassis,SB,absent,Preserve in structured vehicle model before import
+5518,F-B China Clipper Suborbital,193,Entry,6d + 1s,absent,Preserve in structured vehicle model before import
+5518,F-B China Clipper Suborbital,193,Fuel,"R (80,000 kg)",absent,Preserve in structured vehicle model before import
+5518,F-B China Clipper Suborbital,193,Economy,0.01 km/kg,absent,Preserve in structured vehicle model before import
+5518,F-B China Clipper Suborbital,193,S/B,-,absent,Preserve in structured vehicle model before import
+5518,F-B China Clipper Suborbital,193,L/T,Normal,absent,Preserve in structured vehicle model before import
+5518,F-B China Clipper Suborbital,193,Chassis,SO,absent,Preserve in structured vehicle model before import
+5519,Ilyushin IL-159 Suborbital,193,Entry,6d + 1s,absent,Preserve in structured vehicle model before import
+5519,Ilyushin IL-159 Suborbital,193,Fuel,"R (80,000 kg)",absent,Preserve in structured vehicle model before import
+5519,Ilyushin IL-159 Suborbital,193,Economy,0.01 km/kg,absent,Preserve in structured vehicle model before import
+5519,Ilyushin IL-159 Suborbital,193,S/B,-,absent,Preserve in structured vehicle model before import
+5519,Ilyushin IL-159 Suborbital,193,L/T,Normal,absent,Preserve in structured vehicle model before import
+5519,Ilyushin IL-159 Suborbital,193,Chassis,SO,absent,Preserve in structured vehicle model before import

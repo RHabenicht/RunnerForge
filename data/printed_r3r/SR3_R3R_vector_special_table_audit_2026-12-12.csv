@@ -1,0 +1,127 @@
+archive_id,archive_name,printed_page,field,printed_value,archive_value,comparison,scope
+5484,Federated Boeing Eagle,191,Handling,4,4,match,Quarantined; no active model import
+5484,Federated Boeing Eagle,191,Speed/Accel,1800/75,1800/75,match,Quarantined; no active model import
+5484,Federated Boeing Eagle,191,Body/Armor,7/10,7/10,match,Quarantined; no active model import
+5484,Federated Boeing Eagle,191,Sig/Autonav,2/3,2/3,match,Quarantined; no active model import
+5484,Federated Boeing Eagle,191,Pilot/Sensor,-/8,-/8,match,Quarantined; no active model import
+5484,Federated Boeing Eagle,191,Cargo/Load,2.5/500,2.5/500,match,Quarantined; no active model import
+5484,Federated Boeing Eagle,191,Seating,1e,1e,match,Quarantined; no active model import
+5484,Federated Boeing Eagle,191,Availability,-,-,match,Quarantined; no active model import
+5484,Federated Boeing Eagle,191,Street Index,3,3.00,match,Quarantined; no active model import
+5485,Aztech Lobo Medium Scout LAV,191,Handling,6,6,match,Quarantined; no active model import
+5485,Aztech Lobo Medium Scout LAV,191,Speed/Accel,250/850/35,250(850)/35,match,Quarantined; no active model import
+5485,Aztech Lobo Medium Scout LAV,191,Body/Armor,6/21,6/21,match,Quarantined; no active model import
+5485,Aztech Lobo Medium Scout LAV,191,Sig/Autonav,2/3,2/3,match,Quarantined; no active model import
+5485,Aztech Lobo Medium Scout LAV,191,Pilot/Sensor,-/7,-/7,match,Quarantined; no active model import
+5485,Aztech Lobo Medium Scout LAV,191,Cargo/Load,24/800,24/800,match,Quarantined; no active model import
+5485,Aztech Lobo Medium Scout LAV,191,Seating,3e,3e,match,Quarantined; no active model import
+5485,Aztech Lobo Medium Scout LAV,191,Availability,-,NA,match,Quarantined; no active model import
+5485,Aztech Lobo Medium Scout LAV,191,Street Index,3,3.00,match,Quarantined; no active model import
+5486,GMC Banshee,191,Handling,6,6,match,Quarantined; no active model import
+5486,GMC Banshee,191,Speed/Accel,250/1000/50,250(1000)/50,match,Quarantined; no active model import
+5486,GMC Banshee,191,Body/Armor,6/18,6/18,match,Quarantined; no active model import
+5486,GMC Banshee,191,Sig/Autonav,5/2,5/2,match,Quarantined; no active model import
+5486,GMC Banshee,191,Pilot/Sensor,-/7,-/7,match,Quarantined; no active model import
+5486,GMC Banshee,191,Cargo/Load,29/805,29/805,match,Quarantined; no active model import
+5486,GMC Banshee,191,Seating,3e,3e,match,Quarantined; no active model import
+5486,GMC Banshee,191,Availability,-,NA,match,Quarantined; no active model import
+5486,GMC Banshee,191,Street Index,3,3.00,match,Quarantined; no active model import
+5487,GMC Harpy Scout LAV,191,Handling,5,5,match,Quarantined; no active model import
+5487,GMC Harpy Scout LAV,191,Speed/Accel,250/850/45,250(850)/45,match,Quarantined; no active model import
+5487,GMC Harpy Scout LAV,191,Body/Armor,6/15,6/15,match,Quarantined; no active model import
+5487,GMC Harpy Scout LAV,191,Sig/Autonav,6/2,6/2,match,Quarantined; no active model import
+5487,GMC Harpy Scout LAV,191,Pilot/Sensor,-/5,-/5,match,Quarantined; no active model import
+5487,GMC Harpy Scout LAV,191,Cargo/Load,24/1000,24/1000,match,Quarantined; no active model import
+5487,GMC Harpy Scout LAV,191,Seating,3e,3e,match,Quarantined; no active model import
+5487,GMC Harpy Scout LAV,191,Availability,-,NA,match,Quarantined; no active model import
+5487,GMC Harpy Scout LAV,191,Street Index,3,3.00,match,Quarantined; no active model import
+5496,Airship Industries Skyswimmer,192,Handling,3,3,match,Quarantined; no active model import
+5496,Airship Industries Skyswimmer,192,Speed/Accel,100/2,100/2,match,Quarantined; no active model import
+5496,Airship Industries Skyswimmer,192,Body/Armor,8/1,8/1,match,Quarantined; no active model import
+5496,Airship Industries Skyswimmer,192,Sig/Autonav,5/2,5/2,match,Quarantined; no active model import
+5496,Airship Industries Skyswimmer,192,Pilot/Sensor,-/1,-/1,match,Quarantined; no active model import
+5496,Airship Industries Skyswimmer,192,Cargo/Load,42/750,42/750,match,Quarantined; no active model import
+5496,Airship Industries Skyswimmer,192,Seating,2+1b,2+1b,match,Quarantined; no active model import
+5496,Airship Industries Skyswimmer,192,Availability,12/12 days,12/12 days,match,Quarantined; no active model import
+5496,Airship Industries Skyswimmer,192,Street Index,1,1.00,match,Quarantined; no active model import
+5497,Goodyear Commuter-47,192,Handling,3,3,match,Quarantined; no active model import
+5497,Goodyear Commuter-47,192,Speed/Accel,250/15,250/15,match,Quarantined; no active model import
+5497,Goodyear Commuter-47,192,Body/Armor,8/1,8/1,match,Quarantined; no active model import
+5497,Goodyear Commuter-47,192,Sig/Autonav,3/2,3/2,match,Quarantined; no active model import
+5497,Goodyear Commuter-47,192,Pilot/Sensor,-/1,-/1,match,Quarantined; no active model import
+5497,Goodyear Commuter-47,192,Cargo/Load,50/1500,50/1500,match,Quarantined; no active model import
+5497,Goodyear Commuter-47,192,Seating,8+1b,8+1b,match,Quarantined; no active model import
+5497,Goodyear Commuter-47,192,Availability,18/18 days,18/18 days,match,Quarantined; no active model import
+5497,Goodyear Commuter-47,192,Street Index,1,1.00,match,Quarantined; no active model import
+5498,Luftschiffbau LA-2049,192,Handling,3,3,match,Quarantined; no active model import
+5498,Luftschiffbau LA-2049,192,Speed/Accel,200/10,200/10,match,Quarantined; no active model import
+5498,Luftschiffbau LA-2049,192,Body/Armor,8/4,8/4,match,Quarantined; no active model import
+5498,Luftschiffbau LA-2049,192,Sig/Autonav,3/2,3/2,match,Quarantined; no active model import
+5498,Luftschiffbau LA-2049,192,Pilot/Sensor,-/1,-/1,match,Quarantined; no active model import
+5498,Luftschiffbau LA-2049,192,Cargo/Load,128/2400,128/2400,match,Quarantined; no active model import
+5498,Luftschiffbau LA-2049,192,Seating,2+1b,2+1b,match,Quarantined; no active model import
+5498,Luftschiffbau LA-2049,192,Availability,16/16 days,16/16 days,match,Quarantined; no active model import
+5498,Luftschiffbau LA-2049,192,Street Index,1,1.00,match,Quarantined; no active model import
+5499,Luftschiffbau LA-2051-C,192,Handling,3,3,match,Quarantined; no active model import
+5499,Luftschiffbau LA-2051-C,192,Speed/Accel,140/8,140/8,match,Quarantined; no active model import
+5499,Luftschiffbau LA-2051-C,192,Body/Armor,8/1,8/1,match,Quarantined; no active model import
+5499,Luftschiffbau LA-2051-C,192,Sig/Autonav,3/3,3/3,match,Quarantined; no active model import
+5499,Luftschiffbau LA-2051-C,192,Pilot/Sensor,-/1,-/1,match,Quarantined; no active model import
+5499,Luftschiffbau LA-2051-C,192,Cargo/Load,110/3200,110/3200,match,Quarantined; no active model import
+5499,Luftschiffbau LA-2051-C,192,Seating,2+1b,2+1b,match,Quarantined; no active model import
+5499,Luftschiffbau LA-2051-C,192,Availability,16/16 days,16/16 days,match,Quarantined; no active model import
+5499,Luftschiffbau LA-2051-C,192,Street Index,1,1.00,match,Quarantined; no active model import
+5509,N-C Bergen(tractor),193,Handling,3/6,3/6,match,Quarantined; no active model import
+5509,N-C Bergen(tractor),193,Speed/Accel,90/2,90/2,match,Quarantined; no active model import
+5509,N-C Bergen(tractor),193,Body/Armor,8/6,8/6,match,Quarantined; no active model import
+5509,N-C Bergen(tractor),193,Sig/Autonav,1/4,1/4,match,Quarantined; no active model import
+5509,N-C Bergen(tractor),193,Pilot/Sensor,-/2,-/2,match,Quarantined; no active model import
+5509,N-C Bergen(tractor),193,Cargo/Load,5/400000,5/400000,match,Quarantined; no active model import
+5509,N-C Bergen(tractor),193,Seating,4+2b,4+2b,match,Quarantined; no active model import
+5509,N-C Bergen(tractor),193,Availability,-,38/38 days,DIFFERS,Quarantined; no active model import
+5509,N-C Bergen(tractor),193,Street Index,1,1.00,match,Quarantined; no active model import
+5510,N-C Bergen(trailer),193,Handling,-,-,match,Quarantined; no active model import
+5510,N-C Bergen(trailer),193,Speed/Accel,-,-,match,Quarantined; no active model import
+5510,N-C Bergen(trailer),193,Body/Armor,8/3,8/3,match,Quarantined; no active model import
+5510,N-C Bergen(trailer),193,Sig/Autonav,3/-,3/-,match,Quarantined; no active model import
+5510,N-C Bergen(trailer),193,Pilot/Sensor,-/0,-/0,match,Quarantined; no active model import
+5510,N-C Bergen(trailer),193,Cargo/Load,1008/80000,1008/80000,match,Quarantined; no active model import
+5510,N-C Bergen(trailer),193,Seating,2,2,match,Quarantined; no active model import
+5510,N-C Bergen(trailer),193,Availability,10/10 days,10/10 days,match,Quarantined; no active model import
+5510,N-C Bergen(trailer),193,Street Index,1,1.00,match,Quarantined; no active model import
+5511,A/S-K Grande Concorde,193,Handling,6,6,match,Quarantined; no active model import
+5511,A/S-K Grande Concorde,193,Speed/Accel,200/1000/50,200(1000)/50,match,Quarantined; no active model import
+5511,A/S-K Grande Concorde,193,Body/Armor,2/1,2/1,match,Quarantined; no active model import
+5511,A/S-K Grande Concorde,193,Sig/Autonav,2/4,2/4,match,Quarantined; no active model import
+5511,A/S-K Grande Concorde,193,Pilot/Sensor,4/4,4/4,match,Quarantined; no active model import
+5511,A/S-K Grande Concorde,193,Cargo/Load,300/12000,300/12000,match,Quarantined; no active model import
+5511,A/S-K Grande Concorde,193,Seating,156,156,match,Quarantined; no active model import
+5511,A/S-K Grande Concorde,193,Availability,-,-,match,Quarantined; no active model import
+5511,A/S-K Grande Concorde,193,Street Index,1,1.00,match,Quarantined; no active model import
+5512,GD SV250 Semiballistic,193,Handling,5,5,match,Quarantined; no active model import
+5512,GD SV250 Semiballistic,193,Speed/Accel,200/1500/60,200(1500)/60,match,Quarantined; no active model import
+5512,GD SV250 Semiballistic,193,Body/Armor,2/1,2/1,match,Quarantined; no active model import
+5512,GD SV250 Semiballistic,193,Sig/Autonav,2/4,2/4,match,Quarantined; no active model import
+5512,GD SV250 Semiballistic,193,Pilot/Sensor,4/4,4/4,match,Quarantined; no active model import
+5512,GD SV250 Semiballistic,193,Cargo/Load,250/8000,250/8000,match,Quarantined; no active model import
+5512,GD SV250 Semiballistic,193,Seating,126,126,match,Quarantined; no active model import
+5512,GD SV250 Semiballistic,193,Availability,-,-,match,Quarantined; no active model import
+5512,GD SV250 Semiballistic,193,Street Index,1,1.00,match,Quarantined; no active model import
+5518,F-B China Clipper Suborbital,193,Handling,5,5,match,Quarantined; no active model import
+5518,F-B China Clipper Suborbital,193,Speed/Accel,150/1250/150,150(1250)/150,match,Quarantined; no active model import
+5518,F-B China Clipper Suborbital,193,Body/Armor,1/2,1/2,match,Quarantined; no active model import
+5518,F-B China Clipper Suborbital,193,Sig/Autonav,2/4,2/4,match,Quarantined; no active model import
+5518,F-B China Clipper Suborbital,193,Pilot/Sensor,4/4,4/4,match,Quarantined; no active model import
+5518,F-B China Clipper Suborbital,193,Cargo/Load,400/12500,400/12500,match,Quarantined; no active model import
+5518,F-B China Clipper Suborbital,193,Seating,156,156,match,Quarantined; no active model import
+5518,F-B China Clipper Suborbital,193,Availability,-,NA,match,Quarantined; no active model import
+5518,F-B China Clipper Suborbital,193,Street Index,1,1.00,match,Quarantined; no active model import
+5519,Ilyushin IL-159 Suborbital,193,Handling,6,6,match,Quarantined; no active model import
+5519,Ilyushin IL-159 Suborbital,193,Speed/Accel,150/750/80,150(750)/80,match,Quarantined; no active model import
+5519,Ilyushin IL-159 Suborbital,193,Body/Armor,1/2,1/2,match,Quarantined; no active model import
+5519,Ilyushin IL-159 Suborbital,193,Sig/Autonav,2/4,2/4,match,Quarantined; no active model import
+5519,Ilyushin IL-159 Suborbital,193,Pilot/Sensor,4/4,4/4,match,Quarantined; no active model import
+5519,Ilyushin IL-159 Suborbital,193,Cargo/Load,580/20000,580/20000,match,Quarantined; no active model import
+5519,Ilyushin IL-159 Suborbital,193,Seating,154,154,match,Quarantined; no active model import
+5519,Ilyushin IL-159 Suborbital,193,Availability,-,NA,match,Quarantined; no active model import
+5519,Ilyushin IL-159 Suborbital,193,Street Index,1,1.00,match,Quarantined; no active model import

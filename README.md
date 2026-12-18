@@ -37,13 +37,13 @@ The authoritative project is [RunnerForge on SourceForge](https://sourceforge.ne
 
 ## Implant network configuration
 
-Use Edit / remove… → Implant network to assign individual router ports, connect a limb device through its DNI, and configure smartlink subsystems. See [implant network rules and limits](docs/IMPLANT_NETWORK_2026-11-27.md).
+Use Edit character… → Implant network to assign individual router ports, connect a limb device through its DNI, and configure smartlink subsystems. See [implant network rules and limits](docs/IMPLANT_NETWORK_2026-11-27.md).
 
 - Equipment legality review and permit fee estimates, verified corrections to selected implant classifications, and optional paid DNI adaptation. See [rules and limitations](docs/EQUIPMENT_LEGALITY_DNI_2026-11-27.md).
 
 ## Cyberdeck loadout
 
-Use **Edit / remove… → Cyberdeck loadout** to configure the selected deck, eight core stock hardware presets, persona ratings, utility memory and Detection Factor. The loadout synchronizes with Matrix initiative; purchases remain in the existing inventory. See [loadout rules and limits](docs/CYBERDECK_LOADOUT_2026-11-27.md).
+Use **Edit character… → Cyberdeck loadout** to configure the selected deck, eight core stock hardware presets, persona ratings, utility memory and Detection Factor. The loadout synchronizes with Matrix initiative; purchases remain in the existing inventory. See [loadout rules and limits](docs/CYBERDECK_LOADOUT_2026-11-27.md).
 
 ## Character creation
 
@@ -51,20 +51,23 @@ Use **Edit / remove… → Cyberdeck loadout** to configure the selected deck, e
 - Standard metatypes and 14 Companion metavariants at their published costs.
 - Custom races with editable names, Build Point costs, optional Priority A–E costs, six attribute modifiers and descriptive traits. Race definitions can be imported, exported and stored with a character. The editor preserves the current creation method for Priority-capable races; choosing Build Points only selects Build Point creation. See [custom race Priority costs](docs/CUSTOM_RACE_PRIORITY.md).
 - Active skill costs based on linked natural attributes; Knowledge and Language allowances; creation specializations and derived read/write ratings.
+- Reusable GM skill lists: add skills in **Skill lists…**, import/export JSON or CSV, and choose bundled skills, bundled plus custom skills, or only the custom list. Lists are saved for future characters; character skills retain their linked attributes. See [skill lists](docs/SKILL_LISTS.md).
 - Optional extra Knowledge points, Spell Point purchases/sales, and Edge/Flaw point accounting.
 - Cyberware grade price/Essence calculations and bioware's effect on starting Magic.
 - Equipment quantity and price accounting. Unknown prices remain unresolved rather than counting as free.
 - Editable contact purchases and prepaid lifestyles count toward resources. Set a contact's price to zero for an explicitly free contact; a blank price requires review. Lifestyles use price per paid period and quantity, or quantity 1 for a lump-sum purchase. Prices and free-contact eligibility require source/GM review; no automatic allowance is applied.
 
-Choose **Edit / remove…** to edit a selected skill or possession. The group selector also opens character notes, karma, tradition and extra-point settings. Select **Character**, apply any edits, and choose **Begin career** to preserve a creation snapshot and enable karma advancement. Skills, specializations and attributes can then be raised one step at a time. New skills cost one karma at rating 1; additional specializations use the SR3 advancement costs. Each purchase records its cost.
+Choose **Edit character…** to edit a skill or possession. The group selector also opens character notes, karma, tradition and extra-point settings. Select **Character**, apply any edits, and choose **Begin career** to preserve a creation snapshot and enable karma advancement. Skills, specializations and attributes can then be raised one step at a time. New skills cost one karma at rating 1; additional specializations use the SR3 advancement costs. Each purchase records its cost.
 
-Starting ghouls: choose Build Points, build the ordinary character, then open **Edit / remove… → Ghoul creation**. Enter the actual third-stage Willpower (6) test successes (two extra dice, no Karma). The editor offers the explicit GM-approved two-point attribute alternative. Purchases remain stored before transformation; final attributes, racial limits, Essence, Magic and skill costs use the applicable rules. Starting cyberware is assumed installed after transformation and costs double Essence. Choices lock when beginning a career. Career-acquired infection, geasa and combat/condition effects are not automated.
+The **Skill lists…** button manages skills shared across characters. Add a name, category and linked attribute (required for Active skills). Import a GM list from JSON or CSV and export the current list for another GM. On Character setup, **Browse skills…** opens the catalog with the skill filter, carrying over a typed search and rating. Search filters as you type; select a result to inspect its source, stats and linked attribute. Enter a rating from 1 to 6 before adding the selected skill. The quick-add field still accepts exact names from the active list. A skill needed for just one character can also be entered under **Edit character… → Skills**. For Area Knowledge, choose **Area Knowledge…** on the catalog page and type the place, such as Greater New Orleans or Bourbon Street. The quick-add field also accepts `Area Knowledge: <place>`; Seattle areas are no longer preset choices.
 
-Shapeshifters: open **Edit / remove… → Shapeshifter creation**, choose a species and buy its animal physical attributes separately. Main-window attributes are human-form purchases. Select the active form and movement there; both forms are saved and exported. Skill costs use human form. Resources are fixed at ¥5,000; cyberware and free starting contacts are disallowed. After career start, **Raise attribute** advances the active form only. Seals require an explicit GM interpretation of the conflicting printed tables. See [source decisions and implementation limits](docs/SPECIAL_CHARACTERS_2026-11-13.md).
+Starting ghouls: choose Build Points, build the ordinary character, then open **Edit character… → Ghoul creation**. Enter the actual third-stage Willpower (6) test successes (two extra dice, no Karma). The editor offers the explicit GM-approved two-point attribute alternative. Purchases remain stored before transformation; final attributes, racial limits, Essence, Magic and skill costs use the applicable rules. Starting cyberware is assumed installed after transformation and costs double Essence. Choices lock when beginning a career. Career-acquired infection, geasa and combat/condition effects are not automated.
+
+Shapeshifters: open **Edit character… → Shapeshifter creation**, choose a species and buy its animal physical attributes separately. Main-window attributes are human-form purchases. Select the active form and movement there; both forms are saved and exported. Skill costs use human form. Resources are fixed at ¥5,000; cyberware and free starting contacts are disallowed. After career start, **Raise attribute** advances the active form only. Seals require an explicit GM interpretation of the conflicting printed tables. See [source decisions and implementation limits](docs/SPECIAL_CHARACTERS_2026-11-13.md).
 
 ## Cyberlimb installation
 
-Add the individual replacement limbs and accessories under **Cyberware**. Open **Edit / remove… → Implant installation**, give each supported single limb a unique host ID (for example `Left arm`), then select an accessory and enter that ID in **Installed in host ID**. Published ECU values are calculated automatically for verified catalog entries. Use a custom ECU only for entries whose values are not implemented, based on the applicable book or GM ruling. For arms and legs, enter the left/right anatomical position in the installation editor. A capacity and physical-augmentation report appears in the character summary and exported sheets. See [physical augmentation scope](docs/LIMB_ATTRIBUTES_2026-11-27.md). Paired entries must be separated before capacity is assigned. Verified installed accessories use their published installed Essence costs; additional full-limb enhancement types incur a 10% price surcharge. Unsupported entries retain their base charges and are flagged. See [implementation scope](docs/IMPLANT_CAPACITY_2026-11-27.md).
+Add the individual replacement limbs and accessories under **Cyberware**. Open **Edit character… → Implant installation**, give each supported single limb a unique host ID (for example `Left arm`), then select an accessory and enter that ID in **Installed in host ID**. Published ECU values are calculated automatically for verified catalog entries. Use a custom ECU only for entries whose values are not implemented, based on the applicable book or GM ruling. For arms and legs, enter the left/right anatomical position in the installation editor. A capacity and physical-augmentation report appears in the character summary and exported sheets. See [physical augmentation scope](docs/LIMB_ATTRIBUTES_2026-11-27.md). Paired entries must be separated before capacity is assigned. Verified installed accessories use their published installed Essence costs; additional full-limb enhancement types incur a 10% price surcharge. Unsupported entries retain their base charges and are flagged. See [implementation scope](docs/IMPLANT_CAPACITY_2026-11-27.md).
 
 For cybereyes and cyberears, assign the replacement a host ID and assign each accessory to it. Use **Single cybereye?** for a single eye, retaining the ungraded full-pair price and Essence in the purchase editor. Mark individual accessory rows **Free Essence?** to select complete accessories within the host allowance. Unassigned accessories retain their ordinary charges. The summary and exported sheets show the allowance and validation. See [sensory and compound implant rules](docs/SENSORY_AND_COMPOUND_IMPLANTS_2026-11-27.md).
 
@@ -74,7 +77,7 @@ Starting equipment checks now flag known Availability above 8 and device ratings
 
 JSON character files retain custom definitions and legacy import bytes. HTML and PDF sheets include all stored possession groups, notes, sources, karma and validation findings. PDF export generates the character sheet locally without Microsoft Edge. Character data stays on the computer.
 
-Legacy contacts and lifestyles are available in **Edit / remove…** and on exported sheets. Imported lifestyles retain their saved total as one purchase, avoiding a second multiplication by prepaid months. Missing or invalid saved prices remain unresolved. Original records remain attached to each imported entry.
+Legacy contacts and lifestyles are available in **Edit character…** and on exported sheets. Imported lifestyles retain their saved total as one purchase, avoiding a second multiplication by prepaid months. Missing or invalid saved prices remain unresolved. Original records remain attached to each imported entry.
 
 Development source is hosted on [SourceForge](https://sourceforge.net/p/runnerforge/code/), with preserved Windows downloads under [Files](https://sourceforge.net/projects/runnerforge/files/). Those backups predate the November 27 custom-race editor source update. The installer adds RunnerForge to the Start menu and offers an optional desktop shortcut. User-created files are preserved by uninstall.
 
@@ -121,7 +124,7 @@ The November 5, 2026 project audit recorded PySRCG as MIT-licensed and found no 
 
 ### Cyberlimb plating and natural-tissue purchases
 
-Use **Edit / remove… → Implant installation** to assign armor to an identified host. On torso armor entries, choose front or back. Character sheets show local undamaged plating, averaged armor and supported synthetic concealability. Known natural-tissue implants receive replacement-dependent purchase discounts; supported cyberware receives the corresponding Essence adjustment. See [scope, rules and unresolved cases](docs/LIMB_ARMOR_NATURAL_TISSUE_2026-11-27.md).
+Use **Edit character… → Implant installation** to assign armor to an identified host. On torso armor entries, choose front or back. Character sheets show local undamaged plating, averaged armor and supported synthetic concealability. Known natural-tissue implants receive replacement-dependent purchase discounts; supported cyberware receives the corresponding Essence adjustment. See [scope, rules and unresolved cases](docs/LIMB_ARMOR_NATURAL_TISSUE_2026-11-27.md).
 
 ### Protective and reflex augmentation
 
@@ -129,7 +132,7 @@ Protective implant bonuses and physical reflex augmentation now appear in the ch
 
 ### Bioware quality and partial-limb enhancements
 
-In **Edit / remove… → Bioware**, set Quality to Catalog (default), Basic,
+In **Edit character… → Bioware**, set Quality to Catalog (default), Basic,
 Cultured or Used as applicable. Prices and Bio Index are entered before the
 quality adjustment. Intrinsically cultured catalog entries are already
 priced. Used implants and cultured starting implants require GM review.
@@ -143,14 +146,14 @@ included in whole-limb averages. See [implementation notes](docs/BIOWARE_QUALITY
 Permanent muscle augmentation, muscle toner, suprathyroid gland and cerebral
 booster benefits contribute to natural career attribute and linked-skill costs.
 Purchased base ratings remain separate. For an installed adrenal pump, use
-**Edit / remove… → Bioware** and set its active field to yes or no during career
+**Edit character… → Bioware** and set its active field to yes or no during career
 mode. The character summary and exported sheets show permanent and temporary
 biological effects, bioware burden, and advisory recurring lifestyle adjustments.
 See [biological attribute rules and limitations](docs/BIOLOGICAL_ATTRIBUTES_2026-11-27.md).
 
 ### Initiative profiles
 
-Open **Edit / remove… → Initiative profiles** to set a wired reflex activation level (requires the appropriate trigger) and optionally enter Matrix interface and deck statistics. Separate undamaged rigged, Matrix and astral projection profiles appear in the summary and exported sheets when applicable. The Matrix profile is manually configured; deck design and purchase validation are separate outstanding work. See [initiative profile rules and limitations](docs/INITIATIVE_PROFILES_2026-11-27.md).
+Open **Edit character… → Initiative profiles** to set a wired reflex activation level (requires the appropriate trigger) and optionally enter Matrix interface and deck statistics. Separate undamaged rigged, Matrix and astral projection profiles appear in the summary and exported sheets when applicable. The Matrix profile is manually configured; deck design and purchase validation are separate outstanding work. See [initiative profile rules and limitations](docs/INITIATIVE_PROFILES_2026-11-27.md).
 
 ### Standard cyberdeck utility sizing and purchase records
 
@@ -164,7 +167,7 @@ Additional wireless and maser connections, accessory costs and commissioned hard
 
 ### Native workspace redesign (December 3, 2026)
 
-The new desktop workspace separates **Character setup** and **Catalog** while keeping the character summary visible. Use **Manage records…** (formerly Edit / remove…) for the detailed record editor. In Cyberdeck loadout, **Construction options…** opens a labeled configuration form; use **Apply** in the record editor to validate and save the draft. Existing character files and rules remain compatible. See [workspace design and acceptance limitations](docs/NATIVE_WORKSPACE_REDESIGN_2026-12-03.md).
+The desktop workspace separates **Character setup** and **Browse catalog**. On the catalog page, selecting an entry displays its stored stats and source above the character overview; the overview remains available while shopping. Use **Edit character…** for the detailed record editor. In Cyberdeck loadout, **Construction options…** opens a labeled configuration form; use **Apply** in the record editor to validate and save the draft. Existing character files and rules remain compatible. See [workspace design and acceptance limitations](docs/NATIVE_WORKSPACE_REDESIGN_2026-12-03.md).
 
 ## Modern native workspace
 

@@ -1,0 +1,163 @@
+archive_id,archive_name,printed_page,field,printed_value,archive_value,comparison,scope
+5427,Aztechnology Aguilar-EX,183,Handling,4,4,match,Quarantined rotorcraft; no active model import
+5427,Aztechnology Aguilar-EX,183,Speed/Accel,350/27,350/27,match,Quarantined rotorcraft; no active model import
+5427,Aztechnology Aguilar-EX,183,Body/Armor,5/5,5/5,match,Quarantined rotorcraft; no active model import
+5427,Aztechnology Aguilar-EX,183,Sig/Autonav,2/4,2/4,match,Quarantined rotorcraft; no active model import
+5427,Aztechnology Aguilar-EX,183,Pilot/Sensor,-/7,-/7,match,Quarantined rotorcraft; no active model import
+5427,Aztechnology Aguilar-EX,183,Cargo/Load,2/1560,2/1560,match,Quarantined rotorcraft; no active model import
+5427,Aztechnology Aguilar-EX,183,Seating,2,2,match,Quarantined rotorcraft; no active model import
+5427,Aztechnology Aguilar-EX,183,Availability,-,NA,match,Quarantined rotorcraft; no active model import
+5427,Aztechnology Aguilar-EX,183,Street Index,3,3.00,match,Quarantined rotorcraft; no active model import
+5433,Northrup Wasp PRC-42B,184,Handling,3,3,match,Quarantined rotorcraft; no active model import
+5433,Northrup Wasp PRC-42B,184,Speed/Accel,130/15,130/15,match,Quarantined rotorcraft; no active model import
+5433,Northrup Wasp PRC-42B,184,Body/Armor,3/0,3/0,match,Quarantined rotorcraft; no active model import
+5433,Northrup Wasp PRC-42B,184,Sig/Autonav,3/0,3/0,match,Quarantined rotorcraft; no active model import
+5433,Northrup Wasp PRC-42B,184,Pilot/Sensor,-/2,-/2,match,Quarantined rotorcraft; no active model import
+5433,Northrup Wasp PRC-42B,184,Cargo/Load,2/72,2/72,match,Quarantined rotorcraft; no active model import
+5433,Northrup Wasp PRC-42B,184,Seating,1,1,match,Quarantined rotorcraft; no active model import
+5433,Northrup Wasp PRC-42B,184,Availability,9/9 days,9/9 days,match,Quarantined rotorcraft; no active model import
+5433,Northrup Wasp PRC-42B,184,Street Index,2,2.00,match,Quarantined rotorcraft; no active model import
+5434,Northrup Wasp PRC-42F,184,Handling,3,3,match,Quarantined rotorcraft; no active model import
+5434,Northrup Wasp PRC-42F,184,Speed/Accel,130/15,130/15,match,Quarantined rotorcraft; no active model import
+5434,Northrup Wasp PRC-42F,184,Body/Armor,3/2,3/2,match,Quarantined rotorcraft; no active model import
+5434,Northrup Wasp PRC-42F,184,Sig/Autonav,4/0,4/0,match,Quarantined rotorcraft; no active model import
+5434,Northrup Wasp PRC-42F,184,Pilot/Sensor,-/2,-/2,match,Quarantined rotorcraft; no active model import
+5434,Northrup Wasp PRC-42F,184,Cargo/Load,2/32,2/32,match,Quarantined rotorcraft; no active model import
+5434,Northrup Wasp PRC-42F,184,Seating,1,1,match,Quarantined rotorcraft; no active model import
+5434,Northrup Wasp PRC-42F,184,Availability,10/10 days,10/10 Days,match,Quarantined rotorcraft; no active model import
+5434,Northrup Wasp PRC-42F,184,Street Index,2,2.00,match,Quarantined rotorcraft; no active model import
+5435,Northrup YellowJacket PRC44B,184,Handling,4,4,match,Quarantined rotorcraft; no active model import
+5435,Northrup YellowJacket PRC44B,184,Speed/Accel,130/15,130/15,match,Quarantined rotorcraft; no active model import
+5435,Northrup YellowJacket PRC44B,184,Body/Armor,3/0,3/0,match,Quarantined rotorcraft; no active model import
+5435,Northrup YellowJacket PRC44B,184,Sig/Autonav,3/0,3/0,match,Quarantined rotorcraft; no active model import
+5435,Northrup YellowJacket PRC44B,184,Pilot/Sensor,-/2,-/2,match,Quarantined rotorcraft; no active model import
+5435,Northrup YellowJacket PRC44B,184,Cargo/Load,1/52,1/52,match,Quarantined rotorcraft; no active model import
+5435,Northrup YellowJacket PRC44B,184,Seating,1,1,match,Quarantined rotorcraft; no active model import
+5435,Northrup YellowJacket PRC44B,184,Availability,9/9 days,9/9 days,match,Quarantined rotorcraft; no active model import
+5435,Northrup YellowJacket PRC44B,184,Street Index,2,2.00,match,Quarantined rotorcraft; no active model import
+5436,Northrup YellowJacket PRC44F,184,Handling,4,4,match,Quarantined rotorcraft; no active model import
+5436,Northrup YellowJacket PRC44F,184,Speed/Accel,130/15,130/15,match,Quarantined rotorcraft; no active model import
+5436,Northrup YellowJacket PRC44F,184,Body/Armor,3/2,3/2,match,Quarantined rotorcraft; no active model import
+5436,Northrup YellowJacket PRC44F,184,Sig/Autonav,4/0,4/0,match,Quarantined rotorcraft; no active model import
+5436,Northrup YellowJacket PRC44F,184,Pilot/Sensor,-/2,-/2,match,Quarantined rotorcraft; no active model import
+5436,Northrup YellowJacket PRC44F,184,Cargo/Load,1/27,1/27,match,Quarantined rotorcraft; no active model import
+5436,Northrup YellowJacket PRC44F,184,Seating,1,1,match,Quarantined rotorcraft; no active model import
+5436,Northrup YellowJacket PRC44F,184,Availability,10/10 days,10/10 Days,match,Quarantined rotorcraft; no active model import
+5436,Northrup YellowJacket PRC44F,184,Street Index,2,2.00,match,Quarantined rotorcraft; no active model import
+5437,Ares Dragon,184,Handling,5,5,match,Quarantined rotorcraft; no active model import
+5437,Ares Dragon,184,Speed/Accel,260/10,260/10,match,Quarantined rotorcraft; no active model import
+5437,Ares Dragon,184,Body/Armor,7/0,7/0,match,Quarantined rotorcraft; no active model import
+5437,Ares Dragon,184,Sig/Autonav,3/3,3/3,match,Quarantined rotorcraft; no active model import
+5437,Ares Dragon,184,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5437,Ares Dragon,184,Cargo/Load,95/3250,95/3250,match,Quarantined rotorcraft; no active model import
+5437,Ares Dragon,184,Seating,3,3,match,Quarantined rotorcraft; no active model import
+5437,Ares Dragon,184,Availability,-,30/1Month,DIFFERS,Quarantined rotorcraft; no active model import
+5437,Ares Dragon,184,Street Index,1,1,match,Quarantined rotorcraft; no active model import
+5438,Hughes Airstar,184,Handling,4,4,match,Quarantined rotorcraft; no active model import
+5438,Hughes Airstar,184,Speed/Accel,200/16,200/16,match,Quarantined rotorcraft; no active model import
+5438,Hughes Airstar,184,Body/Armor,7/6,7/6,match,Quarantined rotorcraft; no active model import
+5438,Hughes Airstar,184,Sig/Autonav,3/4,3/4,match,Quarantined rotorcraft; no active model import
+5438,Hughes Airstar,184,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5438,Hughes Airstar,184,Cargo/Load,226/2100,226/2100,match,Quarantined rotorcraft; no active model import
+5438,Hughes Airstar,184,Seating,11,11,match,Quarantined rotorcraft; no active model import
+5438,Hughes Airstar,184,Availability,-,n/a,match,Quarantined rotorcraft; no active model import
+5438,Hughes Airstar,184,Street Index,2,1,DIFFERS,Quarantined rotorcraft; no active model import
+5439,Ares TR-55 Class C,185,Handling,5,5,match,Quarantined rotorcraft; no active model import
+5439,Ares TR-55 Class C,185,Speed/Accel,320/12,320/12,match,Quarantined rotorcraft; no active model import
+5439,Ares TR-55 Class C,185,Body/Armor,5/5,5/5,match,Quarantined rotorcraft; no active model import
+5439,Ares TR-55 Class C,185,Sig/Autonav,4/3,4/3,match,Quarantined rotorcraft; no active model import
+5439,Ares TR-55 Class C,185,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5439,Ares TR-55 Class C,185,Cargo/Load,24/100,24/100,match,Quarantined rotorcraft; no active model import
+5439,Ares TR-55 Class C,185,Seating,2+3b,2+3b,match,Quarantined rotorcraft; no active model import
+5439,Ares TR-55 Class C,185,Availability,17/17 days,17/17Days,match,Quarantined rotorcraft; no active model import
+5439,Ares TR-55 Class C,185,Street Index,1,1.00,match,Quarantined rotorcraft; no active model import
+5440,Ares TR-55 Class E,185,Handling,5,5,match,Quarantined rotorcraft; no active model import
+5440,Ares TR-55 Class E,185,Speed/Accel,350/12,350/12,match,Quarantined rotorcraft; no active model import
+5440,Ares TR-55 Class E,185,Body/Armor,5/0,5/0,match,Quarantined rotorcraft; no active model import
+5440,Ares TR-55 Class E,185,Sig/Autonav,4/3,4/3,match,Quarantined rotorcraft; no active model import
+5440,Ares TR-55 Class E,185,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5440,Ares TR-55 Class E,185,Cargo/Load,25/500,25/500,match,Quarantined rotorcraft; no active model import
+5440,Ares TR-55 Class E,185,Seating,11,11,match,Quarantined rotorcraft; no active model import
+5440,Ares TR-55 Class E,185,Availability,21/21 days,21/21 Days,match,Quarantined rotorcraft; no active model import
+5440,Ares TR-55 Class E,185,Street Index,2,2,match,Quarantined rotorcraft; no active model import
+5441,Ares TR-55 Class T,185,Handling,5,5,match,Quarantined rotorcraft; no active model import
+5441,Ares TR-55 Class T,185,Speed/Accel,350/12,350/12,match,Quarantined rotorcraft; no active model import
+5441,Ares TR-55 Class T,185,Body/Armor,5/0,5/0,match,Quarantined rotorcraft; no active model import
+5441,Ares TR-55 Class T,185,Sig/Autonav,4/3,4/3,match,Quarantined rotorcraft; no active model import
+5441,Ares TR-55 Class T,185,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5441,Ares TR-55 Class T,185,Cargo/Load,7/500,7/500,match,Quarantined rotorcraft; no active model import
+5441,Ares TR-55 Class T,185,Seating,14,14,match,Quarantined rotorcraft; no active model import
+5441,Ares TR-55 Class T,185,Availability,18/18 days,18/18Days,match,Quarantined rotorcraft; no active model import
+5441,Ares TR-55 Class T,185,Street Index,1,1.00,match,Quarantined rotorcraft; no active model import
+5442,Doc Wagon CRT Air Unit,185,Handling,5,5,match,Quarantined rotorcraft; no active model import
+5442,Doc Wagon CRT Air Unit,185,Speed/Accel,320/8,320/8,match,Quarantined rotorcraft; no active model import
+5442,Doc Wagon CRT Air Unit,185,Body/Armor,7/0,7/0,match,Quarantined rotorcraft; no active model import
+5442,Doc Wagon CRT Air Unit,185,Sig/Autonav,1/3,1/3,match,Quarantined rotorcraft; no active model import
+5442,Doc Wagon CRT Air Unit,185,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5442,Doc Wagon CRT Air Unit,185,Cargo/Load,25 (336 PS)/350 (800 PS),2[336 PS]/350[800 PS],DIFFERS,Quarantined rotorcraft; no active model import
+5442,Doc Wagon CRT Air Unit,185,Seating,2,2,match,Quarantined rotorcraft; no active model import
+5442,Doc Wagon CRT Air Unit,185,Availability,-,-,match,Quarantined rotorcraft; no active model import
+5442,Doc Wagon CRT Air Unit,185,Street Index,2.5,2.50,match,Quarantined rotorcraft; no active model import
+5443,Doc Wagon Osprey II,185,Handling,5,5,match,Quarantined rotorcraft; no active model import
+5443,Doc Wagon Osprey II,185,Speed/Accel,380/10,380/10,match,Quarantined rotorcraft; no active model import
+5443,Doc Wagon Osprey II,185,Body/Armor,5/3,5/3,match,Quarantined rotorcraft; no active model import
+5443,Doc Wagon Osprey II,185,Sig/Autonav,2/3,2/3,match,Quarantined rotorcraft; no active model import
+5443,Doc Wagon Osprey II,185,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5443,Doc Wagon Osprey II,185,Cargo/Load,12 (168 PS)/300 (400 PS),12[168 PS]/300[400 PS],match,Quarantined rotorcraft; no active model import
+5443,Doc Wagon Osprey II,185,Seating,2,2,match,Quarantined rotorcraft; no active model import
+5443,Doc Wagon Osprey II,185,Availability,-,-,match,Quarantined rotorcraft; no active model import
+5443,Doc Wagon Osprey II,185,Street Index,2.5,2.50,match,Quarantined rotorcraft; no active model import
+5444,Fed-Boeing Commuter,185,Handling,5,5,match,Quarantined rotorcraft; no active model import
+5444,Fed-Boeing Commuter,185,Speed/Accel,320/10,320/10,match,Quarantined rotorcraft; no active model import
+5444,Fed-Boeing Commuter,185,Body/Armor,5/0,5/0,match,Quarantined rotorcraft; no active model import
+5444,Fed-Boeing Commuter,185,Sig/Autonav,4/3,4/3,match,Quarantined rotorcraft; no active model import
+5444,Fed-Boeing Commuter,185,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5444,Fed-Boeing Commuter,185,Cargo/Load,6/850,6/850,match,Quarantined rotorcraft; no active model import
+5444,Fed-Boeing Commuter,185,Seating,17,17,match,Quarantined rotorcraft; no active model import
+5444,Fed-Boeing Commuter,185,Availability,16/16 days,16/16Days,match,Quarantined rotorcraft; no active model import
+5444,Fed-Boeing Commuter,185,Street Index,1,1.00,match,Quarantined rotorcraft; no active model import
+5445,Agusta-Clerva Plutocrat,186,Handling,4,4,match,Quarantined rotorcraft; no active model import
+5445,Agusta-Clerva Plutocrat,186,Speed/Accel,290/17,290/17,match,Quarantined rotorcraft; no active model import
+5445,Agusta-Clerva Plutocrat,186,Body/Armor,4/2,4/2,match,Quarantined rotorcraft; no active model import
+5445,Agusta-Clerva Plutocrat,186,Sig/Autonav,3/4,3/4,match,Quarantined rotorcraft; no active model import
+5445,Agusta-Clerva Plutocrat,186,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5445,Agusta-Clerva Plutocrat,186,Cargo/Load,7/240,7/240,match,Quarantined rotorcraft; no active model import
+5445,Agusta-Clerva Plutocrat,186,Seating,2+1b,2+1b,match,Quarantined rotorcraft; no active model import
+5445,Agusta-Clerva Plutocrat,186,Availability,26/26 days,26/26 Days,match,Quarantined rotorcraft; no active model import
+5445,Agusta-Clerva Plutocrat,186,Street Index,2,2.00,match,Quarantined rotorcraft; no active model import
+5446,Agusta-Clerva Plutocrat (S),186,Handling,4,4,match,Quarantined rotorcraft; no active model import
+5446,Agusta-Clerva Plutocrat (S),186,Speed/Accel,290/17,290/17,match,Quarantined rotorcraft; no active model import
+5446,Agusta-Clerva Plutocrat (S),186,Body/Armor,4/2,4/2,match,Quarantined rotorcraft; no active model import
+5446,Agusta-Clerva Plutocrat (S),186,Sig/Autonav,3/4,3/4,match,Quarantined rotorcraft; no active model import
+5446,Agusta-Clerva Plutocrat (S),186,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5446,Agusta-Clerva Plutocrat (S),186,Cargo/Load,8/140,8/140,match,Quarantined rotorcraft; no active model import
+5446,Agusta-Clerva Plutocrat (S),186,Seating,2+1b,2+1b,match,Quarantined rotorcraft; no active model import
+5446,Agusta-Clerva Plutocrat (S),186,Availability,-,-,match,Quarantined rotorcraft; no active model import
+5446,Agusta-Clerva Plutocrat (S),186,Street Index,2,2.00,match,Quarantined rotorcraft; no active model import
+5447,Doc Wagon SRT,186,Handling,5,5,match,Quarantined rotorcraft; no active model import
+5447,Doc Wagon SRT,186,Speed/Accel,250/18,250/18,match,Quarantined rotorcraft; no active model import
+5447,Doc Wagon SRT,186,Body/Armor,4/0,4/0,match,Quarantined rotorcraft; no active model import
+5447,Doc Wagon SRT,186,Sig/Autonav,3/3,3/3,match,Quarantined rotorcraft; no active model import
+5447,Doc Wagon SRT,186,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5447,Doc Wagon SRT,186,Cargo/Load,5 (84 PS)/500 (200 PS),5[84 PS]/500[200 PS],match,Quarantined rotorcraft; no active model import
+5447,Doc Wagon SRT,186,Seating,1,1,match,Quarantined rotorcraft; no active model import
+5447,Doc Wagon SRT,186,Availability,-,-,match,Quarantined rotorcraft; no active model import
+5447,Doc Wagon SRT,186,Street Index,1.5,1.50,match,Quarantined rotorcraft; no active model import
+5455,Hughes WK-2,186,Handling,5,5,match,Quarantined rotorcraft; no active model import
+5455,Hughes WK-2,186,Speed/Accel,190/14,190/14,match,Quarantined rotorcraft; no active model import
+5455,Hughes WK-2,186,Body/Armor,4/0,4/0,match,Quarantined rotorcraft; no active model import
+5455,Hughes WK-2,186,Sig/Autonav,3/3,3/3,match,Quarantined rotorcraft; no active model import
+5455,Hughes WK-2,186,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5455,Hughes WK-2,186,Cargo/Load,70/1250,70/1250,match,Quarantined rotorcraft; no active model import
+5455,Hughes WK-2,186,Seating,2,2,match,Quarantined rotorcraft; no active model import
+5455,Hughes WK-2,186,Availability,13/13 days,13/13 Days,match,Quarantined rotorcraft; no active model import
+5455,Hughes WK-2,186,Street Index,1,1.00,match,Quarantined rotorcraft; no active model import
+5456,Doc Wagon Hughes WK-2,186,Handling,5,5,match,Quarantined rotorcraft; no active model import
+5456,Doc Wagon Hughes WK-2,186,Speed/Accel,190/14,190/14,match,Quarantined rotorcraft; no active model import
+5456,Doc Wagon Hughes WK-2,186,Body/Armor,4/6,4/6,match,Quarantined rotorcraft; no active model import
+5456,Doc Wagon Hughes WK-2,186,Sig/Autonav,1/3,1/3,match,Quarantined rotorcraft; no active model import
+5456,Doc Wagon Hughes WK-2,186,Pilot/Sensor,-/1,-/1,match,Quarantined rotorcraft; no active model import
+5456,Doc Wagon Hughes WK-2,186,Cargo/Load,4 (84 PS)/200 (200 PS),4[84 PS]/200[200 PS],match,Quarantined rotorcraft; no active model import
+5456,Doc Wagon Hughes WK-2,186,Seating,2,2,match,Quarantined rotorcraft; no active model import
+5456,Doc Wagon Hughes WK-2,186,Availability,-,-,match,Quarantined rotorcraft; no active model import
+5456,Doc Wagon Hughes WK-2,186,Street Index,2.5,2.50,match,Quarantined rotorcraft; no active model import

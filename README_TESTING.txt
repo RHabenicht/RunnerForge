@@ -18,8 +18,27 @@ uninstallation. The following direct Windows 10/11 checks remain:
    creation method stays selected and a wrong Race Priority is flagged.
    Cancel a Priority edit and check it is discarded. Apply Build Points only
    and confirm Build Point creation is selected. Save/reopen both methods.
-3. Open Edit / remove. Add and edit Active, Knowledge and Language skills;
+3. Open Edit character. Add and edit Active, Knowledge and Language skills;
    enter a creation specialization and check its base/specialized ratings.
+   On Character setup choose Skill lists. Add an Active skill linked to
+   Quickness and a Knowledge skill, then check both appear in the proper
+   Catalog category and on a saved/reopened character with their links.
+   Export JSON and CSV; import a CSV list, choose Custom list only, and check
+   that bundled skills disappear from skill searches while gear remains.
+   Restart RunnerForge and check that the GM list and mode are still active.
+   Switch to Bundled skills and confirm the custom list remains editable.
+   In Catalog choose Area Knowledge, enter Greater New Orleans at rating 3;
+   then enter Bourbon Street separately. Check both are Knowledge skills
+   linked to Intelligence, save/reopen, and confirm the places stay distinct.
+   Check that no Seattle Area Knowledge is preselected in the catalog.
+   From Character setup, type Sorcery and rating 4, then choose Browse skills.
+   Verify the catalog opens with that search and rating. Select Sorcery and
+   check its linked Willpower value, source and stored fields appear beside
+   the character overview. Add it, verify rating 4, then clear the search.
+   Change the catalog category and type a partial name; results should filter
+   without pressing a Search button. Check a selected vehicle shows its
+   stored statistics and source before purchase. Validate should show the
+   current creation findings; Save should confirm in the status line.
 4. Edit equipment prices and quantities. Add alpha cyberware and bioware,
    then compare spending, Essence, Bio Index and Magic with source values.
 5. Save/reopen the character. Check notes, contacts, magic gear, sources,

@@ -1,0 +1,91 @@
+archive_id,archive_name,printed_page,source_field,printed_value,archive_field,scope
+5365,Hawker-Ridley HS-895 Skytruck,179,Entry,2d + 1s,absent,Preserve in structured vehicle model before import
+5365,Hawker-Ridley HS-895 Skytruck,179,Fuel,"J (10,000 l)",absent,Preserve in structured vehicle model before import
+5365,Hawker-Ridley HS-895 Skytruck,179,Economy,0.75 km/l,absent,Preserve in structured vehicle model before import
+5365,Hawker-Ridley HS-895 Skytruck,179,S/B,-,absent,Preserve in structured vehicle model before import
+5365,Hawker-Ridley HS-895 Skytruck,179,L/T,Normal,absent,Preserve in structured vehicle model before import
+5365,Hawker-Ridley HS-895 Skytruck,179,Chassis,Airliner,absent,Preserve in structured vehicle model before import
+5366,Lockheed C-260 Transport,179,Entry,1d + 1r,absent,Preserve in structured vehicle model before import
+5366,Lockheed C-260 Transport,179,Fuel,"Jet (16,000 l)",absent,Preserve in structured vehicle model before import
+5366,Lockheed C-260 Transport,179,Economy,0.6 km/l,absent,Preserve in structured vehicle model before import
+5366,Lockheed C-260 Transport,179,S/B,-,absent,Preserve in structured vehicle model before import
+5366,Lockheed C-260 Transport,179,L/T,Normal,absent,Preserve in structured vehicle model before import
+5366,Lockheed C-260 Transport,179,Chassis,Airliner,absent,Preserve in structured vehicle model before import
+5367,"Lockheed ""Arrow"" HSCT",179,Entry,6d + 1s,absent,Preserve in structured vehicle model before import
+5367,"Lockheed ""Arrow"" HSCT",179,Fuel,"Jet (120,000 l)",absent,Preserve in structured vehicle model before import
+5367,"Lockheed ""Arrow"" HSCT",179,Economy,0.04 km/l,absent,Preserve in structured vehicle model before import
+5367,"Lockheed ""Arrow"" HSCT",179,S/B,-,absent,Preserve in structured vehicle model before import
+5367,"Lockheed ""Arrow"" HSCT",179,L/T,Normal,absent,Preserve in structured vehicle model before import
+5367,"Lockheed ""Arrow"" HSCT",179,Chassis,HSCT,absent,Preserve in structured vehicle model before import
+5368,Airbus A1570 HSCT,179,Entry,4d + 1s,absent,Preserve in structured vehicle model before import
+5368,Airbus A1570 HSCT,179,Fuel,"Jet (120,000 l)",absent,Preserve in structured vehicle model before import
+5368,Airbus A1570 HSCT,179,Economy,0.05 km/l,absent,Preserve in structured vehicle model before import
+5368,Airbus A1570 HSCT,179,S/B,-,absent,Preserve in structured vehicle model before import
+5368,Airbus A1570 HSCT,179,L/T,Normal,absent,Preserve in structured vehicle model before import
+5368,Airbus A1570 HSCT,179,Chassis,HSCT,absent,Preserve in structured vehicle model before import
+5369,Aztech Halcon GAA,180,Entry,1c,absent,Preserve in structured vehicle model before import
+5369,Aztech Halcon GAA,180,Fuel,"Jet (2,500 l)",absent,Preserve in structured vehicle model before import
+5369,Aztech Halcon GAA,180,Economy,0.2 km/l,absent,Preserve in structured vehicle model before import
+5369,Aztech Halcon GAA,180,S/B,-,absent,Preserve in structured vehicle model before import
+5369,Aztech Halcon GAA,180,L/T,Normal,absent,Preserve in structured vehicle model before import
+5369,Aztech Halcon GAA,180,Chassis,Jet Fighter,absent,Preserve in structured vehicle model before import
+5370,Bac-Dessault-MBB EFA Variants,180,Entry,1c,absent,Preserve in structured vehicle model before import
+5370,Bac-Dessault-MBB EFA Variants,180,Fuel,"Jet (2,500 l)",absent,Preserve in structured vehicle model before import
+5370,Bac-Dessault-MBB EFA Variants,180,Economy,0.3 km/l,absent,Preserve in structured vehicle model before import
+5370,Bac-Dessault-MBB EFA Variants,180,S/B,-,absent,Preserve in structured vehicle model before import
+5370,Bac-Dessault-MBB EFA Variants,180,L/T,STOL,absent,Preserve in structured vehicle model before import
+5370,Bac-Dessault-MBB EFA Variants,180,Chassis,Jet Fighter,absent,Preserve in structured vehicle model before import
+5371,Fiat-Fokker Cloud Nine,180,Entry,4d,absent,Preserve in structured vehicle model before import
+5371,Fiat-Fokker Cloud Nine,180,Fuel,JP (250 l),absent,Preserve in structured vehicle model before import
+5371,Fiat-Fokker Cloud Nine,180,Economy,2.2 km/l,absent,Preserve in structured vehicle model before import
+5371,Fiat-Fokker Cloud Nine,180,S/B,-,absent,Preserve in structured vehicle model before import
+5371,Fiat-Fokker Cloud Nine,180,L/T,VSTOL,absent,Preserve in structured vehicle model before import
+5371,Fiat-Fokker Cloud Nine,180,Chassis,Single Eng.,absent,Preserve in structured vehicle model before import
+5372,CASA J-239 Raven,180,Entry,1d,absent,Preserve in structured vehicle model before import
+5372,CASA J-239 Raven,180,Fuel,JP (500 l),absent,Preserve in structured vehicle model before import
+5372,CASA J-239 Raven,180,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5372,CASA J-239 Raven,180,S/B,-,absent,Preserve in structured vehicle model before import
+5372,CASA J-239 Raven,180,L/T,STOL,absent,Preserve in structured vehicle model before import
+5372,CASA J-239 Raven,180,Chassis,Twin Eng.,absent,Preserve in structured vehicle model before import
+5373,Cessna C750(Cargo),181,Entry,1d + 1f,absent,Preserve in structured vehicle model before import
+5373,Cessna C750(Cargo),181,Fuel,JP (500 l),absent,Preserve in structured vehicle model before import
+5373,Cessna C750(Cargo),181,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5373,Cessna C750(Cargo),181,S/B,-,absent,Preserve in structured vehicle model before import
+5373,Cessna C750(Cargo),181,L/T,STOL,absent,Preserve in structured vehicle model before import
+5373,Cessna C750(Cargo),181,Chassis,Twin Eng.,absent,Preserve in structured vehicle model before import
+5374,Cessna C750(Passenger),181,Entry,1d + 1f,absent,Preserve in structured vehicle model before import
+5374,Cessna C750(Passenger),181,Fuel,JP (500 l),absent,Preserve in structured vehicle model before import
+5374,Cessna C750(Passenger),181,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5374,Cessna C750(Passenger),181,S/B,-,absent,Preserve in structured vehicle model before import
+5374,Cessna C750(Passenger),181,L/T,STOL,absent,Preserve in structured vehicle model before import
+5374,Cessna C750(Passenger),181,Chassis,Twin Eng.,absent,Preserve in structured vehicle model before import
+5375,Embraer-Dassault Mistral,181,Entry,1d + 1f,absent,Preserve in structured vehicle model before import
+5375,Embraer-Dassault Mistral,181,Fuel,"JP (2,000 l)",absent,Preserve in structured vehicle model before import
+5375,Embraer-Dassault Mistral,181,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5375,Embraer-Dassault Mistral,181,S/B,-,absent,Preserve in structured vehicle model before import
+5375,Embraer-Dassault Mistral,181,L/T,VSTOL,absent,Preserve in structured vehicle model before import
+5375,Embraer-Dassault Mistral,181,Chassis,Twin Eng.,absent,Preserve in structured vehicle model before import
+5376,Lear-Cessna Platinum I,181,Entry,2d + 1f,absent,Preserve in structured vehicle model before import
+5376,Lear-Cessna Platinum I,181,Fuel,JP (500 l),absent,Preserve in structured vehicle model before import
+5376,Lear-Cessna Platinum I,181,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5376,Lear-Cessna Platinum I,181,S/B,-,absent,Preserve in structured vehicle model before import
+5376,Lear-Cessna Platinum I,181,L/T,STOL,absent,Preserve in structured vehicle model before import
+5376,Lear-Cessna Platinum I,181,Chassis,Twin Eng.,absent,Preserve in structured vehicle model before import
+5377,Lear-Cessna Platinum II,181,Entry,2d + 1f,absent,Preserve in structured vehicle model before import
+5377,Lear-Cessna Platinum II,181,Fuel,"Jet (1,500 l)",absent,Preserve in structured vehicle model before import
+5377,Lear-Cessna Platinum II,181,Economy,0.5 km/l,absent,Preserve in structured vehicle model before import
+5377,Lear-Cessna Platinum II,181,S/B,-,absent,Preserve in structured vehicle model before import
+5377,Lear-Cessna Platinum II,181,L/T,STOL,absent,Preserve in structured vehicle model before import
+5377,Lear-Cessna Platinum II,181,Chassis,Twin Eng.,absent,Preserve in structured vehicle model before import
+5378,Artemis Nightglider,181,Entry,-,absent,Preserve in structured vehicle model before import
+5378,Artemis Nightglider,181,Fuel,EC (100 PF),absent,Preserve in structured vehicle model before import
+5378,Artemis Nightglider,181,Economy,0.75 km/l,absent,Preserve in structured vehicle model before import
+5378,Artemis Nightglider,181,S/B,-,absent,Preserve in structured vehicle model before import
+5378,Artemis Nightglider,181,L/T,STOL,absent,Preserve in structured vehicle model before import
+5378,Artemis Nightglider,181,Chassis,Ultralight,absent,Preserve in structured vehicle model before import
+5379,Moonlight Aerospace Avenger,181,Entry,-,absent,Preserve in structured vehicle model before import
+5379,Moonlight Aerospace Avenger,181,Fuel,JP (120 l),absent,Preserve in structured vehicle model before import
+5379,Moonlight Aerospace Avenger,181,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5379,Moonlight Aerospace Avenger,181,S/B,-,absent,Preserve in structured vehicle model before import
+5379,Moonlight Aerospace Avenger,181,L/T,STOL,absent,Preserve in structured vehicle model before import
+5379,Moonlight Aerospace Avenger,181,Chassis,Ultralight,absent,Preserve in structured vehicle model before import

@@ -1,0 +1,136 @@
+archive_id,archive_name,printed_page,field,printed_value,archive_value,comparison,scope
+5365,Hawker-Ridley HS-895 Skytruck,179,Handling,5,5,match,Quarantined aircraft; no active model import
+5365,Hawker-Ridley HS-895 Skytruck,179,Speed/Accel,135/320/22,135(320)/22,match,Quarantined aircraft; no active model import
+5365,Hawker-Ridley HS-895 Skytruck,179,Body/Armor,9/0,9/0,match,Quarantined aircraft; no active model import
+5365,Hawker-Ridley HS-895 Skytruck,179,Sig/Autonav,3/3,3/3,match,Quarantined aircraft; no active model import
+5365,Hawker-Ridley HS-895 Skytruck,179,Pilot/Sensor,-/1,-/1,match,Quarantined aircraft; no active model import
+5365,Hawker-Ridley HS-895 Skytruck,179,Cargo/Load,260/9000,260/9000,match,Quarantined aircraft; no active model import
+5365,Hawker-Ridley HS-895 Skytruck,179,Seating,2+40b,2+40b,match,Quarantined aircraft; no active model import
+5365,Hawker-Ridley HS-895 Skytruck,179,Availability,-,-,match,Quarantined aircraft; no active model import
+5365,Hawker-Ridley HS-895 Skytruck,179,Street Index,1,1.00,match,Quarantined aircraft; no active model import
+5366,Lockheed C-260 Transport,179,Handling,6,6,match,Quarantined aircraft; no active model import
+5366,Lockheed C-260 Transport,179,Speed/Accel,150/600/35,150(600)/35,match,Quarantined aircraft; no active model import
+5366,Lockheed C-260 Transport,179,Body/Armor,9/12,9/12,match,Quarantined aircraft; no active model import
+5366,Lockheed C-260 Transport,179,Sig/Autonav,2/3,2/3,match,Quarantined aircraft; no active model import
+5366,Lockheed C-260 Transport,179,Pilot/Sensor,-/1,-/1,match,Quarantined aircraft; no active model import
+5366,Lockheed C-260 Transport,179,Cargo/Load,3000/55000,3000/55000,match,Quarantined aircraft; no active model import
+5366,Lockheed C-260 Transport,179,Seating,5,5,match,Quarantined aircraft; no active model import
+5366,Lockheed C-260 Transport,179,Availability,-,-,match,Quarantined aircraft; no active model import
+5366,Lockheed C-260 Transport,179,Street Index,1,1.00,match,Quarantined aircraft; no active model import
+5367,"Lockheed ""Arrow"" HSCT",179,Handling,6,6,match,Quarantined aircraft; no active model import
+5367,"Lockheed ""Arrow"" HSCT",179,Speed/Accel,125/2500/60,125(2500)/60,match,Quarantined aircraft; no active model import
+5367,"Lockheed ""Arrow"" HSCT",179,Body/Armor,10/0,10/0,match,Quarantined aircraft; no active model import
+5367,"Lockheed ""Arrow"" HSCT",179,Sig/Autonav,2/4,2/4,match,Quarantined aircraft; no active model import
+5367,"Lockheed ""Arrow"" HSCT",179,Pilot/Sensor,-/3,-/3,match,Quarantined aircraft; no active model import
+5367,"Lockheed ""Arrow"" HSCT",179,Cargo/Load,250/15000,250/15000,match,Quarantined aircraft; no active model import
+5367,"Lockheed ""Arrow"" HSCT",179,Seating,204,204,match,Quarantined aircraft; no active model import
+5367,"Lockheed ""Arrow"" HSCT",179,Availability,-,NA,match,Quarantined aircraft; no active model import
+5367,"Lockheed ""Arrow"" HSCT",179,Street Index,1,1.00,match,Quarantined aircraft; no active model import
+5368,Airbus A1570 HSCT,179,Handling,6,6,match,Quarantined aircraft; no active model import
+5368,Airbus A1570 HSCT,179,Speed/Accel,125/3000/80,125(3000)/80,match,Quarantined aircraft; no active model import
+5368,Airbus A1570 HSCT,179,Body/Armor,10/0,10/0,match,Quarantined aircraft; no active model import
+5368,Airbus A1570 HSCT,179,Sig/Autonav,2/4,2/4,match,Quarantined aircraft; no active model import
+5368,Airbus A1570 HSCT,179,Pilot/Sensor,-/4,-/4,match,Quarantined aircraft; no active model import
+5368,Airbus A1570 HSCT,179,Cargo/Load,360/10000,360/10000,match,Quarantined aircraft; no active model import
+5368,Airbus A1570 HSCT,179,Seating,124,124,match,Quarantined aircraft; no active model import
+5368,Airbus A1570 HSCT,179,Availability,-,NA,match,Quarantined aircraft; no active model import
+5368,Airbus A1570 HSCT,179,Street Index,1,1.00,match,Quarantined aircraft; no active model import
+5369,Aztech Halcon GAA,180,Handling,5,5,match,Quarantined aircraft; no active model import
+5369,Aztech Halcon GAA,180,Speed/Accel,150/1800/80,150(1800)/80,match,Quarantined aircraft; no active model import
+5369,Aztech Halcon GAA,180,Body/Armor,7/12,7/12,match,Quarantined aircraft; no active model import
+5369,Aztech Halcon GAA,180,Sig/Autonav,6/4,6/4,match,Quarantined aircraft; no active model import
+5369,Aztech Halcon GAA,180,Pilot/Sensor,-/9,-/9,match,Quarantined aircraft; no active model import
+5369,Aztech Halcon GAA,180,Cargo/Load,3/2600,3/2600,match,Quarantined aircraft; no active model import
+5369,Aztech Halcon GAA,180,Seating,1e,1e,match,Quarantined aircraft; no active model import
+5369,Aztech Halcon GAA,180,Availability,-,NA,match,Quarantined aircraft; no active model import
+5369,Aztech Halcon GAA,180,Street Index,3,3.00,match,Quarantined aircraft; no active model import
+5370,Bac-Dessault-MBB EFA Variants,180,Handling,4,4,match,Quarantined aircraft; no active model import
+5370,Bac-Dessault-MBB EFA Variants,180,Speed/Accel,150/2000/150,150(2000)/150,match,Quarantined aircraft; no active model import
+5370,Bac-Dessault-MBB EFA Variants,180,Body/Armor,7/6,7/6,match,Quarantined aircraft; no active model import
+5370,Bac-Dessault-MBB EFA Variants,180,Sig/Autonav,5/3,5/3,match,Quarantined aircraft; no active model import
+5370,Bac-Dessault-MBB EFA Variants,180,Pilot/Sensor,-/7,-/7,match,Quarantined aircraft; no active model import
+5370,Bac-Dessault-MBB EFA Variants,180,Cargo/Load,2/1700,2/1700,match,Quarantined aircraft; no active model import
+5370,Bac-Dessault-MBB EFA Variants,180,Seating,1e,1e,match,Quarantined aircraft; no active model import
+5370,Bac-Dessault-MBB EFA Variants,180,Availability,-,NA,match,Quarantined aircraft; no active model import
+5370,Bac-Dessault-MBB EFA Variants,180,Street Index,3,3.00,match,Quarantined aircraft; no active model import
+5371,Fiat-Fokker Cloud Nine,180,Handling,4,4,match,Quarantined aircraft; no active model import
+5371,Fiat-Fokker Cloud Nine,180,Speed/Accel,60/200/21,60(200)/21,match,Quarantined aircraft; no active model import
+5371,Fiat-Fokker Cloud Nine,180,Body/Armor,4/0,4/0,match,Quarantined aircraft; no active model import
+5371,Fiat-Fokker Cloud Nine,180,Sig/Autonav,4/2,4/2,match,Quarantined aircraft; no active model import
+5371,Fiat-Fokker Cloud Nine,180,Pilot/Sensor,-/1,-/1,match,Quarantined aircraft; no active model import
+5371,Fiat-Fokker Cloud Nine,180,Cargo/Load,9/325,9/325,match,Quarantined aircraft; no active model import
+5371,Fiat-Fokker Cloud Nine,180,Seating,2+2b,2+2b,match,Quarantined aircraft; no active model import
+5371,Fiat-Fokker Cloud Nine,180,Availability,16/16 days,16/16 days,match,Quarantined aircraft; no active model import
+5371,Fiat-Fokker Cloud Nine,180,Street Index,1,1.00,match,Quarantined aircraft; no active model import
+5372,CASA J-239 Raven,180,Handling,3,3,match,Quarantined aircraft; no active model import
+5372,CASA J-239 Raven,180,Speed/Accel,135/400/30,135(400)/30,match,Quarantined aircraft; no active model import
+5372,CASA J-239 Raven,180,Body/Armor,6/0,6/0,match,Quarantined aircraft; no active model import
+5372,CASA J-239 Raven,180,Sig/Autonav,3/1,3/1,match,Quarantined aircraft; no active model import
+5372,CASA J-239 Raven,180,Pilot/Sensor,-/4,-/4,match,Quarantined aircraft; no active model import
+5372,CASA J-239 Raven,180,Cargo/Load,44/450,44/450,match,Quarantined aircraft; no active model import
+5372,CASA J-239 Raven,180,Seating,2,2,match,Quarantined aircraft; no active model import
+5372,CASA J-239 Raven,180,Availability,17/17 days,17/17 days,match,Quarantined aircraft; no active model import
+5372,CASA J-239 Raven,180,Street Index,1,1,match,Quarantined aircraft; no active model import
+5373,Cessna C750(Cargo),181,Handling,5,5,match,Quarantined aircraft; no active model import
+5373,Cessna C750(Cargo),181,Speed/Accel,135/340/22,135(340)/22,match,Quarantined aircraft; no active model import
+5373,Cessna C750(Cargo),181,Body/Armor,6/0,6/0,match,Quarantined aircraft; no active model import
+5373,Cessna C750(Cargo),181,Sig/Autonav,4/2,4/2,match,Quarantined aircraft; no active model import
+5373,Cessna C750(Cargo),181,Pilot/Sensor,-/1,-/1,match,Quarantined aircraft; no active model import
+5373,Cessna C750(Cargo),181,Cargo/Load,48/1100,48/1100,match,Quarantined aircraft; no active model import
+5373,Cessna C750(Cargo),181,Seating,2,2,match,Quarantined aircraft; no active model import
+5373,Cessna C750(Cargo),181,Availability,9/9 days,9/9 days,match,Quarantined aircraft; no active model import
+5373,Cessna C750(Cargo),181,Street Index,1,1.00,match,Quarantined aircraft; no active model import
+5374,Cessna C750(Passenger),181,Handling,5,5,match,Quarantined aircraft; no active model import
+5374,Cessna C750(Passenger),181,Speed/Accel,135/340/22,135(340)/22,match,Quarantined aircraft; no active model import
+5374,Cessna C750(Passenger),181,Body/Armor,6/0,6/0,match,Quarantined aircraft; no active model import
+5374,Cessna C750(Passenger),181,Sig/Autonav,4/2,4/2,match,Quarantined aircraft; no active model import
+5374,Cessna C750(Passenger),181,Pilot/Sensor,-/1,-/1,match,Quarantined aircraft; no active model import
+5374,Cessna C750(Passenger),181,Cargo/Load,36/500,36/500,match,Quarantined aircraft; no active model import
+5374,Cessna C750(Passenger),181,Seating,4,4,match,Quarantined aircraft; no active model import
+5374,Cessna C750(Passenger),181,Availability,9/9 days,9/9 days,match,Quarantined aircraft; no active model import
+5374,Cessna C750(Passenger),181,Street Index,1,1.00,match,Quarantined aircraft; no active model import
+5375,Embraer-Dassault Mistral,181,Handling,4,4,match,Quarantined aircraft; no active model import
+5375,Embraer-Dassault Mistral,181,Speed/Accel,135/300/21,135(300)/21,match,Quarantined aircraft; no active model import
+5375,Embraer-Dassault Mistral,181,Body/Armor,6/0,6/0,match,Quarantined aircraft; no active model import
+5375,Embraer-Dassault Mistral,181,Sig/Autonav,4/2,4/2,match,Quarantined aircraft; no active model import
+5375,Embraer-Dassault Mistral,181,Pilot/Sensor,-/1,-/1,match,Quarantined aircraft; no active model import
+5375,Embraer-Dassault Mistral,181,Cargo/Load,12/600,12/600,match,Quarantined aircraft; no active model import
+5375,Embraer-Dassault Mistral,181,Seating,17,17,match,Quarantined aircraft; no active model import
+5375,Embraer-Dassault Mistral,181,Availability,18/18 days,18/18 days,match,Quarantined aircraft; no active model import
+5375,Embraer-Dassault Mistral,181,Street Index,1,1.00,match,Quarantined aircraft; no active model import
+5376,Lear-Cessna Platinum I,181,Handling,4,4,match,Quarantined aircraft; no active model import
+5376,Lear-Cessna Platinum I,181,Speed/Accel,135/330/24,135(330)/24,match,Quarantined aircraft; no active model import
+5376,Lear-Cessna Platinum I,181,Body/Armor,6/0,6/0,match,Quarantined aircraft; no active model import
+5376,Lear-Cessna Platinum I,181,Sig/Autonav,4/3,4/3,match,Quarantined aircraft; no active model import
+5376,Lear-Cessna Platinum I,181,Pilot/Sensor,-/2,-/2,match,Quarantined aircraft; no active model import
+5376,Lear-Cessna Platinum I,181,Cargo/Load,29/400,29/400,match,Quarantined aircraft; no active model import
+5376,Lear-Cessna Platinum I,181,Seating,2+3b,2+3b,match,Quarantined aircraft; no active model import
+5376,Lear-Cessna Platinum I,181,Availability,15/15 days,15/15 days,match,Quarantined aircraft; no active model import
+5376,Lear-Cessna Platinum I,181,Street Index,2,2.00,match,Quarantined aircraft; no active model import
+5377,Lear-Cessna Platinum II,181,Handling,4,4,match,Quarantined aircraft; no active model import
+5377,Lear-Cessna Platinum II,181,Speed/Accel,135/800/40,135(800)/40,match,Quarantined aircraft; no active model import
+5377,Lear-Cessna Platinum II,181,Body/Armor,6/0,6/0,match,Quarantined aircraft; no active model import
+5377,Lear-Cessna Platinum II,181,Sig/Autonav,3/4,3/4,match,Quarantined aircraft; no active model import
+5377,Lear-Cessna Platinum II,181,Pilot/Sensor,-/2,-/2,match,Quarantined aircraft; no active model import
+5377,Lear-Cessna Platinum II,181,Cargo/Load,35/1000,35/1000,match,Quarantined aircraft; no active model import
+5377,Lear-Cessna Platinum II,181,Seating,2+2b,2+2b,match,Quarantined aircraft; no active model import
+5377,Lear-Cessna Platinum II,181,Availability,26/26 days,26/26 days,match,Quarantined aircraft; no active model import
+5377,Lear-Cessna Platinum II,181,Street Index,2,2.00,match,Quarantined aircraft; no active model import
+5378,Artemis Nightglider,181,Handling,3,3,match,Quarantined aircraft; no active model import
+5378,Artemis Nightglider,181,Speed/Accel,10/60/4,10(60)/4,match,Quarantined aircraft; no active model import
+5378,Artemis Nightglider,181,Body/Armor,2/0,2/0,match,Quarantined aircraft; no active model import
+5378,Artemis Nightglider,181,Sig/Autonav,9/1,9/1,match,Quarantined aircraft; no active model import
+5378,Artemis Nightglider,181,Pilot/Sensor,-/0,-/0,match,Quarantined aircraft; no active model import
+5378,Artemis Nightglider,181,Cargo/Load,4/190,4/190,match,Quarantined aircraft; no active model import
+5378,Artemis Nightglider,181,Seating,1,1,match,Quarantined aircraft; no active model import
+5378,Artemis Nightglider,181,Availability,3/72 hours,3/72 hrs,match,Quarantined aircraft; no active model import
+5378,Artemis Nightglider,181,Street Index,1,1.00,match,Quarantined aircraft; no active model import
+5379,Moonlight Aerospace Avenger,181,Handling,4,4,match,Quarantined aircraft; no active model import
+5379,Moonlight Aerospace Avenger,181,Speed/Accel,40/200/21,40(200)/21,match,Quarantined aircraft; no active model import
+5379,Moonlight Aerospace Avenger,181,Body/Armor,2/4,2/4,match,Quarantined aircraft; no active model import
+5379,Moonlight Aerospace Avenger,181,Sig/Autonav,6/2,6/2,match,Quarantined aircraft; no active model import
+5379,Moonlight Aerospace Avenger,181,Pilot/Sensor,0/1,0/1,match,Quarantined aircraft; no active model import
+5379,Moonlight Aerospace Avenger,181,Cargo/Load,0/58,0/58,match,Quarantined aircraft; no active model import
+5379,Moonlight Aerospace Avenger,181,Seating,1,1,match,Quarantined aircraft; no active model import
+5379,Moonlight Aerospace Avenger,181,Availability,3/72 hours,3/72 hrs,match,Quarantined aircraft; no active model import
+5379,Moonlight Aerospace Avenger,181,Street Index,2,2.00,match,Quarantined aircraft; no active model import

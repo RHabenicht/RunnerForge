@@ -55,6 +55,19 @@ func TestCatalogFilteredAndSearch(t *testing.T) {
 		}
 	}
 }
+func TestCatalogSearchAcceptsFullSourceName(t *testing.T) {
+	c := Catalogue{
+		Books: []Book{{Code: "r3r", Name: "Rigger 3 Revised"}},
+		Entries: []Item{
+			{Name: "Test motorcycle", Kind: "vehicles", Sources: []string{"r3r"}},
+			{Name: "Test automobile", Kind: "vehicles", Sources: []string{"sr3"}},
+		},
+	}
+	found := c.SearchPlayer("Rigger 3 Revised", "vehicles", 10)
+	if len(found) != 1 || found[0].Name != "Test motorcycle" {
+		t.Fatalf("source-name search: %+v", found)
+	}
+}
 func TestPriorityRacialAndModifiers(t *testing.T) {
 	c := NewCharacter()
 	if len(c.Validate()) != 0 {

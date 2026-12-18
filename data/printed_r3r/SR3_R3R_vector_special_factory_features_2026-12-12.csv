@@ -1,0 +1,15 @@
+archive_id,archive_name,printed_page,printed_feature_summary,archived_notes,comparison_note,scope
+5484,Federated Boeing Eagle,191,Gas EnviroSeal; ECM 7; ECCM 8; RAM 2; hardpoints; missile launch system,"Gas Enviroseal, ECM 7, ECCM 8, RAM 2 (factored in), 2 External Fixed Hardpoints (1 CF ammo bin each), Missile Launch System, 6 Missile Mounts (Total Ordinance Weight 1800 kg)",archive says Ordinance rather than Ordnance,Quarantined; structured factory options pending
+5485,Aztech Lobo Medium Scout LAV,191,ECM 6; ECCM 5; medium turret; Gas EnviroSeal,"ECM 6, ECCM 5, Medium Turret (1 CF Ammo Bin), Gas Enviroseal",match,Quarantined; structured factory options pending
+5486,GMC Banshee,191,ECM 5; ECCM 5; RAM 2; Thermal Baffles 1; hardpoint; small turret; Gas EnviroSeal,"ECM 5, ECCM 5, RAM 2 (factored in), Thermal Baffles 1 (factored in), External Fixed Hardpoint, Small Turret (1 CF Ammo Bin), Gas Enviroseal",match,Quarantined; structured factory options pending
+5487,GMC Harpy Scout LAV,191,ECM 3; ECCM 3; RAM 2; Thermal Baffles 2; Gas EnviroSeal; launcher; mounts; turret,"ECM 3, ECCM 3, RAM 2 (factored in), Thermal Baffles 2 (factored in), Gas Enviroseal, Medium Launch Control System, 2 External Missile Mounts, Small Turret (1 CF Ammo Bin)",match,Quarantined; structured factory options pending
+5496,Airship Industries Skyswimmer,192,SunCell,"Suncell, This model is a dirigible",archive capitalization Suncell; zeppelin classification is in table,Quarantined; structured factory options pending
+5497,Goodyear Commuter-47,192,,This model is a dirigible,no printed Other Features list; zeppelin classification is in table,Quarantined; structured factory options pending
+5498,Luftschiffbau LA-2049,192,,,heading LZ-2049; printed table LA-2049 and archive LA-2049,Quarantined; structured factory options pending
+5499,Luftschiffbau LA-2051-C,192,,,heading LZ-2051-C; printed table LA-2051-C and archive LA-2051-C,Quarantined; structured factory options pending
+5509,N-C Bergen(tractor),193,,,no printed Other Features list,Quarantined; structured factory options pending
+5510,N-C Bergen(trailer),193,,,no printed Other Features list,Quarantined; structured factory options pending
+5511,A/S-K Grande Concorde,193,Rigger Adaptation; 8 Partial Basic Living Amenities,"Rigger Adaption, 8 Partial Basic Living Amenities",archive misspells Adaption,Quarantined; structured factory options pending
+5512,GD SV250 Semiballistic,193,Rigger Adaptation; 8 Partial Basic Living Amenities,"Rigger Adaption, 8 Partial Basic Living Amenities",archive misspells Adaption,Quarantined; structured factory options pending
+5518,F-B China Clipper Suborbital,193,Rigger Adaptation; 8 Partial Basic Living Amenities,"Rigger Adaption, 8 Partial Basic Living Amenities",archive misspells Adaption,Quarantined; structured factory options pending
+5519,Ilyushin IL-159 Suborbital,193,Rigger Adaptation; 8 Partial Basic Living Amenities,"Rigger Adaption, 8 Partial Basic Living Amenities",archive misspells Adaption,Quarantined; structured factory options pending

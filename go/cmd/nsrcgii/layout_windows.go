@@ -47,6 +47,13 @@ const (
 	ID_GM_PRICE             = 352
 	ID_CUSTOM_WEAPON        = 353
 	ID_CUSTOM_VEHICLE       = 354
+	ID_SKILL_LIST           = 355
+	ID_AREA_KNOWLEDGE       = 356
+	ID_BROWSE_SKILLS        = 357
+	ID_ITEM_DETAILS         = 358
+	ID_OVERVIEW_LABEL       = 359
+	ID_CATALOG_RATING_LABEL = 360
+	ID_CATALOG_RATING       = 361
 )
 
 var currentPage int
@@ -106,7 +113,7 @@ func refreshMainPage() {
 		return
 	}
 	setup := currentPage == 0
-	for _, id := range []int{ID_NAME, ID_RACE, ID_NAME_LABEL, ID_RACE_LABEL, ID_METHOD, ID_METHOD_LABEL, ID_BP_MAGIC, ID_MAGIC_LABEL, ID_ATTR_TITLE, ID_SKILL_LABEL, ID_SKILLNAME, ID_SKILL_RATING_LABEL, ID_SKILLRATING, ID_SKILL, ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE, ID_OPTIONAL_RULES_LABEL, ID_STRESS_RULES} {
+	for _, id := range []int{ID_NAME, ID_RACE, ID_NAME_LABEL, ID_RACE_LABEL, ID_METHOD, ID_METHOD_LABEL, ID_BP_MAGIC, ID_MAGIC_LABEL, ID_ATTR_TITLE, ID_SKILL_LABEL, ID_SKILLNAME, ID_SKILL_RATING_LABEL, ID_SKILLRATING, ID_SKILL, ID_BROWSE_SKILLS, ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE, ID_SKILL_LIST, ID_OPTIONAL_RULES_LABEL, ID_STRESS_RULES} {
 		mainVisible(id, setup)
 	}
 	bp := comboVal(ID_METHOD) == "Build Points"
@@ -121,14 +128,16 @@ func refreshMainPage() {
 		mainVisible(ID_ATTR+i, setup)
 		mainVisible(ID_ATTR_LABEL+i, setup)
 	}
-	for _, id := range []int{ID_SEARCHTEXT, ID_KIND, ID_SEARCH, ID_ADD, ID_RESULTS, ID_SEARCH_LABEL, ID_CATEGORY_LABEL, ID_RESULT_LABEL, ID_CUSTOM_WEAPON, ID_CUSTOM_VEHICLE} {
+	for _, id := range []int{ID_SEARCHTEXT, ID_KIND, ID_SEARCH, ID_ADD, ID_RESULTS, ID_SEARCH_LABEL, ID_CATEGORY_LABEL, ID_RESULT_LABEL, ID_CUSTOM_WEAPON, ID_CUSTOM_VEHICLE, ID_AREA_KNOWLEDGE, ID_ITEM_DETAILS, ID_OVERVIEW_LABEL} {
 		mainVisible(id, !setup)
 	}
-	app.refreshGMApproval()
+	app.refreshCatalogSelection()
 	if setup {
 		set(app.controls[ID_PAGE_TITLE], "Character setup")
+		set(app.controls[ID_SUMMARY_TITLE], "Character overview")
 	} else {
-		set(app.controls[ID_PAGE_TITLE], "Equipment and reference catalog")
+		set(app.controls[ID_PAGE_TITLE], "Find skills, gear, magic and vehicles")
+		set(app.controls[ID_SUMMARY_TITLE], "Selected item")
 	}
 	enable := user32.NewProc("EnableWindow")
 	for i, id := range []int{ID_SETUP_PAGE, ID_CATALOG_PAGE} {
@@ -157,12 +166,20 @@ func resizeMain(width, height int) {
 	mainPlace(ID_REMOVE, 344, 78, 166, 34)
 	mainPlace(ID_PAGE_TITLE, x, 132, w, 28)
 	mainPlace(ID_SUMMARY_TITLE, rx, 132, rw, 28)
-	metrics := splitRow(rx, 170, rw, 2, 10, 22)
-	mainPlace(ID_FUNDS_LABEL, metrics[0].x, 170, metrics[0].w, 20)
-	mainPlace(ID_FUNDS_VALUE, metrics[0].x, 192, metrics[0].w, 29)
-	mainPlace(ID_ESSENCE_LABEL, metrics[1].x, 170, metrics[1].w, 20)
-	mainPlace(ID_ESSENCE_VALUE, metrics[1].x, 192, metrics[1].w, 29)
-	mainPlace(ID_SUMMARY, rx, 230, rw, max(60, g.bottom-230))
+	metricY, summaryY := 170, 230
+	if currentPage == 1 {
+		detailsH := max(120, (g.bottom-170)*40/100)
+		mainPlace(ID_ITEM_DETAILS, rx, 170, rw, detailsH)
+		metricY = 170 + detailsH + 12
+		mainPlace(ID_OVERVIEW_LABEL, rx, metricY+64, rw, 23)
+		summaryY = metricY + 90
+	}
+	metrics := splitRow(rx, metricY, rw, 2, 10, 22)
+	mainPlace(ID_FUNDS_LABEL, metrics[0].x, metricY, metrics[0].w, 20)
+	mainPlace(ID_FUNDS_VALUE, metrics[0].x, metricY+22, metrics[0].w, 29)
+	mainPlace(ID_ESSENCE_LABEL, metrics[1].x, metricY, metrics[1].w, 20)
+	mainPlace(ID_ESSENCE_VALUE, metrics[1].x, metricY+22, metrics[1].w, 29)
+	mainPlace(ID_SUMMARY, rx, summaryY, rw, max(60, g.bottom-summaryY))
 	mainPlace(ID_STATUS, 24, height-31, width-48, 22)
 	nameW := w * 58 / 100
 	mainPlace(ID_NAME_LABEL, x, 166, nameW, 20)
@@ -190,13 +207,14 @@ func resizeMain(width, height int) {
 		mainPlace(ID_ATTR_LABEL+i, r.x, r.y, r.w, 20)
 		mainPlace(ID_ATTR+i, r.x, r.y+21, r.w, 27)
 	}
-	mainPlace(ID_SKILL_LABEL, x, 413, w-195, 20)
+	mainPlace(ID_SKILL_LABEL, x, 413, w-345, 20)
+	mainPlace(ID_BROWSE_SKILLS, x+w-340, 405, 145, 28)
 	mainPlace(ID_SKILLNAME, x, 434, w-195, 27)
 	mainPlace(ID_SKILL_RATING_LABEL, x+w-185, 413, 65, 20)
 	mainPlace(ID_SKILLRATING, x+w-185, 434, 65, 27)
 	mainPlace(ID_SKILL, x+w-110, 431, 110, 32)
-	for i, r := range splitRow(x, 476, w, 3, 8, 30) {
-		mainPlace([]int{ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE}[i], r.x, r.y, r.w, r.h)
+	for i, r := range splitRow(x, 476, w, 4, 8, 30) {
+		mainPlace([]int{ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE, ID_SKILL_LIST}[i], r.x, r.y, r.w, r.h)
 	}
 	mainPlace(ID_OPTIONAL_RULES_LABEL, x, 518, w, 24)
 	mainPlace(ID_STRESS_RULES, x, 544, w, 26)
@@ -208,12 +226,14 @@ func resizeMain(width, height int) {
 	mainPlace(ID_SEARCH, x, 226, 110, 30)
 	mainPlace(ID_RESULT_LABEL, x+120, 232, w-120, 20)
 	mainPlace(ID_RESULTS, x, 266, w, max(50, g.bottom-390))
-	for i, r := range splitRow(x, g.bottom-116, w, 2, 10, 32) {
-		mainPlace([]int{ID_CUSTOM_WEAPON, ID_CUSTOM_VEHICLE}[i], r.x, r.y, r.w, r.h)
+	for i, r := range splitRow(x, g.bottom-116, w, 3, 10, 32) {
+		mainPlace([]int{ID_AREA_KNOWLEDGE, ID_CUSTOM_WEAPON, ID_CUSTOM_VEHICLE}[i], r.x, r.y, r.w, r.h)
 	}
 	mainPlace(ID_GM_APPROVAL, x, g.bottom-76, w/2, 28)
 	mainPlace(ID_GM_PRICE_LABEL, x+w/2, g.bottom-73, 100, 22)
 	mainPlace(ID_GM_PRICE, x+w/2+100, g.bottom-76, max(60, w/2-100), 28)
+	mainPlace(ID_CATALOG_RATING_LABEL, x, g.bottom-74, 105, 22)
+	mainPlace(ID_CATALOG_RATING, x+112, g.bottom-76, 72, 28)
 	mainPlace(ID_ADD, x, g.bottom-34, w, 34)
 }
 func layoutCurrentWindow() {
@@ -238,7 +258,11 @@ func layoutContentFields() {
 	right := w - x - 24
 	left := x - 36
 	place(contentsFields[1], uiRect{18, 18, left, 300})
-	place(contentsFields[2], uiRect{18, 62, left, max(80, h-126)})
+	listHeight := h - 126
+	if contentsGroup == "Skill list" {
+		listHeight = h - 240
+	}
+	place(contentsFields[2], uiRect{18, 62, left, max(80, listHeight)})
 	// Responsive vertical spacing for all record types, with extra space for deck quotes.
 	bottom := h - 56
 	stride := min(58, max(40, (bottom-170)/6))
@@ -246,6 +270,10 @@ func layoutContentFields() {
 		y := 18 + (id-10)*stride
 		place(contentsLabels[id], uiRect{x, y, right, 21})
 		place(contentsFields[id], uiRect{x, y + 22, right, 26})
+	}
+	for i, id := range []int{114, 115} {
+		y := 18 + (i+1)*stride
+		place(contentsFields[id], uiRect{x, y + 22, right, 240})
 	}
 	y := 18 + 5*stride
 	notesH := max(52, bottom-y-138)
@@ -270,6 +298,13 @@ func layoutContentFields() {
 		place(contentsFields[104+i], field)
 	}
 	place(contentsFields[109], uiRect{x, bottom - 32, right, 28})
+	if contentsGroup == "Skill list" {
+		for i, field := range splitRow(18, h-154, w-36, 3, 12, 32) {
+			place(contentsFields[[]int{107, 108, 113}[i]], field)
+		}
+		place(contentsFields[112], uiRect{18, h - 111, left, 25})
+		place(contentsFields[111], uiRect{x, h - 113, right, 120})
+	}
 	for i, field := range splitRow(18, h-44, w-36, 4, 10, 32) {
 		place(contentsFields[100+i], field)
 	}

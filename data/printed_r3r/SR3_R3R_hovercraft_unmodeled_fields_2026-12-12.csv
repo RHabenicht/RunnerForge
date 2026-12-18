@@ -1,0 +1,49 @@
+archive_id,archive_name,printed_page,source_field,printed_value,archive_field,scope
+5404,GMC-Nissan Hovertruck,182,Entry,3d,absent,Preserve in structured vehicle model before import
+5404,GMC-Nissan Hovertruck,182,Fuel,D (500 l),absent,Preserve in structured vehicle model before import
+5404,GMC-Nissan Hovertruck,182,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5404,GMC-Nissan Hovertruck,182,S/B,-,absent,Preserve in structured vehicle model before import
+5404,GMC-Nissan Hovertruck,182,L/T,-,absent,Preserve in structured vehicle model before import
+5404,GMC-Nissan Hovertruck,182,Chassis,Lg. Hover,absent,Preserve in structured vehicle model before import
+5408,Silkorsky-Bell Red Ranger,182,Entry,2d,absent,Preserve in structured vehicle model before import
+5408,Silkorsky-Bell Red Ranger,182,Fuel,Jet (400 l),absent,Preserve in structured vehicle model before import
+5408,Silkorsky-Bell Red Ranger,182,Economy,0.75 km/l,absent,Preserve in structured vehicle model before import
+5408,Silkorsky-Bell Red Ranger,182,S/B,-,absent,Preserve in structured vehicle model before import
+5408,Silkorsky-Bell Red Ranger,182,L/T,-,absent,Preserve in structured vehicle model before import
+5408,Silkorsky-Bell Red Ranger,182,Chassis,Lt. Hover,absent,Preserve in structured vehicle model before import
+5409,Chrysler-Nissan G12A(cargo),182,Entry,3d + 1x,absent,Preserve in structured vehicle model before import
+5409,Chrysler-Nissan G12A(cargo),182,Fuel,D (400 l),absent,Preserve in structured vehicle model before import
+5409,Chrysler-Nissan G12A(cargo),182,Economy,0.8 km/l,absent,Preserve in structured vehicle model before import
+5409,Chrysler-Nissan G12A(cargo),182,S/B,-,absent,Preserve in structured vehicle model before import
+5409,Chrysler-Nissan G12A(cargo),182,L/T,-,absent,Preserve in structured vehicle model before import
+5409,Chrysler-Nissan G12A(cargo),182,Chassis,Med. Hover,absent,Preserve in structured vehicle model before import
+5411,GMC Beachcraft Patroller,182,Entry,2d + 1s,absent,Preserve in structured vehicle model before import
+5411,GMC Beachcraft Patroller,182,Fuel,D (550 l),absent,Preserve in structured vehicle model before import
+5411,GMC Beachcraft Patroller,182,Economy,0.55 km/l,absent,Preserve in structured vehicle model before import
+5411,GMC Beachcraft Patroller,182,S/B,-,absent,Preserve in structured vehicle model before import
+5411,GMC Beachcraft Patroller,182,L/T,-,absent,Preserve in structured vehicle model before import
+5411,GMC Beachcraft Patroller,182,Chassis,Med. Hover,absent,Preserve in structured vehicle model before import
+5412,GMC Beachcraft Vacationer,183,Entry,3d,absent,Preserve in structured vehicle model before import
+5412,GMC Beachcraft Vacationer,183,Fuel,D (400 l),absent,Preserve in structured vehicle model before import
+5412,GMC Beachcraft Vacationer,183,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5412,GMC Beachcraft Vacationer,183,S/B,-,absent,Preserve in structured vehicle model before import
+5412,GMC Beachcraft Vacationer,183,L/T,-,absent,Preserve in structured vehicle model before import
+5412,GMC Beachcraft Vacationer,183,Chassis,Med. Hover,absent,Preserve in structured vehicle model before import
+5413,Lone Star SWAT Hovertruck,183,Entry,4d + 1g,absent,Preserve in structured vehicle model before import
+5413,Lone Star SWAT Hovertruck,183,Fuel,D (500 l),absent,Preserve in structured vehicle model before import
+5413,Lone Star SWAT Hovertruck,183,Economy,1 km/l,absent,Preserve in structured vehicle model before import
+5413,Lone Star SWAT Hovertruck,183,S/B,-,absent,Preserve in structured vehicle model before import
+5413,Lone Star SWAT Hovertruck,183,L/T,-,absent,Preserve in structured vehicle model before import
+5413,Lone Star SWAT Hovertruck,183,Chassis,Med. Hover,absent,Preserve in structured vehicle model before import
+5414,Mostrans KVP-14T(standard),183,Entry,3d,absent,Preserve in structured vehicle model before import
+5414,Mostrans KVP-14T(standard),183,Fuel,D (450 l),absent,Preserve in structured vehicle model before import
+5414,Mostrans KVP-14T(standard),183,Economy,0.75 km/l,absent,Preserve in structured vehicle model before import
+5414,Mostrans KVP-14T(standard),183,S/B,-,absent,Preserve in structured vehicle model before import
+5414,Mostrans KVP-14T(standard),183,L/T,-,absent,Preserve in structured vehicle model before import
+5414,Mostrans KVP-14T(standard),183,Chassis,Med. Hover,absent,Preserve in structured vehicle model before import
+5415,Mostrans KVP-14T(passenger),183,Entry,3d,absent,Preserve in structured vehicle model before import
+5415,Mostrans KVP-14T(passenger),183,Fuel,D (450 l),absent,Preserve in structured vehicle model before import
+5415,Mostrans KVP-14T(passenger),183,Economy,0.75 km/l,absent,Preserve in structured vehicle model before import
+5415,Mostrans KVP-14T(passenger),183,S/B,-,absent,Preserve in structured vehicle model before import
+5415,Mostrans KVP-14T(passenger),183,L/T,-,absent,Preserve in structured vehicle model before import
+5415,Mostrans KVP-14T(passenger),183,Chassis,Med. Hover,absent,Preserve in structured vehicle model before import

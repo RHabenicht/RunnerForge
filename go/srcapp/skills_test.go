@@ -29,6 +29,127 @@ func TestSkillCostsAndFreePools(t *testing.T) {
 		t.Fatalf("Reaction-linked skill cost %d", ch.SkillSpent())
 	}
 }
+
+func TestEveryCatalogSkillShowsItsLinkedAttribute(t *testing.T) {
+	cat, err := LoadCatalogue()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, item := range cat.Entries {
+		if item.Kind != "skills" {
+			continue
+		}
+		skill := Rated{Name: item.Name, Category: item.Category, Rating: 1}
+		if skill.Link() == "" {
+			t.Errorf("catalog skill %q has no linked attribute", item.Name)
+		}
+	}
+
+	ch := NewCharacter()
+	ch.Attributes["Body"] = 3
+	ch.Attributes["Willpower"] = 5
+	ch.Attributes["Quickness"] = 4
+	ch.Attributes["Intelligence"] = 6
+	ch.Skills = []Rated{
+		{Name: "Sorcery", Category: "Active", Rating: 4},
+		{Name: "Pistols", Category: "Active", Rating: 3},
+		{Name: "English", Category: "Language", Rating: 4},
+		{Name: "History", Category: "Knowledge", Rating: 2},
+		{Name: "Custom skill", Category: "Active", Rating: 1, LinkedAttribute: "Body"},
+	}
+	for i, want := range []string{"Willpower 5", "Quickness 4", "Intelligence 6", "Intelligence 6", "Body 3"} {
+		if got := ch.SkillLinkDisplay(ch.Skills[i]); got != want {
+			t.Errorf("%s linked stat = %q; want %q", ch.Skills[i].Name, got, want)
+		}
+	}
+	if got := ch.SkillLinkDisplay(Rated{Name: "Unlisted skill", Category: "Active"}); got != "Set linked attribute" {
+		t.Errorf("unknown custom skill displayed as %q", got)
+	}
+	var html bytes.Buffer
+	if err := ch.ExportHTML(&html); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"Linked attribute", "Willpower 5", "Quickness 4", "Intelligence 6"} {
+		if !strings.Contains(html.String(), want) {
+			t.Errorf("HTML sheet missing %q", want)
+		}
+	}
+}
+
+func TestBundledSkillCategoriesAndLinks(t *testing.T) {
+	cat, err := LoadCatalogue()
+	if err != nil {
+		t.Fatal(err)
+	}
+	counts := map[string]int{}
+	seen := map[string]bool{}
+	for _, item := range cat.Entries {
+		if item.Kind != "skills" {
+			continue
+		}
+		counts[item.SkillClass()]++
+		key := strings.ToLower(item.Name)
+		if seen[key] {
+			t.Errorf("duplicate bundled skill: %s", item.Name)
+		}
+		seen[key] = true
+		if item.SkillClass() == "Active" && linkedAttributeName(item.Category) == "" {
+			t.Errorf("invalid active skill link: %s (%s)", item.Name, item.Category)
+		}
+	}
+	for category, want := range map[string]int{"Active": 139, "Knowledge": 227, "Language": 287} {
+		if counts[category] != want {
+			t.Errorf("%s skills = %d, want %d", category, counts[category], want)
+		}
+	}
+}
+
+func TestUnsupportedLegacySkillsAreCustomOnly(t *testing.T) {
+	cat, err := LoadCatalogue()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"AC:Mythos:Folklore", "Artisan", "Performance", "Forgery", "MA:Juijitsu", "MA:Kick Boxing"} {
+		for _, item := range cat.Search(name, "skills", 50) {
+			if item.Name == name {
+				t.Fatalf("unsupported legacy skill in default catalog: %+v", item)
+			}
+		}
+	}
+	chainsaw := cat.Search("Chainsaw", "skills", 10)
+	if len(chainsaw) != 1 || chainsaw[0].Name != "Chainsaw" || chainsaw[0].Category != "STR" || chainsaw[0].Fields["page_reference"] != "cc.114" {
+		t.Fatalf("Cannon Companion skill missing: %+v", chainsaw)
+	}
+	for _, oldName := range []string{"Pole Arms:Staffs", "Unarmed Combat-SR3"} {
+		if got := (Rated{Name: oldName}).Link(); got != "Strength" {
+			t.Errorf("legacy saved skill %s link = %s", oldName, got)
+		}
+	}
+	for _, old := range []struct{ name, class, link string }{
+		{"AC:Mythos:Folklore", "Knowledge", "Intelligence"},
+		{"Artisan", "Active", "Intelligence"},
+		{"Performance", "Active", "Charisma"},
+		{"Forgery", "Active", "Intelligence"},
+		{"MA:Juijitsu", "Active", "Strength"},
+		{"MA:Kick Boxing", "Active", "Strength"},
+	} {
+		skill := Rated{Name: old.name}
+		if skill.Class() != old.class || skill.Link() != old.link {
+			t.Errorf("legacy skill %s changed: %s/%s", old.name, skill.Class(), skill.Link())
+		}
+	}
+	ch := NewCharacter()
+	ch.Skills = []Rated{{Name: "AC:Mythos:Folklore", Category: "KNO", Rating: 2}}
+	path := filepath.Join(t.TempDir(), "custom-mythos.json")
+	if err := SaveJSON(path, ch); err != nil {
+		t.Fatal(err)
+	}
+	saved, err := LoadJSON(path)
+	if err != nil || len(saved.Skills) != 1 || saved.Skills[0].Name != "AC:Mythos:Folklore" || saved.Skills[0].Link() != "Intelligence" {
+		t.Fatalf("saved custom skill changed: %+v; %v", saved, err)
+	}
+}
+
 func TestSelectedInventoryAndCompleteExport(t *testing.T) {
 	ch := NewCharacter()
 	base := 3.5

@@ -1,0 +1,3153 @@
+{
+  "books": [
+    {
+      "name": "Rigger 3 Revised",
+      "code": "r3r",
+      "allowed": true
+    }
+  ],
+  "entries": [
+    {
+      "id": 5538,
+      "name": "Ares Sentinel \"P\" Series Drone",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "25/2",
+        "Body/Armor": "1/12",
+        "Sig/Autonav": "7/0",
+        "Pilot/Sensor": "3/4",
+        "Cargo/Load": "1/25",
+        "Fuel": "E (40 PF)",
+        "Economy": "0.75 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Sm. Crawler (T)",
+        "$Cost": "32000",
+        "Availability": "8/8days",
+        "Street Index": "2",
+        "Book.Page": "r3r.172",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Gridlink; Micro-turret (1 CF ammo bin)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5539,
+      "name": "Aztech GCR-23C Crawler",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4/4",
+        "Speed/Accel": "15/3",
+        "Body/Armor": "1/0",
+        "Sig/Autonav": "8/0",
+        "Pilot/Sensor": "1/1",
+        "Cargo/Load": "1/15",
+        "Fuel": "E (180 PF)",
+        "Economy": "0.75 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Sm. Crawler (T)",
+        "$Cost": "3750",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.173",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5540,
+      "name": "Aztech Hedgehog",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4/4",
+        "Speed/Accel": "15/3",
+        "Body/Armor": "1/0",
+        "Sig/Autonav": "8/0",
+        "Pilot/Sensor": "5/4",
+        "Cargo/Load": "1/16",
+        "Fuel": "E (180 PF)",
+        "Economy": "0.75 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Sm. Crawler (T)",
+        "$Cost": "200000",
+        "Availability": "16/16days",
+        "Street Index": "2",
+        "Book.Page": "r3r.173",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; 2 Electronics Ports (Rigger Decryption 4, Rigger Protocol Emulation 4; 0.2 CF total); Autosoft Interpretation System; Electronic Warfare autosoft 5"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5541,
+      "name": "Citroen Brouillard Smoke Gen.",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4/4",
+        "Speed/Accel": "50/5",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "4/0",
+        "Pilot/Sensor": "1/1",
+        "Cargo/Load": "0/250",
+        "Fuel": "G (40 l)",
+        "Economy": "10 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Crawler (T)",
+        "$Cost": "10000",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.173",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Special Machinery (Smoke Generator); Special Storage Area (Fog Oil, 5 CF); Special Storage Area (Graphite Smoke, 1 CF)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5542,
+      "name": "Ferret RPD-VI Perimeter Drone",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3/4",
+        "Speed/Accel": "30/2",
+        "Body/Armor": "1/0",
+        "Sig/Autonav": "8/0",
+        "Pilot/Sensor": "3/4",
+        "Cargo/Load": "4/50",
+        "Fuel": "E (40 PF)",
+        "Economy": "2.25 km/PF",
+        "S/B": "3 min.",
+        "L/T": "-",
+        "Chassis": "Sm. Crawler (W)",
+        "$Cost": "18500",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.173",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Spotlight (white light)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5543,
+      "name": "FMC TADS Salamander",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4/4",
+        "Speed/Accel": "60/6",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "4/0",
+        "Pilot/Sensor": "2/3",
+        "Cargo/Load": "4/125",
+        "Fuel": "G (60 l)",
+        "Economy": "15 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Crawler (T)",
+        "$Cost": "24500",
+        "Availability": "8/8days",
+        "Street Index": "2",
+        "Book.Page": "r3r.173",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; BattleTac FDDM Receiver"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5544,
+      "name": "Gaz-Niki GNRD-71 BIS Snooper",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4/3",
+        "Speed/Accel": "75/3",
+        "Body/Armor": "1/0",
+        "Sig/Autonav": "8/0",
+        "Pilot/Sensor": "1/1",
+        "Cargo/Load": "2/30",
+        "Fuel": "E (165 PF)",
+        "Economy": "1.05 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Sm. Crawler (W)",
+        "$Cost": "8500",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.174",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5545,
+      "name": "GM-Nissan Doberman",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3/5",
+        "Speed/Accel": "70/8",
+        "Body/Armor": "2/6",
+        "Sig/Autonav": "2/0",
+        "Pilot/Sensor": "2/1",
+        "Cargo/Load": "2.5/50",
+        "Fuel": "G (25 l)",
+        "Economy": "10 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Crawler (W)",
+        "$Cost": "25000",
+        "Availability": "8/8days",
+        "Street Index": "2",
+        "Book.Page": "r3r.174",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; External Fixed Firmpoint (0.4 CF ammo bin); Remote Micro-turret (1 CF ammo bin)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5546,
+      "name": "IWS DLK MK 6",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4/4",
+        "Speed/Accel": "35/3",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "7/0",
+        "Pilot/Sensor": "2/3",
+        "Cargo/Load": "1/350",
+        "Fuel": "E (100 PF)",
+        "Economy": "0.75 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Crawler (T)",
+        "$Cost": "21000",
+        "Availability": "2/48hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.174",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; 2 Mechanical Arms (STR 6)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5547,
+      "name": "IWS DLK MK 6(Armed)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4/4",
+        "Speed/Accel": "35/3",
+        "Body/Armor": "2/4",
+        "Sig/Autonav": "6/0",
+        "Pilot/Sensor": "2/3",
+        "Cargo/Load": "1.5/280",
+        "Fuel": "E (100 PF)",
+        "Economy": "0.75 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Crawler (T)",
+        "$Cost": "22000",
+        "Availability": "8/8days",
+        "Street Index": "2",
+        "Book.Page": "r3r.174",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Mechanical Arm (STR 6); External Fixed Firmpoint (1 CF ammo bin)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5548,
+      "name": "MCT Hachiman",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3/4",
+        "Speed/Accel": "10/2",
+        "Body/Armor": "2/5(7)",
+        "Sig/Autonav": "7/0",
+        "Pilot/Sensor": "3/5",
+        "Cargo/Load": "4/125",
+        "Fuel": "E (75 PF)",
+        "Economy": "0.75 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Crawler (T)",
+        "$Cost": "70000",
+        "Availability": "NA",
+        "Street Index": "2",
+        "Book.Page": "r3r.174",
+        "Other Features": "Ablative Armor 1; Robot-pilot Advanced Programming; Adaptation Pool 3; Robotic Reflexes 3; Remote-Control Gear; Remote Mini-turret with Ultramax Medium Machine Gun; Rigger Interface; Spotlight"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5550,
+      "name": "Saab-Thyssen Bloodhound",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3/3",
+        "Speed/Accel": "90/6",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "4/0",
+        "Pilot/Sensor": "2/4",
+        "Cargo/Load": "2/5",
+        "Fuel": "G (40 l)",
+        "Economy": "10 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Crawler (W)",
+        "$Cost": "23500",
+        "Availability": "2/48hrs",
+        "Street Index": "2",
+        "Book.Page": "r3r.174",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Amphibious Operation 1; Mechanical Arm (STR 6, Cybersquirt Implant); Special Storage Area (Liquid Tank, 10 liters, 1 CF); Special Machinery (HAZMAT sensors)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5551,
+      "name": "Steel Lynx Ground Combat Drone",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4/6",
+        "Speed/Accel": "80/6",
+        "Body/Armor": "2/9",
+        "Sig/Autonav": "6/0",
+        "Pilot/Sensor": "2/1",
+        "Cargo/Load": "3/225",
+        "Fuel": "E (75 PF)",
+        "Economy": "2.25 km/PF",
+        "S/B": "5 min.",
+        "L/T": "-",
+        "Chassis": "Med. Crawler (W)",
+        "$Cost": "34500",
+        "Availability": "8/8days",
+        "Street Index": "2",
+        "Book.Page": "r3r.175",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Remote Mini-turret (1 CF ammo bin)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5552,
+      "name": "A.S. Condor LDSD-23",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "60/3",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "10/0",
+        "Pilot/Sensor": "1/1",
+        "Cargo/Load": "1/50",
+        "Fuel": "E (25 PF)",
+        "Economy": "5 km/PF",
+        "S/B": "4 min.",
+        "L/T": "VTOL",
+        "Chassis": "Mini-Blimp",
+        "$Cost": "9000",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.175",
+        "Other Features": "SunCell Power; Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5553,
+      "name": "A.S. Condor LDSD-41",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "75/5",
+        "Body/Armor": "2/3",
+        "Sig/Autonav": "10/0",
+        "Pilot/Sensor": "3/1",
+        "Cargo/Load": "4/28",
+        "Fuel": "E (35 PF)",
+        "Economy": "5 km/PF",
+        "S/B": "5 min.",
+        "L/T": "VTOL",
+        "Chassis": "Mini-Blimp",
+        "$Cost": "33650",
+        "Availability": "2/48hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.175",
+        "Other Features": "SunCell Power; Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5560,
+      "name": "Sikorsky-Bell Microskimmer I",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "90/6",
+        "Body/Armor": "1/0",
+        "Sig/Autonav": "7/0",
+        "Pilot/Sensor": "1/1",
+        "Cargo/Load": "1/5",
+        "Fuel": "E (120 PF)",
+        "Economy": "0.4 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Sm. Skimmer",
+        "$Cost": "7500",
+        "Availability": "2/24hrs",
+        "Street Index": ".5",
+        "Book.Page": "r3r.175",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5561,
+      "name": "Sikorsky-Bell Microskimmer II",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "90/45/5/3",
+        "Body/Armor": "1/0",
+        "Sig/Autonav": "7/7/0",
+        "Pilot/Sensor": "1/1",
+        "Cargo/Load": "1/5",
+        "Fuel": "M (1,000 b) / E (120 PF)",
+        "Economy": "0.25 km/b / 0.4 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Sm. Skimmer",
+        "$Cost": "18300",
+        "Availability": "2/24hrs",
+        "Street Index": ".5",
+        "Book.Page": "r3r.175",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Ballast Tanks; Engine EnviroSeal; Auxiliary Engine (electric battery)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5562,
+      "name": "Ares Arms Sentry II",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "-",
+        "Speed/Accel": "-/-",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "7/0",
+        "Pilot/Sensor": "4/4",
+        "Cargo/Load": "1/145",
+        "Fuel": "-",
+        "Economy": "-",
+        "S/B": "2 min.",
+        "L/T": "-",
+        "Chassis": "Lt. Axle Trailer",
+        "$Cost": "43500",
+        "Availability": "9/9days",
+        "Street Index": "2",
+        "Book.Page": "r3r.175",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Micro-turret (Anti-Aircraft Capability, 1 CF ammo bin); Generator (12 hours of power)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5563,
+      "name": "Aztech Liebre RPV",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "60/1620/75",
+        "Body/Armor": "3/4",
+        "Sig/Autonav": "5/0",
+        "Pilot/Sensor": "4/4",
+        "Cargo/Load": "5/25",
+        "Fuel": "Jet (200 l)",
+        "Economy": "0.75 km/l",
+        "S/B": "10 min.",
+        "L/T": "STOL",
+        "Chassis": "Lg. UAV",
+        "$Cost": "195000",
+        "Availability": "16/16days",
+        "Street Index": "2",
+        "Book.Page": "r3r.176",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; External Fixed Hardpoint; Vindicator Minigun"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5564,
+      "name": "CAS Wandjina RPV",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "60/500/40",
+        "Body/Armor": "3/6",
+        "Sig/Autonav": "5/0",
+        "Pilot/Sensor": "4/3",
+        "Cargo/Load": "1/325",
+        "Fuel": "Jet (350 l)",
+        "Economy": "0.5 km/l",
+        "S/B": "8 min.",
+        "L/T": "STOL",
+        "Chassis": "Lg. UAV",
+        "$Cost": "119000",
+        "Availability": "12/12days",
+        "Street Index": "2",
+        "Book.Page": "r3r.176",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; External Fixed Hardpoint; External Missile Mount"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5565,
+      "name": "FMC-Stonebrooke TADS Firebird",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "40/105/30",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "6/0",
+        "Pilot/Sensor": "2/3",
+        "Cargo/Load": "0/5",
+        "Fuel": "JP (230 l)",
+        "Economy": "1 km/l",
+        "S/B": "5 min.",
+        "L/T": "STOL",
+        "Chassis": "Med. UAV",
+        "$Cost": "52000",
+        "Availability": "9/9days",
+        "Street Index": "2",
+        "Book.Page": "r3r.176",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; BattleTac FDDM"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5566,
+      "name": "GM-Nissan Spotter",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "40/200/35",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "6/0",
+        "Pilot/Sensor": "2/1",
+        "Cargo/Load": "0/10",
+        "Fuel": "Jet (140 l)",
+        "Economy": "1 km/l",
+        "S/B": "5 min.",
+        "L/T": "VSTOL",
+        "Chassis": "Med. UAV",
+        "$Cost": "45250",
+        "Availability": "3/72hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.176",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5567,
+      "name": "GTE-Ford Retrans Unit",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "40/105/30",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "6/0",
+        "Pilot/Sensor": "2/1",
+        "Cargo/Load": "4/115",
+        "Fuel": "JP (120 l)",
+        "Economy": "1 km/l",
+        "S/B": "5 min.",
+        "L/T": "Normal",
+        "Chassis": "Med. UAV",
+        "$Cost": "40300",
+        "Availability": "2/48hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.176",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Retrans Mission Unit"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5569,
+      "name": "P&W Sundowner Aerial Sprayer",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "40/105/30",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "6/0",
+        "Pilot/Sensor": "2/1",
+        "Cargo/Load": "0/120",
+        "Fuel": "JP (120 l)",
+        "Economy": "1 km/l",
+        "S/B": "5 min.",
+        "L/T": "Normal",
+        "Chassis": "Med. UAV",
+        "$Cost": "34250",
+        "Availability": "2/48hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.177",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Special Machinery (Sprayer)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5573,
+      "name": "Eireann-Tir Prospero",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "70/9",
+        "Body/Armor": "1/0",
+        "Sig/Autonav": "5/0",
+        "Pilot/Sensor": "2/1",
+        "Cargo/Load": "0/10",
+        "Fuel": "Jet (120 l)",
+        "Economy": "0.25 km/l",
+        "S/B": "3 min.",
+        "L/T": "VTOL",
+        "Chassis": "Sm. UAV",
+        "$Cost": "8125",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.177",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5575,
+      "name": "Lone Star Strato-9 Surv. Drone",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "100/9",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "4/0",
+        "Pilot/Sensor": "2/5",
+        "Cargo/Load": "1/20",
+        "Fuel": "Jet (220 l)",
+        "Economy": "0.4 km/l",
+        "S/B": "5 min.",
+        "L/T": "VTOL",
+        "Chassis": "Med. UAV",
+        "$Cost": "34500",
+        "Availability": "8/8days",
+        "Street Index": "2",
+        "Book.Page": "r3r.177",
+        "Other Features": "ECM 2; External Fixed Hardpoint with MMG (Gas Vent 3 Recoil Compensator, 500 rounds); Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5576,
+      "name": "MCT-Nissan Roto-Drone",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "70/6",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "4/0",
+        "Pilot/Sensor": "1/1",
+        "Cargo/Load": "4/150",
+        "Fuel": "Jet (200 l)",
+        "Economy": "0.4 km/l",
+        "S/B": "8 min.",
+        "L/T": "VTOL",
+        "Chassis": "Med. UAV",
+        "$Cost": "10500",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.177",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5577,
+      "name": "Aeroquip \"Redball Express\"",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "300/35",
+        "Body/Armor": "3/0",
+        "Sig/Autonav": "5/0",
+        "Pilot/Sensor": "2/3",
+        "Cargo/Load": "16/155",
+        "Fuel": "Jet (500 l)",
+        "Economy": "0.5 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Lg. V-T UAV",
+        "$Cost": "85000",
+        "Availability": "4/4days",
+        "Street Index": "1",
+        "Book.Page": "r3r.177",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5578,
+      "name": "Ares Guardian Drone",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "60/6",
+        "Body/Armor": "2/12",
+        "Sig/Autonav": "7/0",
+        "Pilot/Sensor": "3/4",
+        "Cargo/Load": "1/25",
+        "Fuel": "EC (150 PF)",
+        "Economy": "1 km/PF",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Med. V-T UAV",
+        "$Cost": "99000",
+        "Availability": "11/11days",
+        "Street Index": "2",
+        "Book.Page": "r3r.178",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Remote Mini-turret (1 CF ammo bin)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5579,
+      "name": "Cyberspace Designs Dalmatian",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "105/8",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "6/0",
+        "Pilot/Sensor": "2/1",
+        "Cargo/Load": "3/80",
+        "Fuel": "Jet (300 l)",
+        "Economy": "0.75 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Med. V-T UAV",
+        "$Cost": "16000",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.178",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5580,
+      "name": "Cyberspace Designs Wolfhound",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "210/12",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "6/0",
+        "Pilot/Sensor": "2/1",
+        "Cargo/Load": "3/80",
+        "Fuel": "Jet (300 l)",
+        "Economy": "0.75 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Med. V-T UAV",
+        "$Cost": "60000",
+        "Availability": "3/72hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.178",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Robotic Pilot; Adaptation Pool 2"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5584,
+      "name": "Renraku Arachnoid Mini-drone",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3/3",
+        "Speed/Accel": "2/-",
+        "Body/Armor": "-/0",
+        "Sig/Autonav": "12/0",
+        "Pilot/Sensor": "1/1",
+        "Cargo/Load": "0/0",
+        "Fuel": "E (10 PF)",
+        "Economy": "0.5 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Micro Walker",
+        "$Cost": "12375",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.178",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5585,
+      "name": "Shiawase Kanmushi Crawler",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3/3",
+        "Speed/Accel": "2/-",
+        "Body/Armor": "-/0",
+        "Sig/Autonav": "12/0",
+        "Pilot/Sensor": "1/1",
+        "Cargo/Load": "0/0",
+        "Fuel": "E (4 PF)",
+        "Economy": "0.5 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Micro Walker",
+        "$Cost": "9350",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Book.Page": "r3r.178",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5586,
+      "name": "Toyota MK-Guyver S&R Robot",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "10/-",
+        "Body/Armor": "2/3",
+        "Sig/Autonav": "5/0",
+        "Pilot/Sensor": "3/1",
+        "Cargo/Load": "5/1025",
+        "Fuel": "D (20 l)",
+        "Economy": "4 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Walker",
+        "$Cost": "95375",
+        "Availability": "5/5days",
+        "Street Index": "2",
+        "Book.Page": "r3r.179",
+        "Other Features": "Remote-Control Interface; Rigger Adaptation; Robotic Pilot; Adaptation Pool 2; 2 Mechanical Arms (STR 10); Autosoft Interpretation System; Demolitions autosoft 3"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised drone CSVs (acquisition, performance, missing fields, factory features)"
+    },
+    {
+      "id": 5365,
+      "name": "Hawker-Ridley HS-895 Skytruck",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "135/320/22",
+        "Body/Armor": "9/0",
+        "Sig/Autonav": "3/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "260/9000",
+        "Seating": "2+40b",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "2d + 1s",
+        "Fuel": "J (10,000 l)",
+        "Economy": "0.75 km/l",
+        "S/B": "-",
+        "L/T": "Normal",
+        "Chassis": "Airliner",
+        "$Cost": "1131250",
+        "Book.Page": "r3r.179"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5366,
+      "name": "Lockheed C-260 Transport",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "6",
+        "Speed/Accel": "150/600/35",
+        "Body/Armor": "9/12",
+        "Sig/Autonav": "2/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "3000/55000",
+        "Seating": "5",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "1d + 1r",
+        "Fuel": "Jet (16,000 l)",
+        "Economy": "0.6 km/l",
+        "S/B": "-",
+        "L/T": "Normal",
+        "Chassis": "Airliner",
+        "$Cost": "5876500",
+        "Book.Page": "r3r.179"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5367,
+      "name": "Lockheed \"Arrow\" HSCT",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "6",
+        "Speed/Accel": "125/2500/60",
+        "Body/Armor": "10/0",
+        "Sig/Autonav": "2/4",
+        "Pilot/Sensor": "-/3",
+        "Cargo/Load": "250/15000",
+        "Seating": "204",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "6d + 1s",
+        "Fuel": "Jet (120,000 l)",
+        "Economy": "0.04 km/l",
+        "S/B": "-",
+        "L/T": "Normal",
+        "Chassis": "HSCT",
+        "Other Features": "6 Partial Basic Living Amenities",
+        "$Cost": "8275000",
+        "Book.Page": "r3r.179"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5368,
+      "name": "Airbus A1570 HSCT",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "6",
+        "Speed/Accel": "125/3000/80",
+        "Body/Armor": "10/0",
+        "Sig/Autonav": "2/4",
+        "Pilot/Sensor": "-/4",
+        "Cargo/Load": "360/10000",
+        "Seating": "124",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "4d + 1s",
+        "Fuel": "Jet (120,000 l)",
+        "Economy": "0.05 km/l",
+        "S/B": "-",
+        "L/T": "Normal",
+        "Chassis": "HSCT",
+        "Other Features": "Rigger Adaptation, 6 Partial Basic Living Amenities",
+        "$Cost": "8040000",
+        "Book.Page": "r3r.179"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5369,
+      "name": "Aztech Halcon GAA",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "150/1800/80",
+        "Body/Armor": "7/12",
+        "Sig/Autonav": "6/4",
+        "Pilot/Sensor": "-/9",
+        "Cargo/Load": "3/2600",
+        "Seating": "1e",
+        "Availability": "-",
+        "Street Index": "3",
+        "Entry": "1c",
+        "Fuel": "Jet (2,500 l)",
+        "Economy": "0.2 km/l",
+        "S/B": "-",
+        "L/T": "Normal",
+        "Chassis": "Jet Fighter",
+        "Other Features": "Gas Enviroseal, 2 External Fixed Hardpoints, 7 External Missile Mounts, Thermal Baffles 4 (factored in), ECM 9, ECCM 9, 3 Medium Launch Control Systems",
+        "$Cost": "4500000",
+        "Book.Page": "r3r.180"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5370,
+      "name": "Bac-Dessault-MBB EFA Variants",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "150/2000/150",
+        "Body/Armor": "7/6",
+        "Sig/Autonav": "5/3",
+        "Pilot/Sensor": "-/7",
+        "Cargo/Load": "2/1700",
+        "Seating": "1e",
+        "Availability": "-",
+        "Street Index": "3",
+        "Entry": "1c",
+        "Fuel": "Jet (2,500 l)",
+        "Economy": "0.3 km/l",
+        "S/B": "-",
+        "L/T": "STOL",
+        "Chassis": "Jet Fighter",
+        "Other Features": "Gas Enviroseal, External Fixed Hardpoint, 4 External Missile Mounts, Thermal Baffles 2 (factored in), ECM 4, ECCM 5, 2 Medium Launch Control Systems",
+        "$Cost": "2137500",
+        "Book.Page": "r3r.180"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5371,
+      "name": "Fiat-Fokker Cloud Nine",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "60/200/21",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "4/2",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "9/325",
+        "Seating": "2+2b",
+        "Availability": "16/16 days",
+        "Street Index": "1",
+        "Entry": "4d",
+        "Fuel": "JP (250 l)",
+        "Economy": "2.2 km/l",
+        "S/B": "-",
+        "L/T": "VSTOL",
+        "Chassis": "Single Eng.",
+        "Other Features": "Flotation Package, 2 Folding Bucket Seats",
+        "$Cost": "315000",
+        "Book.Page": "r3r.180"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5372,
+      "name": "CASA J-239 Raven",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "135/400/30",
+        "Body/Armor": "6/0",
+        "Sig/Autonav": "3/1",
+        "Pilot/Sensor": "-/4",
+        "Cargo/Load": "44/450",
+        "Seating": "2",
+        "Availability": "17/17 days",
+        "Street Index": "1",
+        "Entry": "1d",
+        "Fuel": "JP (500 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "STOL",
+        "Chassis": "Twin Eng.",
+        "Other Features": "Customized Engine (factored in), 2 External Hardpoints",
+        "$Cost": "331000",
+        "Book.Page": "r3r.180"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5373,
+      "name": "Cessna C750(Cargo)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "135/340/22",
+        "Body/Armor": "6/0",
+        "Sig/Autonav": "4/2",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "48/1100",
+        "Seating": "2",
+        "Availability": "9/9 days",
+        "Street Index": "1",
+        "Entry": "1d + 1f",
+        "Fuel": "JP (500 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "STOL",
+        "Chassis": "Twin Eng.",
+        "Other Features": "Available in standard and passenger models",
+        "$Cost": "177000",
+        "Book.Page": "r3r.181"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5374,
+      "name": "Cessna C750(Passenger)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "135/340/22",
+        "Body/Armor": "6/0",
+        "Sig/Autonav": "4/2",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "36/500",
+        "Seating": "4",
+        "Availability": "9/9 days",
+        "Street Index": "1",
+        "Entry": "1d + 1f",
+        "Fuel": "JP (500 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "STOL",
+        "Chassis": "Twin Eng.",
+        "Other Features": "Available in standard and passenger models",
+        "$Cost": "167000",
+        "Book.Page": "r3r.181"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5375,
+      "name": "Embraer-Dassault Mistral",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "135/300/21",
+        "Body/Armor": "6/0",
+        "Sig/Autonav": "4/2",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "12/600",
+        "Seating": "17",
+        "Availability": "18/18 days",
+        "Street Index": "1",
+        "Entry": "1d + 1f",
+        "Fuel": "JP (2,000 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "VSTOL",
+        "Chassis": "Twin Eng.",
+        "$Cost": "362000",
+        "Book.Page": "r3r.181"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5376,
+      "name": "Lear-Cessna Platinum I",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "135/330/24",
+        "Body/Armor": "6/0",
+        "Sig/Autonav": "4/3",
+        "Pilot/Sensor": "-/2",
+        "Cargo/Load": "29/400",
+        "Seating": "2+3b",
+        "Availability": "15/15 days",
+        "Street Index": "2",
+        "Entry": "2d + 1f",
+        "Fuel": "JP (500 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "STOL",
+        "Chassis": "Twin Eng.",
+        "Other Features": "3 Folding Bench Seats",
+        "$Cost": "213000",
+        "Book.Page": "r3r.181"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5377,
+      "name": "Lear-Cessna Platinum II",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "135/800/40",
+        "Body/Armor": "6/0",
+        "Sig/Autonav": "3/4",
+        "Pilot/Sensor": "-/2",
+        "Cargo/Load": "35/1000",
+        "Seating": "2+2b",
+        "Availability": "26/26 days",
+        "Street Index": "2",
+        "Entry": "2d + 1f",
+        "Fuel": "Jet (1,500 l)",
+        "Economy": "0.5 km/l",
+        "S/B": "-",
+        "L/T": "STOL",
+        "Chassis": "Twin Eng.",
+        "Other Features": "2 Folding Bench Seats",
+        "$Cost": "427000",
+        "Book.Page": "r3r.181"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5378,
+      "name": "Artemis Nightglider",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "10/60/4",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "9/1",
+        "Pilot/Sensor": "-/0",
+        "Cargo/Load": "4/190",
+        "Seating": "1",
+        "Availability": "3/72 hours",
+        "Street Index": "1",
+        "Entry": "-",
+        "Fuel": "EC (100 PF)",
+        "Economy": "0.75 km/l",
+        "S/B": "-",
+        "L/T": "STOL",
+        "Chassis": "Ultralight",
+        "$Cost": "46500",
+        "Book.Page": "r3r.181"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5379,
+      "name": "Moonlight Aerospace Avenger",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Fixed Wing",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "40/200/21",
+        "Body/Armor": "2/4",
+        "Sig/Autonav": "6/2",
+        "Pilot/Sensor": "0/1",
+        "Cargo/Load": "0/58",
+        "Seating": "1",
+        "Availability": "3/72 hours",
+        "Street Index": "2",
+        "Entry": "-",
+        "Fuel": "JP (120 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "STOL",
+        "Chassis": "Ultralight",
+        "Other Features": "2 External Firmpoints",
+        "$Cost": "50000",
+        "Book.Page": "r3r.181"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised fixed_wing CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5404,
+      "name": "GMC-Nissan Hovertruck",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Hovercraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "120/5",
+        "Body/Armor": "5/0",
+        "Sig/Autonav": "2/1",
+        "Pilot/Sensor": "-/0",
+        "Cargo/Load": "94/1850",
+        "Seating": "2+1b",
+        "Availability": "10/10 days",
+        "Street Index": "1",
+        "Entry": "3d",
+        "Fuel": "D (500 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Lg. Hover",
+        "Other Features": "Folding Bench Seat",
+        "$Cost": "200000",
+        "Book.Page": "r3r.182"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised hovercraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5408,
+      "name": "Silkorsky-Bell Red Ranger",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Hovercraft",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "270/16",
+        "Body/Armor": "3/2",
+        "Sig/Autonav": "2/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "10/98",
+        "Seating": "2",
+        "Availability": "17/17 days",
+        "Street Index": "1",
+        "Entry": "2d",
+        "Fuel": "Jet (400 l)",
+        "Economy": "0.75 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Lt. Hover",
+        "Other Features": "Amphibious Operation 3",
+        "$Cost": "336000",
+        "Book.Page": "r3r.182"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised hovercraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5409,
+      "name": "Chrysler-Nissan G12A(cargo)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Hovercraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "120/5",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "2/2",
+        "Pilot/Sensor": "-/0",
+        "Cargo/Load": "66/1000",
+        "Seating": "2",
+        "Availability": "4/96 hours",
+        "Street Index": "1",
+        "Entry": "3d + 1x",
+        "Fuel": "D (400 l)",
+        "Economy": "0.8 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Hover",
+        "Other Features": "Available in both cargo and passenger models",
+        "$Cost": "62000",
+        "Book.Page": "r3r.182"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised hovercraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5411,
+      "name": "GMC Beachcraft Patroller",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Hovercraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "165/9",
+        "Body/Armor": "4/6",
+        "Sig/Autonav": "1/2",
+        "Pilot/Sensor": "-/0",
+        "Cargo/Load": "65/510",
+        "Seating": "2",
+        "Availability": "15/15 days",
+        "Street Index": "2",
+        "Entry": "2d + 1s",
+        "Fuel": "D (550 l)",
+        "Economy": "0.55 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Hover",
+        "Other Features": "External Fixed Hardpoint (1 CF Ammo Bin)",
+        "$Cost": "176000",
+        "Book.Page": "r3r.182"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised hovercraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5412,
+      "name": "GMC Beachcraft Vacationer",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Hovercraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "105/7",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "2/3",
+        "Pilot/Sensor": "-/0",
+        "Cargo/Load": "180 [174 PS]/1250 [600 PS]",
+        "Seating": "2+2b",
+        "Availability": "15/15 days",
+        "Street Index": "1",
+        "Entry": "3d",
+        "Fuel": "D (400 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Hover",
+        "Other Features": "Basic Living Amenities",
+        "$Cost": "289000",
+        "Book.Page": "r3r.183"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised hovercraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5413,
+      "name": "Lone Star SWAT Hovertruck",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Hovercraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "120/8",
+        "Body/Armor": "4/6",
+        "Sig/Autonav": "2/3",
+        "Pilot/Sensor": "-/0",
+        "Cargo/Load": "28/870",
+        "Seating": "2+5b",
+        "Availability": "17/17 days",
+        "Street Index": "2",
+        "Entry": "4d + 1g",
+        "Fuel": "D (500 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Hover",
+        "$Cost": "214000",
+        "Book.Page": "r3r.183"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised hovercraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5414,
+      "name": "Mostrans KVP-14T(standard)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Hovercraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "180/9",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "2/1",
+        "Pilot/Sensor": "-/0",
+        "Cargo/Load": "72/800",
+        "Seating": "2",
+        "Availability": "7/7 days",
+        "Street Index": "1",
+        "Entry": "3d",
+        "Fuel": "D (450 l)",
+        "Economy": "0.75 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Hover",
+        "Other Features": "Available in standard and passenger models",
+        "$Cost": "124000",
+        "Book.Page": "r3r.183"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised hovercraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5415,
+      "name": "Mostrans KVP-14T(passenger)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Hovercraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "180/9",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "2/1",
+        "Pilot/Sensor": "-/0",
+        "Cargo/Load": "18/300",
+        "Seating": "11b",
+        "Availability": "8/8 days",
+        "Street Index": "1",
+        "Entry": "3d",
+        "Fuel": "D (450 l)",
+        "Economy": "0.75 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Hover",
+        "Other Features": "Available in standard and passenger models",
+        "$Cost": "143000",
+        "Book.Page": "r3r.183"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised hovercraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5427,
+      "name": "Aztechnology Aguilar-EX",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "350/27",
+        "Body/Armor": "5/5",
+        "Sig/Autonav": "2/4",
+        "Pilot/Sensor": "-/7",
+        "Cargo/Load": "2/1560",
+        "Seating": "2",
+        "Availability": "-",
+        "Street Index": "3",
+        "Entry": "2d",
+        "Fuel": "Jet (3,000 l)",
+        "Economy": "0.2 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Attack Heli.",
+        "Other Features": "fixed hardpoint; 5 missile mounts; ECM 6; ECCM 7; 2 medium launch controls",
+        "$Cost": "1508250",
+        "Book.Page": "r3r.183"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5433,
+      "name": "Northrup Wasp PRC-42B",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "130/15",
+        "Body/Armor": "3/0",
+        "Sig/Autonav": "3/0",
+        "Pilot/Sensor": "-/2",
+        "Cargo/Load": "2/72",
+        "Seating": "1",
+        "Availability": "9/9 days",
+        "Street Index": "2",
+        "Entry": "1d",
+        "Fuel": "Jet (300 l)",
+        "Economy": "0.4 km/l",
+        "S/B": "-",
+        "L/T": "VSTOL",
+        "Chassis": "Autogyro",
+        "Other Features": "micro-turret; ECCM 1",
+        "$Cost": "54000",
+        "Book.Page": "r3r.184"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5434,
+      "name": "Northrup Wasp PRC-42F",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "130/15",
+        "Body/Armor": "3/2",
+        "Sig/Autonav": "4/0",
+        "Pilot/Sensor": "-/2",
+        "Cargo/Load": "2/32",
+        "Seating": "1",
+        "Availability": "10/10 days",
+        "Street Index": "2",
+        "Entry": "1d",
+        "Fuel": "Jet (300 l)",
+        "Economy": "0.4 km/l",
+        "S/B": "-",
+        "L/T": "VSTOL",
+        "Chassis": "Autogyro",
+        "Other Features": "micro-turret; ECCM 1",
+        "$Cost": "72000",
+        "Book.Page": "r3r.184"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5435,
+      "name": "Northrup YellowJacket PRC44B",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "130/15",
+        "Body/Armor": "3/0",
+        "Sig/Autonav": "3/0",
+        "Pilot/Sensor": "-/2",
+        "Cargo/Load": "1/52",
+        "Seating": "1",
+        "Availability": "9/9 days",
+        "Street Index": "2",
+        "Entry": "1d",
+        "Fuel": "Jet (300 l)",
+        "Economy": "0.4 km/l",
+        "S/B": "-",
+        "L/T": "VSTOL",
+        "Chassis": "Autogyro",
+        "Other Features": "micro-turret; ECCM 1",
+        "$Cost": "52000",
+        "Book.Page": "r3r.184"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5436,
+      "name": "Northrup YellowJacket PRC44F",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "130/15",
+        "Body/Armor": "3/2",
+        "Sig/Autonav": "4/0",
+        "Pilot/Sensor": "-/2",
+        "Cargo/Load": "1/27",
+        "Seating": "1",
+        "Availability": "10/10 days",
+        "Street Index": "2",
+        "Entry": "1d",
+        "Fuel": "Jet (300 l)",
+        "Economy": "0.4 km/l",
+        "S/B": "-",
+        "L/T": "VSTOL",
+        "Chassis": "Autogyro",
+        "Other Features": "mini-turret; ECCM 1",
+        "$Cost": "76000",
+        "Book.Page": "r3r.184"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5437,
+      "name": "Ares Dragon",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "260/10",
+        "Body/Armor": "7/0",
+        "Sig/Autonav": "3/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "95/3250",
+        "Seating": "3",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "3d",
+        "Fuel": "Jet (3,500 l)",
+        "Economy": "0.25 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Cargo Heli.",
+        "$Cost": "590000",
+        "Book.Page": "r3r.184"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5438,
+      "name": "Hughes Airstar",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "200/16",
+        "Body/Armor": "7/6",
+        "Sig/Autonav": "3/4",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "226/2100",
+        "Seating": "11",
+        "Availability": "-",
+        "Street Index": "2",
+        "Entry": "4d + 1s",
+        "Fuel": "Jet (4,500 l)",
+        "Economy": "0.2 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Util. Heli.",
+        "Other Features": "concealed armor; partial high living amenities",
+        "$Cost": "1330500",
+        "Book.Page": "r3r.184"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5439,
+      "name": "Ares TR-55 Class C",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "320/12",
+        "Body/Armor": "5/5",
+        "Sig/Autonav": "4/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "24/100",
+        "Seating": "2+3b",
+        "Availability": "17/17 days",
+        "Street Index": "1",
+        "Entry": "2d",
+        "Fuel": "JP (1,600 l)",
+        "Economy": "0.6 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Med. T-W",
+        "Other Features": "3 folding bench seats (C only)",
+        "$Cost": "338000",
+        "Book.Page": "r3r.185"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5440,
+      "name": "Ares TR-55 Class E",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "350/12",
+        "Body/Armor": "5/0",
+        "Sig/Autonav": "4/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "25/500",
+        "Seating": "11",
+        "Availability": "21/21 days",
+        "Street Index": "2",
+        "Entry": "2d",
+        "Fuel": "JP (1,500 l)",
+        "Economy": "0.6 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Med. T-W",
+        "Other Features": "model variant C/E/T",
+        "$Cost": "338000",
+        "Book.Page": "r3r.185"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5441,
+      "name": "Ares TR-55 Class T",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "350/12",
+        "Body/Armor": "5/0",
+        "Sig/Autonav": "4/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "7/500",
+        "Seating": "14",
+        "Availability": "18/18 days",
+        "Street Index": "1",
+        "Entry": "2d",
+        "Fuel": "JP (1,600 l)",
+        "Economy": "0.6 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Med. T-W",
+        "Other Features": "model variant C/E/T",
+        "$Cost": "350000",
+        "Book.Page": "r3r.185"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5442,
+      "name": "Doc Wagon CRT Air Unit",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "320/8",
+        "Body/Armor": "7/0",
+        "Sig/Autonav": "1/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "25 (336 PS)/350 (800 PS)",
+        "Seating": "2",
+        "Availability": "-",
+        "Street Index": "2.5",
+        "Entry": "2d + 1s",
+        "Fuel": "JP (1,000 l)",
+        "Economy": "0.6 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Hvy. T-W",
+        "Other Features": "anti-theft 6; 2 hardpoints; Medical Clinic 4",
+        "$Cost": "1266750",
+        "Book.Page": "r3r.185"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5443,
+      "name": "Doc Wagon Osprey II",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "380/10",
+        "Body/Armor": "5/3",
+        "Sig/Autonav": "2/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "12 (168 PS)/300 (400 PS)",
+        "Seating": "2",
+        "Availability": "-",
+        "Street Index": "2.5",
+        "Entry": "1d + 1r",
+        "Fuel": "JP (750 l)",
+        "Economy": "0.6 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Med. T-W",
+        "Other Features": "anti-theft 6; 2 hardpoints; Medical Clinic 4",
+        "$Cost": "935000",
+        "Book.Page": "r3r.185"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5444,
+      "name": "Fed-Boeing Commuter",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "320/10",
+        "Body/Armor": "5/0",
+        "Sig/Autonav": "4/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "6/850",
+        "Seating": "17",
+        "Availability": "16/16 days",
+        "Street Index": "1",
+        "Entry": "2d",
+        "Fuel": "JP (750 l)",
+        "Economy": "0.6 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Med. T-W",
+        "$Cost": "318000",
+        "Book.Page": "r3r.185"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5445,
+      "name": "Agusta-Clerva Plutocrat",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "290/17",
+        "Body/Armor": "4/2",
+        "Sig/Autonav": "3/4",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "7/240",
+        "Seating": "2+1b",
+        "Availability": "26/26 days",
+        "Street Index": "2",
+        "Entry": "4d",
+        "Fuel": "Jet (1,500 l)",
+        "Economy": "0.2 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Util. Heli.",
+        "Other Features": "2 folding buckets; reinforced bench; partial high amenities; satellite port",
+        "$Cost": "421000",
+        "Book.Page": "r3r.186"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5446,
+      "name": "Agusta-Clerva Plutocrat (S)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "290/17",
+        "Body/Armor": "4/2",
+        "Sig/Autonav": "3/4",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "8/140",
+        "Seating": "2+1b",
+        "Availability": "-",
+        "Street Index": "2",
+        "Entry": "4d",
+        "Fuel": "Jet (1,500 l)",
+        "Economy": "0.2 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Util. Heli.",
+        "Other Features": "same as standard, plus small turret",
+        "$Cost": "517000",
+        "Book.Page": "r3r.186"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5447,
+      "name": "Doc Wagon SRT",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "250/18",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "3/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "5 (84 PS)/500 (200 PS)",
+        "Seating": "1",
+        "Availability": "-",
+        "Street Index": "1.5",
+        "Entry": "2d + 1s",
+        "Fuel": "Jet (1,250 l)",
+        "Economy": "0.2 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Util. Heli.",
+        "Other Features": "anti-theft 6; Medical Clinic 4",
+        "$Cost": "773750",
+        "Book.Page": "r3r.186"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5455,
+      "name": "Hughes WK-2",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "190/14",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "3/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "70/1250",
+        "Seating": "2",
+        "Availability": "13/13 days",
+        "Street Index": "1",
+        "Entry": "2d + 1s",
+        "Fuel": "Jet (1,250 l)",
+        "Economy": "0.2 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Util. Heli.",
+        "$Cost": "257500",
+        "Book.Page": "r3r.186"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5456,
+      "name": "Doc Wagon Hughes WK-2",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "190/14",
+        "Body/Armor": "4/6",
+        "Sig/Autonav": "1/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "4 (84 PS)/200 (200 PS)",
+        "Seating": "2",
+        "Availability": "-",
+        "Street Index": "2.5",
+        "Entry": "2d + 1s",
+        "Fuel": "Jet (1,250 l)",
+        "Economy": "0.2 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Util. Heli.",
+        "Other Features": "anti-theft 6; 2 hardpoints; Medical Clinic 4",
+        "$Cost": "828750",
+        "Book.Page": "r3r.186"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised rotorcraft CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5468,
+      "name": "MF Akihito-Class Supercarrier",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "45(20)/3",
+        "Body/Armor": "9/12",
+        "Sig/Autonav": "1(2)/4",
+        "Pilot/Sensor": "-/10(2)",
+        "Cargo/Load": "2984748[158500 PS]/8424995[14250000 PS]",
+        "Seating": "-",
+        "Availability": "-",
+        "Street Index": "-",
+        "Entry": "4h + 6s + 6d",
+        "Fuel": "Nuclear",
+        "Economy": "-",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Hvy. Carrier",
+        "Other Features": "flight deck; aircraft facilities; ECCM 10; ECD 6; turrets; launch systems; amenities",
+        "$Cost": "9000000000",
+        "Book.Page": "r3r.187"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5469,
+      "name": "CSS Stuart Class Corvette",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "70(30)/5",
+        "Body/Armor": "3/3",
+        "Sig/Autonav": "3(4)/4",
+        "Pilot/Sensor": "-/4(4)",
+        "Cargo/Load": "302[3600 PS]/2500[52500 PS]",
+        "Seating": "-",
+        "Availability": "-",
+        "Street Index": "-",
+        "Entry": "2h + 2d",
+        "Fuel": "D (24,000 l)",
+        "Economy": "0.25 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Corvette",
+        "Other Features": "Victory Autocannon turret; 2 missile turrets; launch systems; amenities",
+        "$Cost": "60000000",
+        "Book.Page": "r3r.187"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5470,
+      "name": "Shiawase Aohana-Class Frigate",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "45(20)/4",
+        "Body/Armor": "4/3",
+        "Sig/Autonav": "2(4)/4",
+        "Pilot/Sensor": "-/6(4)",
+        "Cargo/Load": "6889[21250 PS]/75000[668000 PS]",
+        "Seating": "-",
+        "Availability": "-",
+        "Street Index": "-",
+        "Entry": "4d + 1f",
+        "Fuel": "Jet (50,000 l)",
+        "Economy": "0.15 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Frigate",
+        "Other Features": "aircraft facility; Light Naval Gun; autocannon; torpedo tubes; missile mounts; amenities",
+        "$Cost": "116000000",
+        "Book.Page": "r3r.187"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5471,
+      "name": "Cunard Princess Victoria Liner",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "50(15)/2",
+        "Body/Armor": "5/0",
+        "Sig/Autonav": "3(2)/4",
+        "Pilot/Sensor": "-/4(1)",
+        "Cargo/Load": "39300[35700 PS]/734995[750000 PS]",
+        "Seating": "-",
+        "Availability": "-",
+        "Street Index": "2",
+        "Entry": "4d + 2s",
+        "Fuel": "D (10,000 l)",
+        "Economy": "0.2 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Merch.",
+        "Other Features": "30 basic; 200 improved; 100 high living amenities",
+        "$Cost": "40000000",
+        "Book.Page": "r3r.188"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5472,
+      "name": "KM Jorgensen Class Merchantman",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "25(10)/1",
+        "Body/Armor": "7/0",
+        "Sig/Autonav": "2(2)/3",
+        "Pilot/Sensor": "-/1(1)",
+        "Cargo/Load": "300000[3000 PS]/1999440[37500 PS]",
+        "Seating": "-",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "2h + 2d",
+        "Fuel": "D (24,000 l)",
+        "Economy": "0.15 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Hvy. Merch.",
+        "Other Features": "5,000 kg crane; 25 basic living amenities",
+        "$Cost": "140000000",
+        "Book.Page": "r3r.188"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5473,
+      "name": "USS New Hampshire Attack Sub",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "(50(35)/22(15))/4(2)",
+        "Body/Armor": "5/9",
+        "Sig/Autonav": "(7(7)/6(4))/4",
+        "Pilot/Sensor": "-/7(9)",
+        "Cargo/Load": "358[11700 PS]/2282360[236250 PS]",
+        "Seating": "-",
+        "Availability": "-",
+        "Street Index": "-",
+        "Entry": "2h",
+        "Fuel": "Nuclear / D (10,000 l)",
+        "Economy": "- / 0.25 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Attack Sub",
+        "Other Features": "Water and Engine EnviroSeal; oxygen; torpedoes; heavy launch and missile mounts; amenities",
+        "$Cost": "860000000",
+        "Book.Page": "r3r.188"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5474,
+      "name": "KM Triton Class Submarine",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "(30(20)/10(2))/1(1)",
+        "Body/Armor": "7/3",
+        "Sig/Autonav": "(5(4)/5(3))/3",
+        "Pilot/Sensor": "-/2(2)",
+        "Cargo/Load": "200000[2940 PS]/15000000[36000 PS]",
+        "Seating": "-",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "4h",
+        "Fuel": "Nuclear / D (10,000 l)",
+        "Economy": "- / 0.1 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Hvy. Cm. Sub",
+        "Other Features": "Water and Engine EnviroSeal; oxygen; 24 basic living amenities",
+        "$Cost": "435000000",
+        "Book.Page": "r3r.189"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5475,
+      "name": "Saeder-Kruppp D.J. Locker",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "15(30)/3(3)",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "(8(8)/6(4))/2",
+        "Pilot/Sensor": "-/0(1)",
+        "Cargo/Load": "3/410",
+        "Seating": "2",
+        "Availability": "10/10 days",
+        "Street Index": "1",
+        "Entry": "1h",
+        "Fuel": "E (250 PF) / D (100 l)",
+        "Economy": "0.5 km/PF / 2 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Lt. Mini-sub",
+        "Other Features": "EnviroSeal; life support 10 man-hours; STR 12 arm; spotlight",
+        "$Cost": "193000",
+        "Book.Page": "r3r.189"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5476,
+      "name": "Vulkan Delphin RQ7(standard)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "50(30)/3(4)",
+        "Body/Armor": "6/2",
+        "Sig/Autonav": "(8(8)/6(4))/2",
+        "Pilot/Sensor": "-/1(1)",
+        "Cargo/Load": "26[198 PS]/575[1200 PS]",
+        "Seating": "4",
+        "Availability": "27/27 days",
+        "Street Index": "1",
+        "Entry": "1h",
+        "Fuel": "E (300 PF) / D (300 l)",
+        "Economy": "0.5 km/PF / 1 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Mini-sub",
+        "Other Features": "EnviroSeal; 100 man-hours life support; 8 basic amenities",
+        "$Cost": "546000",
+        "Book.Page": "r3r.189"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5477,
+      "name": "Vulkan Delphin RQ7(patrol)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "50(30)/3(4)",
+        "Body/Armor": "6/9",
+        "Sig/Autonav": "(7(7)/5(3))/2",
+        "Pilot/Sensor": "-/5(3)",
+        "Cargo/Load": "3[198 PS]/120[1200 PS]",
+        "Seating": "4",
+        "Availability": "-",
+        "Street Index": "2",
+        "Entry": "1h",
+        "Fuel": "E (300 PF) / D (300 l)",
+        "Economy": "0.5 km/PF / 1 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Mini-sub",
+        "Other Features": "standard features plus torpedo launch system and mini-turret",
+        "$Cost": "1262000",
+        "Book.Page": "r3r.189"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5478,
+      "name": "Vulkan Electronaut",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "15/4",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "8(8)/2",
+        "Pilot/Sensor": "-/0(0)",
+        "Cargo/Load": "4/150",
+        "Seating": "2",
+        "Availability": "3/3 days",
+        "Street Index": "1",
+        "Entry": "1h",
+        "Fuel": "E (250 PF)",
+        "Economy": "0.5 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Lt. Mini-sub",
+        "Other Features": "EnviroSeal; life support 10 man-hours",
+        "$Cost": "45000",
+        "Book.Page": "r3r.190"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5479,
+      "name": "KS Vaneyev Class Patrol Sub",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "(45(30)/20(17))/3(2)",
+        "Body/Armor": "4/9",
+        "Sig/Autonav": "(6(4)/8(8))/3",
+        "Pilot/Sensor": "-/4(4)",
+        "Cargo/Load": "823[6600 PS]/41985[127500 PS]",
+        "Seating": "-",
+        "Availability": "-",
+        "Street Index": "-",
+        "Entry": "2h",
+        "Fuel": "D (25,000 l) / E (10,000 PF)",
+        "Economy": "0.5 km/l / 0.1 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Patrol Sub",
+        "Other Features": "EnviroSeal; oxygen; 4 torpedo tubes; 24 torpedoes; amenities",
+        "$Cost": "210000000",
+        "Book.Page": "r3r.190"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5480,
+      "name": "Mitsuhama Anago(standard)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "35/4",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "9(9)/1",
+        "Pilot/Sensor": "1/1(1)",
+        "Cargo/Load": "2/450",
+        "Seating": "2",
+        "Availability": "2/24 hours",
+        "Street Index": "1",
+        "Entry": "-",
+        "Fuel": "E (60 PF)",
+        "Economy": "0.8 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Sea Sled",
+        "Other Features": "6 handholds",
+        "$Cost": "13750",
+        "Book.Page": "r3r.190"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5481,
+      "name": "Mitsuhama Anago(security)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Watercraft / Ships and Submarines",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "35/4",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "9(9)/1",
+        "Pilot/Sensor": "1/1(1)",
+        "Cargo/Load": "0.5/440",
+        "Seating": "2",
+        "Availability": "8/8 days",
+        "Street Index": "2",
+        "Entry": "-",
+        "Fuel": "E (60 PF)",
+        "Economy": "0.8 km/PF",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Sea Sled",
+        "Other Features": "6 handholds; external fixed firmpoint",
+        "$Cost": "15000",
+        "Book.Page": "r3r.190"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised ships_subs CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5484,
+      "name": "Federated Boeing Eagle",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "1800/75",
+        "Body/Armor": "7/10",
+        "Sig/Autonav": "2/3",
+        "Pilot/Sensor": "-/8",
+        "Cargo/Load": "2.5/500",
+        "Seating": "1e",
+        "Availability": "-",
+        "Street Index": "3",
+        "Entry": "1c",
+        "Fuel": "Jet (2,500 l)",
+        "Economy": "0.2 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Jump-Jet",
+        "Other Features": "Gas EnviroSeal; ECM 7; ECCM 8; RAM 2; hardpoints; missile launch system",
+        "$Cost": "12102000",
+        "Book.Page": "r3r.191"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5485,
+      "name": "Aztech Lobo Medium Scout LAV",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "6",
+        "Speed/Accel": "250/850/35",
+        "Body/Armor": "6/21",
+        "Sig/Autonav": "2/3",
+        "Pilot/Sensor": "-/7",
+        "Cargo/Load": "24/800",
+        "Seating": "3e",
+        "Availability": "-",
+        "Street Index": "3",
+        "Entry": "1c",
+        "Fuel": "Jet (7,500 l)",
+        "Economy": "0.05 km/l",
+        "S/B": "-",
+        "L/T": "VSTOL",
+        "Chassis": "Thunderbird",
+        "Other Features": "ECM 6; ECCM 5; medium turret; Gas EnviroSeal",
+        "$Cost": "2420000",
+        "Book.Page": "r3r.191"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5486,
+      "name": "GMC Banshee",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "6",
+        "Speed/Accel": "250/1000/50",
+        "Body/Armor": "6/18",
+        "Sig/Autonav": "5/2",
+        "Pilot/Sensor": "-/7",
+        "Cargo/Load": "29/805",
+        "Seating": "3e",
+        "Availability": "-",
+        "Street Index": "3",
+        "Entry": "1c",
+        "Fuel": "Jet (7,500 l)",
+        "Economy": "0.05 km/l",
+        "S/B": "-",
+        "L/T": "VSTOL",
+        "Chassis": "Thunderbird",
+        "Other Features": "ECM 5; ECCM 5; RAM 2; Thermal Baffles 1; hardpoint; small turret; Gas EnviroSeal",
+        "$Cost": "2560000",
+        "Book.Page": "r3r.191"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5487,
+      "name": "GMC Harpy Scout LAV",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "250/850/45",
+        "Body/Armor": "6/15",
+        "Sig/Autonav": "6/2",
+        "Pilot/Sensor": "-/5",
+        "Cargo/Load": "24/1000",
+        "Seating": "3e",
+        "Availability": "-",
+        "Street Index": "3",
+        "Entry": "1c",
+        "Fuel": "Jet (7,500 l)",
+        "Economy": "0.05 km/l",
+        "S/B": "-",
+        "L/T": "VSTOL",
+        "Chassis": "Thunderbird",
+        "Other Features": "ECM 3; ECCM 3; RAM 2; Thermal Baffles 2; Gas EnviroSeal; launcher; mounts; turret",
+        "$Cost": "2210000",
+        "Book.Page": "r3r.191"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5496,
+      "name": "Airship Industries Skyswimmer",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "100/2",
+        "Body/Armor": "8/1",
+        "Sig/Autonav": "5/2",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "42/750",
+        "Seating": "2+1b",
+        "Availability": "12/12 days",
+        "Street Index": "1",
+        "Entry": "4d",
+        "Fuel": "E (1,000 PF)",
+        "Economy": "0.25 km/PF",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Zeppelin",
+        "Other Features": "SunCell",
+        "$Cost": "240000",
+        "Book.Page": "r3r.192"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5497,
+      "name": "Goodyear Commuter-47",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "250/15",
+        "Body/Armor": "8/1",
+        "Sig/Autonav": "3/2",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "50/1500",
+        "Seating": "8+1b",
+        "Availability": "18/18 days",
+        "Street Index": "1",
+        "Entry": "3d",
+        "Fuel": "Jet (2,000 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Zeppelin",
+        "$Cost": "360000",
+        "Book.Page": "r3r.192"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5498,
+      "name": "Luftschiffbau LA-2049",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "200/10",
+        "Body/Armor": "8/4",
+        "Sig/Autonav": "3/2",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "128/2400",
+        "Seating": "2+1b",
+        "Availability": "16/16 days",
+        "Street Index": "1",
+        "Entry": "3d + 1s",
+        "Fuel": "JP (2,500 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Zeppelin",
+        "$Cost": "318000",
+        "Book.Page": "r3r.192"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5499,
+      "name": "Luftschiffbau LA-2051-C",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "140/8",
+        "Body/Armor": "8/1",
+        "Sig/Autonav": "3/3",
+        "Pilot/Sensor": "-/1",
+        "Cargo/Load": "110/3200",
+        "Seating": "2+1b",
+        "Availability": "16/16 days",
+        "Street Index": "1",
+        "Entry": "1d + 1s",
+        "Fuel": "JP (4,000 l)",
+        "Economy": "1 km/l",
+        "S/B": "-",
+        "L/T": "VTOL",
+        "Chassis": "Zeppelin",
+        "$Cost": "310000",
+        "Book.Page": "r3r.192"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5509,
+      "name": "N-C Bergen(tractor)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "3/6",
+        "Speed/Accel": "90/2",
+        "Body/Armor": "8/6",
+        "Sig/Autonav": "1/4",
+        "Pilot/Sensor": "-/2",
+        "Cargo/Load": "5/400000",
+        "Seating": "4+2b",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "2d",
+        "Fuel": "D (2,000 l)",
+        "Economy": "2 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Loco., Non-Rail",
+        "$Cost": "750000",
+        "Book.Page": "r3r.193"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5510,
+      "name": "N-C Bergen(trailer)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "-",
+        "Speed/Accel": "-",
+        "Body/Armor": "8/3",
+        "Sig/Autonav": "3/-",
+        "Pilot/Sensor": "-/0",
+        "Cargo/Load": "1008/80000",
+        "Seating": "2",
+        "Availability": "10/10 days",
+        "Street Index": "1",
+        "Entry": "2d + 1x",
+        "Fuel": "-",
+        "Economy": "-",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Freight Rail Car",
+        "$Cost": "227000",
+        "Book.Page": "r3r.193"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5511,
+      "name": "A/S-K Grande Concorde",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "6",
+        "Speed/Accel": "200/1000/50",
+        "Body/Armor": "2/1",
+        "Sig/Autonav": "2/4",
+        "Pilot/Sensor": "4/4",
+        "Cargo/Load": "300/12000",
+        "Seating": "156",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "6d + 1s",
+        "Fuel": "R (50,000 kg)",
+        "Economy": "0.01 km/kg",
+        "S/B": "-",
+        "L/T": "Special",
+        "Chassis": "SB",
+        "Other Features": "Rigger Adaptation; 8 Partial Basic Living Amenities",
+        "$Cost": "75000000",
+        "Book.Page": "r3r.193"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5512,
+      "name": "GD SV250 Semiballistic",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "200/1500/60",
+        "Body/Armor": "2/1",
+        "Sig/Autonav": "2/4",
+        "Pilot/Sensor": "4/4",
+        "Cargo/Load": "250/8000",
+        "Seating": "126",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "6d + 1s",
+        "Fuel": "R (50,000 kg)",
+        "Economy": "0.01 km/kg",
+        "S/B": "-",
+        "L/T": "Special",
+        "Chassis": "SB",
+        "Other Features": "Rigger Adaptation; 8 Partial Basic Living Amenities",
+        "$Cost": "76000000",
+        "Book.Page": "r3r.193"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5518,
+      "name": "F-B China Clipper Suborbital",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "150/1250/150",
+        "Body/Armor": "1/2",
+        "Sig/Autonav": "2/4",
+        "Pilot/Sensor": "4/4",
+        "Cargo/Load": "400/12500",
+        "Seating": "156",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "6d + 1s",
+        "Fuel": "R (80,000 kg)",
+        "Economy": "0.01 km/kg",
+        "S/B": "-",
+        "L/T": "Normal",
+        "Chassis": "SO",
+        "Other Features": "Rigger Adaptation; 8 Partial Basic Living Amenities",
+        "$Cost": "32000000",
+        "Book.Page": "r3r.193"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 5519,
+      "name": "Ilyushin IL-159 Suborbital",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Aircraft / Vector and Special",
+      "fields": {
+        "Handling": "6",
+        "Speed/Accel": "150/750/80",
+        "Body/Armor": "1/2",
+        "Sig/Autonav": "2/4",
+        "Pilot/Sensor": "4/4",
+        "Cargo/Load": "580/20000",
+        "Seating": "154",
+        "Availability": "-",
+        "Street Index": "1",
+        "Entry": "6d + 1s",
+        "Fuel": "R (80,000 kg)",
+        "Economy": "0.01 km/kg",
+        "S/B": "-",
+        "L/T": "Normal",
+        "Chassis": "SO",
+        "Other Features": "Rigger Adaptation; 8 Partial Basic Living Amenities",
+        "$Cost": "30000000",
+        "Book.Page": "r3r.193"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Printed Rigger 3 Revised vector_special CSVs (table, missing fields, factory features, prices)"
+    },
+    {
+      "id": 100015,
+      "name": "Chrysler-Nissan G12A (passenger)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Hovercraft",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "120/5",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "2/2",
+        "Pilot/Sensor": "-/0",
+        "Cargo/Load": "12/250",
+        "Seating": "10",
+        "Entry": "2d + 1s",
+        "Fuel": "D (400 l)",
+        "Economy": "0.8 km/l",
+        "S/B": "-",
+        "L/T": "-",
+        "Chassis": "Med. Hover",
+        "Street Index": "1",
+        "Availability": "3/72 hours",
+        "$Cost": "57000",
+        "Book.Page": "r3r.182"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_hovercraft_missing_variant_2026-12-12.csv"
+    }
+  ]
+}

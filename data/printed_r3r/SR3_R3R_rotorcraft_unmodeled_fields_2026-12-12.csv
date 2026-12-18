@@ -1,0 +1,109 @@
+archive_id,archive_name,printed_page,source_field,printed_value,archive_field,scope
+5427,Aztechnology Aguilar-EX,183,Entry,2d,absent,Preserve in structured vehicle model before import
+5427,Aztechnology Aguilar-EX,183,Fuel,"Jet (3,000 l)",absent,Preserve in structured vehicle model before import
+5427,Aztechnology Aguilar-EX,183,Economy,0.2 km/l,absent,Preserve in structured vehicle model before import
+5427,Aztechnology Aguilar-EX,183,S/B,-,absent,Preserve in structured vehicle model before import
+5427,Aztechnology Aguilar-EX,183,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5427,Aztechnology Aguilar-EX,183,Chassis,Attack Heli.,absent,Preserve in structured vehicle model before import
+5433,Northrup Wasp PRC-42B,184,Entry,1d,absent,Preserve in structured vehicle model before import
+5433,Northrup Wasp PRC-42B,184,Fuel,Jet (300 l),absent,Preserve in structured vehicle model before import
+5433,Northrup Wasp PRC-42B,184,Economy,0.4 km/l,absent,Preserve in structured vehicle model before import
+5433,Northrup Wasp PRC-42B,184,S/B,-,absent,Preserve in structured vehicle model before import
+5433,Northrup Wasp PRC-42B,184,L/T,VSTOL,absent,Preserve in structured vehicle model before import
+5433,Northrup Wasp PRC-42B,184,Chassis,Autogyro,absent,Preserve in structured vehicle model before import
+5434,Northrup Wasp PRC-42F,184,Entry,1d,absent,Preserve in structured vehicle model before import
+5434,Northrup Wasp PRC-42F,184,Fuel,Jet (300 l),absent,Preserve in structured vehicle model before import
+5434,Northrup Wasp PRC-42F,184,Economy,0.4 km/l,absent,Preserve in structured vehicle model before import
+5434,Northrup Wasp PRC-42F,184,S/B,-,absent,Preserve in structured vehicle model before import
+5434,Northrup Wasp PRC-42F,184,L/T,VSTOL,absent,Preserve in structured vehicle model before import
+5434,Northrup Wasp PRC-42F,184,Chassis,Autogyro,absent,Preserve in structured vehicle model before import
+5435,Northrup YellowJacket PRC44B,184,Entry,1d,absent,Preserve in structured vehicle model before import
+5435,Northrup YellowJacket PRC44B,184,Fuel,Jet (300 l),absent,Preserve in structured vehicle model before import
+5435,Northrup YellowJacket PRC44B,184,Economy,0.4 km/l,absent,Preserve in structured vehicle model before import
+5435,Northrup YellowJacket PRC44B,184,S/B,-,absent,Preserve in structured vehicle model before import
+5435,Northrup YellowJacket PRC44B,184,L/T,VSTOL,absent,Preserve in structured vehicle model before import
+5435,Northrup YellowJacket PRC44B,184,Chassis,Autogyro,absent,Preserve in structured vehicle model before import
+5436,Northrup YellowJacket PRC44F,184,Entry,1d,absent,Preserve in structured vehicle model before import
+5436,Northrup YellowJacket PRC44F,184,Fuel,Jet (300 l),absent,Preserve in structured vehicle model before import
+5436,Northrup YellowJacket PRC44F,184,Economy,0.4 km/l,absent,Preserve in structured vehicle model before import
+5436,Northrup YellowJacket PRC44F,184,S/B,-,absent,Preserve in structured vehicle model before import
+5436,Northrup YellowJacket PRC44F,184,L/T,VSTOL,absent,Preserve in structured vehicle model before import
+5436,Northrup YellowJacket PRC44F,184,Chassis,Autogyro,absent,Preserve in structured vehicle model before import
+5437,Ares Dragon,184,Entry,3d,absent,Preserve in structured vehicle model before import
+5437,Ares Dragon,184,Fuel,"Jet (3,500 l)",absent,Preserve in structured vehicle model before import
+5437,Ares Dragon,184,Economy,0.25 km/l,absent,Preserve in structured vehicle model before import
+5437,Ares Dragon,184,S/B,-,absent,Preserve in structured vehicle model before import
+5437,Ares Dragon,184,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5437,Ares Dragon,184,Chassis,Cargo Heli.,absent,Preserve in structured vehicle model before import
+5438,Hughes Airstar,184,Entry,4d + 1s,absent,Preserve in structured vehicle model before import
+5438,Hughes Airstar,184,Fuel,"Jet (4,500 l)",absent,Preserve in structured vehicle model before import
+5438,Hughes Airstar,184,Economy,0.2 km/l,absent,Preserve in structured vehicle model before import
+5438,Hughes Airstar,184,S/B,-,absent,Preserve in structured vehicle model before import
+5438,Hughes Airstar,184,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5438,Hughes Airstar,184,Chassis,Util. Heli.,absent,Preserve in structured vehicle model before import
+5439,Ares TR-55 Class C,185,Entry,2d,absent,Preserve in structured vehicle model before import
+5439,Ares TR-55 Class C,185,Fuel,"JP (1,600 l)",absent,Preserve in structured vehicle model before import
+5439,Ares TR-55 Class C,185,Economy,0.6 km/l,absent,Preserve in structured vehicle model before import
+5439,Ares TR-55 Class C,185,S/B,-,absent,Preserve in structured vehicle model before import
+5439,Ares TR-55 Class C,185,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5439,Ares TR-55 Class C,185,Chassis,Med. T-W,absent,Preserve in structured vehicle model before import
+5440,Ares TR-55 Class E,185,Entry,2d,absent,Preserve in structured vehicle model before import
+5440,Ares TR-55 Class E,185,Fuel,"JP (1,500 l)",absent,Preserve in structured vehicle model before import
+5440,Ares TR-55 Class E,185,Economy,0.6 km/l,absent,Preserve in structured vehicle model before import
+5440,Ares TR-55 Class E,185,S/B,-,absent,Preserve in structured vehicle model before import
+5440,Ares TR-55 Class E,185,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5440,Ares TR-55 Class E,185,Chassis,Med. T-W,absent,Preserve in structured vehicle model before import
+5441,Ares TR-55 Class T,185,Entry,2d,absent,Preserve in structured vehicle model before import
+5441,Ares TR-55 Class T,185,Fuel,"JP (1,600 l)",absent,Preserve in structured vehicle model before import
+5441,Ares TR-55 Class T,185,Economy,0.6 km/l,absent,Preserve in structured vehicle model before import
+5441,Ares TR-55 Class T,185,S/B,-,absent,Preserve in structured vehicle model before import
+5441,Ares TR-55 Class T,185,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5441,Ares TR-55 Class T,185,Chassis,Med. T-W,absent,Preserve in structured vehicle model before import
+5442,Doc Wagon CRT Air Unit,185,Entry,2d + 1s,absent,Preserve in structured vehicle model before import
+5442,Doc Wagon CRT Air Unit,185,Fuel,"JP (1,000 l)",absent,Preserve in structured vehicle model before import
+5442,Doc Wagon CRT Air Unit,185,Economy,0.6 km/l,absent,Preserve in structured vehicle model before import
+5442,Doc Wagon CRT Air Unit,185,S/B,-,absent,Preserve in structured vehicle model before import
+5442,Doc Wagon CRT Air Unit,185,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5442,Doc Wagon CRT Air Unit,185,Chassis,Hvy. T-W,absent,Preserve in structured vehicle model before import
+5443,Doc Wagon Osprey II,185,Entry,1d + 1r,absent,Preserve in structured vehicle model before import
+5443,Doc Wagon Osprey II,185,Fuel,JP (750 l),absent,Preserve in structured vehicle model before import
+5443,Doc Wagon Osprey II,185,Economy,0.6 km/l,absent,Preserve in structured vehicle model before import
+5443,Doc Wagon Osprey II,185,S/B,-,absent,Preserve in structured vehicle model before import
+5443,Doc Wagon Osprey II,185,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5443,Doc Wagon Osprey II,185,Chassis,Med. T-W,absent,Preserve in structured vehicle model before import
+5444,Fed-Boeing Commuter,185,Entry,2d,absent,Preserve in structured vehicle model before import
+5444,Fed-Boeing Commuter,185,Fuel,JP (750 l),absent,Preserve in structured vehicle model before import
+5444,Fed-Boeing Commuter,185,Economy,0.6 km/l,absent,Preserve in structured vehicle model before import
+5444,Fed-Boeing Commuter,185,S/B,-,absent,Preserve in structured vehicle model before import
+5444,Fed-Boeing Commuter,185,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5444,Fed-Boeing Commuter,185,Chassis,Med. T-W,absent,Preserve in structured vehicle model before import
+5445,Agusta-Clerva Plutocrat,186,Entry,4d,absent,Preserve in structured vehicle model before import
+5445,Agusta-Clerva Plutocrat,186,Fuel,"Jet (1,500 l)",absent,Preserve in structured vehicle model before import
+5445,Agusta-Clerva Plutocrat,186,Economy,0.2 km/l,absent,Preserve in structured vehicle model before import
+5445,Agusta-Clerva Plutocrat,186,S/B,-,absent,Preserve in structured vehicle model before import
+5445,Agusta-Clerva Plutocrat,186,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5445,Agusta-Clerva Plutocrat,186,Chassis,Util. Heli.,absent,Preserve in structured vehicle model before import
+5446,Agusta-Clerva Plutocrat (S),186,Entry,4d,absent,Preserve in structured vehicle model before import
+5446,Agusta-Clerva Plutocrat (S),186,Fuel,"Jet (1,500 l)",absent,Preserve in structured vehicle model before import
+5446,Agusta-Clerva Plutocrat (S),186,Economy,0.2 km/l,absent,Preserve in structured vehicle model before import
+5446,Agusta-Clerva Plutocrat (S),186,S/B,-,absent,Preserve in structured vehicle model before import
+5446,Agusta-Clerva Plutocrat (S),186,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5446,Agusta-Clerva Plutocrat (S),186,Chassis,Util. Heli.,absent,Preserve in structured vehicle model before import
+5447,Doc Wagon SRT,186,Entry,2d + 1s,absent,Preserve in structured vehicle model before import
+5447,Doc Wagon SRT,186,Fuel,"Jet (1,250 l)",absent,Preserve in structured vehicle model before import
+5447,Doc Wagon SRT,186,Economy,0.2 km/l,absent,Preserve in structured vehicle model before import
+5447,Doc Wagon SRT,186,S/B,-,absent,Preserve in structured vehicle model before import
+5447,Doc Wagon SRT,186,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5447,Doc Wagon SRT,186,Chassis,Util. Heli.,absent,Preserve in structured vehicle model before import
+5455,Hughes WK-2,186,Entry,2d + 1s,absent,Preserve in structured vehicle model before import
+5455,Hughes WK-2,186,Fuel,"Jet (1,250 l)",absent,Preserve in structured vehicle model before import
+5455,Hughes WK-2,186,Economy,0.2 km/l,absent,Preserve in structured vehicle model before import
+5455,Hughes WK-2,186,S/B,-,absent,Preserve in structured vehicle model before import
+5455,Hughes WK-2,186,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5455,Hughes WK-2,186,Chassis,Util. Heli.,absent,Preserve in structured vehicle model before import
+5456,Doc Wagon Hughes WK-2,186,Entry,2d + 1s,absent,Preserve in structured vehicle model before import
+5456,Doc Wagon Hughes WK-2,186,Fuel,"Jet (1,250 l)",absent,Preserve in structured vehicle model before import
+5456,Doc Wagon Hughes WK-2,186,Economy,0.2 km/l,absent,Preserve in structured vehicle model before import
+5456,Doc Wagon Hughes WK-2,186,S/B,-,absent,Preserve in structured vehicle model before import
+5456,Doc Wagon Hughes WK-2,186,L/T,VTOL,absent,Preserve in structured vehicle model before import
+5456,Doc Wagon Hughes WK-2,186,Chassis,Util. Heli.,absent,Preserve in structured vehicle model before import

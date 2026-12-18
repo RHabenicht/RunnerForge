@@ -1,0 +1,1077 @@
+{
+  "books": [
+    {
+      "name": "Rigger 3 Revised",
+      "code": "r3r",
+      "allowed": true
+    }
+  ],
+  "entries": [
+    {
+      "id": 100016,
+      "name": "Piranha rocket — Armor-Piercing",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Piranha rocket",
+      "fields": {
+        "$Cost": "3000",
+        "Availability": "12/21 days",
+        "Street Index": "2.5",
+        "Legal": "1-K",
+        "Damage": "16D",
+        "Weight": "4",
+        "Book.Page": "r3r.90",
+        "Notes": "Blast -8/m; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100017,
+      "name": "Piranha rocket — High Explosive",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Piranha rocket",
+      "fields": {
+        "$Cost": "2500",
+        "Availability": "12/21 days",
+        "Street Index": "2.5",
+        "Legal": "1-K",
+        "Damage": "12D",
+        "Weight": "2.5",
+        "Book.Page": "r3r.90",
+        "Notes": "Blast -1/m; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100018,
+      "name": "Piranha rocket — Ink-Dispensing",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Piranha rocket",
+      "fields": {
+        "$Cost": "4000",
+        "Availability": "12/21 days",
+        "Street Index": "2.5",
+        "Legal": "1-K",
+        "Damage": "Special",
+        "Weight": "2.5",
+        "Book.Page": "r3r.90",
+        "Notes": "Blast 25m; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100019,
+      "name": "Piranha missile — Armor-Piercing",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Piranha missile",
+      "fields": {
+        "$Cost": "7500",
+        "Availability": "16/21 days",
+        "Street Index": "3.5",
+        "Legal": "1-K",
+        "Damage": "16D",
+        "Weight": "4.25",
+        "Book.Page": "r3r.90",
+        "Notes": "Intelligence 4; Blast -8/m; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100020,
+      "name": "Piranha missile — High Explosive",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Piranha missile",
+      "fields": {
+        "$Cost": "5000",
+        "Availability": "16/21 days",
+        "Street Index": "3.5",
+        "Legal": "1-K",
+        "Damage": "12D",
+        "Weight": "2.75",
+        "Book.Page": "r3r.90",
+        "Notes": "Intelligence 4; Blast -1/m; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100021,
+      "name": "Piranha missile — Ink-Dispensing",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Piranha missile",
+      "fields": {
+        "$Cost": "4000",
+        "Availability": "16/21 days",
+        "Street Index": "3.5",
+        "Legal": "1-K",
+        "Damage": "Special",
+        "Weight": "2.75",
+        "Book.Page": "r3r.90",
+        "Notes": "Intelligence 4; Blast 25m; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100022,
+      "name": "Ammunition per 10 — Normal Harpoon",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Ammunition per 10",
+      "fields": {
+        "$Cost": "250",
+        "Availability": "1/6 hrs",
+        "Street Index": "1",
+        "Legal": "As weapon",
+        "Damage": "12D",
+        "Weight": "20",
+        "Book.Page": "r3r.90",
+        "Notes": "Harpoon Gun ammunition; per ten; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100023,
+      "name": "Ammunition per 10 — Explosive Head Harpoon",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Ammunition per 10",
+      "fields": {
+        "$Cost": "2000",
+        "Availability": "3/12 hrs",
+        "Street Index": "2",
+        "Legal": "As weapon",
+        "Damage": "16D",
+        "Weight": "20",
+        "Book.Page": "r3r.90",
+        "Notes": "Harpoon Gun ammunition; per ten; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100024,
+      "name": "Ammunition per 10 — Light Naval Shells",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Ammunition per 10",
+      "fields": {
+        "$Cost": "800",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "As weapon",
+        "Damage": "As weapon",
+        "Weight": "250",
+        "Book.Page": "r3r.90",
+        "Notes": "Light Naval Gun ammunition; per ten; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100025,
+      "name": "Ammunition per 10 — Medium Naval Shells",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Ammunition per 10",
+      "fields": {
+        "$Cost": "1500",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "As weapon",
+        "Damage": "As weapon",
+        "Weight": "750",
+        "Book.Page": "r3r.90",
+        "Notes": "Medium Naval Gun ammunition; per ten; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100026,
+      "name": "Ammunition per 10 — Xicohtencatl Light Railgun",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Ammunition per 10",
+      "fields": {
+        "$Cost": "150",
+        "Availability": "10/7 days",
+        "Street Index": "-",
+        "Legal": "As weapon",
+        "Damage": "As weapon",
+        "Weight": "20",
+        "Book.Page": "r3r.90",
+        "Notes": "Railgun ammunition; per ten; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100027,
+      "name": "Ammunition per 10 — Relámpago Medium Railgun",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Ammunition per 10",
+      "fields": {
+        "$Cost": "800",
+        "Availability": "12/14 days",
+        "Street Index": "-",
+        "Legal": "As weapon",
+        "Damage": "As weapon",
+        "Weight": "100",
+        "Book.Page": "r3r.90",
+        "Notes": "Railgun ammunition; per ten; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100028,
+      "name": "Ammunition per 10 — Vaporizer Heavy Railgun",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Ammunition per 10",
+      "fields": {
+        "$Cost": "2500",
+        "Availability": "14/21 days",
+        "Street Index": "-",
+        "Legal": "As weapon",
+        "Damage": "As weapon",
+        "Weight": "300",
+        "Book.Page": "r3r.90",
+        "Notes": "Railgun ammunition; per ten; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100029,
+      "name": "Guided missile — Saab-Saaker AIM-11R AAM",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Guided missile",
+      "fields": {
+        "$Cost": "25000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "14D",
+        "Weight": "90",
+        "Book.Page": "r3r.92",
+        "Notes": "Intelligence 6; Blast -2/m; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100030,
+      "name": "Guided missile — UIM-199 Kingfisher",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Guided missile",
+      "fields": {
+        "$Cost": "15000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "14D",
+        "Weight": "25",
+        "Book.Page": "r3r.92",
+        "Notes": "Intelligence 4; Blast -2/m; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100031,
+      "name": "Guided missile — M-GM Outlaw Block I",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Guided missile",
+      "fields": {
+        "$Cost": "15000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "14D",
+        "Weight": "200",
+        "Book.Page": "r3r.92",
+        "Notes": "Intelligence 5; Blast per source text; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100032,
+      "name": "Guided missile — M-GM Outlaw Block II",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Guided missile",
+      "fields": {
+        "$Cost": "25000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "14D",
+        "Weight": "200",
+        "Book.Page": "r3r.92",
+        "Notes": "Intelligence 5; Blast per source text; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100033,
+      "name": "Guided missile — M-GM Outlaw Block III",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Guided missile",
+      "fields": {
+        "$Cost": "35000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "20D (AV)",
+        "Weight": "200",
+        "Book.Page": "r3r.92",
+        "Notes": "Intelligence 6; Blast -8/m; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100034,
+      "name": "Guided missile — Loral-Vought Silencer AARM",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Guided missile",
+      "fields": {
+        "$Cost": "25000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "16D",
+        "Weight": "250",
+        "Book.Page": "r3r.92",
+        "Notes": "Intelligence 5; Blast -1/m; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100035,
+      "name": "Rocket — Textron RASCAM",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Rocket",
+      "fields": {
+        "$Cost": "100000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "-",
+        "Weight": "160",
+        "Book.Page": "r3r.92",
+        "Notes": "Eight mines; blast and deployment per text; Scatter 2D6; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100036,
+      "name": "Naval missile/torpedo — ASROC",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Naval missile/torpedo",
+      "fields": {
+        "$Cost": "450000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "14DN",
+        "Weight": "2250",
+        "Book.Page": "r3r.94",
+        "Notes": "Handling 4; speed 750/115; range 16 km/15 km; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100037,
+      "name": "Naval missile/torpedo — Javelot",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Naval missile/torpedo",
+      "fields": {
+        "$Cost": "425000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "8MN",
+        "Weight": "495",
+        "Book.Page": "r3r.94",
+        "Notes": "Handling 3; speed 1100; range 120 km; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100038,
+      "name": "Naval missile/torpedo — MADCAP Torpedo",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Naval missile/torpedo",
+      "fields": {
+        "$Cost": "350000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "14DN",
+        "Weight": "750",
+        "Book.Page": "r3r.94",
+        "Notes": "Handling 4; speed 115; range 15 km; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100039,
+      "name": "Naval missile/torpedo — Sea Saber",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Naval missile/torpedo",
+      "fields": {
+        "$Cost": "750000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "24DN",
+        "Weight": "900",
+        "Book.Page": "r3r.94",
+        "Notes": "Handling 3; speed 1000; range 250 km; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100040,
+      "name": "Naval missile/torpedo — Sirocco",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Naval missile/torpedo",
+      "fields": {
+        "$Cost": "600000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "20SN",
+        "Weight": "750",
+        "Book.Page": "r3r.94",
+        "Notes": "Handling 4; speed 800; range 350 km; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100041,
+      "name": "Naval missile/torpedo — Torpedo Decoy",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Naval missile/torpedo",
+      "fields": {
+        "$Cost": "150000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "None",
+        "Weight": "950",
+        "Book.Page": "r3r.94",
+        "Notes": "Handling 4; speed 150; range 15 km; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 100042,
+      "name": "Naval missile/torpedo — Torpedo Probe",
+      "kind": "gear",
+      "group": "Munitions",
+      "category": "Vehicle Gear / Munitions / Naval missile/torpedo",
+      "fields": {
+        "$Cost": "150000",
+        "Availability": "-",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Damage": "None",
+        "Weight": "950",
+        "Book.Page": "r3r.94",
+        "Notes": "Handling 4; speed 150; range 15 km; distinct ammunition and launcher rules apply"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_missing_munitions_2026-12-07.csv"
+    },
+    {
+      "id": 5589,
+      "name": "AN/EDQ-12 ANDREWS",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "50",
+        "Mode": "SA/BF",
+        "Damage": "9LN",
+        "Weight": "1200",
+        "Availability": "-",
+        "$Cost": "600000",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "ANDREWS"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5590,
+      "name": "Ares Firelance Vehicle Laser",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "40",
+        "Mode": "SA",
+        "Damage": "15S",
+        "Weight": "48",
+        "Availability": "-",
+        "$Cost": "300000",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Firelance Laser"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5601,
+      "name": "Harpoon Gun",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "1",
+        "Mode": "SS",
+        "Damage": "As harpoon",
+        "Weight": "20",
+        "Availability": "3/24hrs",
+        "$Cost": "6500",
+        "Street Index": "2",
+        "Legal": "2P-D",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Harpoon Gun"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5603,
+      "name": "Light Naval Gun",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "500",
+        "Mode": "SA",
+        "Damage": "8LN",
+        "Weight": "250",
+        "Availability": "-",
+        "$Cost": "225000",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Light Naval Gun"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5604,
+      "name": "Medium Naval Gun",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "500",
+        "Mode": "SS",
+        "Damage": "11MN",
+        "Weight": "600",
+        "Availability": "-",
+        "$Cost": "475000",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Medium Naval Gun"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5605,
+      "name": "Piranha Launcher",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "NA",
+        "Mode": "SS",
+        "Damage": "As rocket/missile",
+        "Weight": "120",
+        "Availability": "16/21days",
+        "$Cost": "15000",
+        "Street Index": "3",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Piranha Launcher"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5597,
+      "name": "Aztech Relampago Med. Railgun",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "Belt",
+        "Mode": "SS",
+        "Damage": "8MN",
+        "Weight": "770",
+        "Availability": "-",
+        "$Cost": "620000",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Relámpago"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5591,
+      "name": "Ares Vaporizer Heavy Railgun",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "Belt",
+        "Mode": "SS",
+        "Damage": "15MN",
+        "Weight": "1540",
+        "Availability": "-",
+        "$Cost": "1000000",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Vaporizer"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5592,
+      "name": "Ares Vengeance Minigun",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "Belt",
+        "Mode": "FA",
+        "Damage": "9S",
+        "Weight": "30",
+        "Availability": "18/28days",
+        "$Cost": "50000",
+        "Street Index": "3.5",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Vengeance MMG"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5593,
+      "name": "Ares Vanquisher Minigun",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "Belt",
+        "Mode": "FA",
+        "Damage": "10S",
+        "Weight": "45",
+        "Availability": "18/28days",
+        "$Cost": "75000",
+        "Street Index": "3.5",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Vanquisher HMG"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5594,
+      "name": "Ares Vigilant Autocannon",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "Belt",
+        "Mode": "SS/FA",
+        "Damage": "18D",
+        "Weight": "90",
+        "Availability": "20/45days",
+        "$Cost": "90000",
+        "Street Index": "5",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Vigilant Cannon"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5595,
+      "name": "Ares Victory Autocannon",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "Belt",
+        "Mode": "SS/FA",
+        "Damage": "20D",
+        "Weight": "105",
+        "Availability": "20/45days",
+        "$Cost": "125000",
+        "Street Index": "5",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Victory Cannon"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5596,
+      "name": "Aztech Xicohtencatl L. Railgun",
+      "kind": "gear",
+      "group": "Vehicle Weapon",
+      "category": "Vehicle Gear / Vehicle weapons / Standard Weapons",
+      "fields": {
+        "Ammo": "Belt",
+        "Mode": "SS",
+        "Damage": "6LN",
+        "Weight": "135",
+        "Availability": "-",
+        "$Cost": "135000",
+        "Street Index": "-",
+        "Legal": "1-K",
+        "Book.Page": "r3r.90",
+        "Published Table Name": "Xicohtencatl"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_vehicle_weapon_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5913,
+      "name": "Morphing License Plate",
+      "kind": "gear",
+      "group": "Vehicle Accessory",
+      "category": "Vehicle Gear / Accessories / Other",
+      "fields": {
+        "Weight": "1",
+        "Availability": "8/14 days",
+        "$Cost": "5000",
+        "Street Index": "2",
+        "Legal": "4-U",
+        "Book.Page": "r3r.101",
+        "Notes": "Archive r3.100 points to old pagination; Revised table is p. 101."
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_other_toys_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 100043,
+      "name": "Oil-Slick Sprayer",
+      "kind": "gear",
+      "group": "Vehicle Accessory",
+      "category": "Vehicle Gear / Accessories / Other",
+      "fields": {
+        "Weight": "5",
+        "Availability": "5/14 days",
+        "$Cost": "600",
+        "Street Index": "2",
+        "Legal": "6-U",
+        "Book.Page": "r3r.101",
+        "Notes": "Missing from active and quarantine."
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_other_toys_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 100044,
+      "name": "Oil tank refills",
+      "kind": "gear",
+      "group": "Vehicle Accessory",
+      "category": "Vehicle Gear / Accessories / Other",
+      "fields": {
+        "Weight": "2",
+        "Availability": "5/14 days",
+        "$Cost": "50",
+        "Street Index": "2",
+        "Legal": "8-U",
+        "Book.Page": "r3r.101",
+        "Notes": "Missing from active and quarantine; refill for sprayer."
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_other_toys_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5686,
+      "name": "Smoke Projector, small (6 canisters)",
+      "kind": "gear",
+      "group": "Vehicle Accessory",
+      "category": "Vehicle Gear / Accessories / Other",
+      "fields": {
+        "Weight": "2.5",
+        "Availability": "5/14 days",
+        "$Cost": "700",
+        "Street Index": "1",
+        "Legal": "5-I",
+        "Book.Page": "r3r.101",
+        "Notes": "Archived; Legality absent from archived fields."
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_other_toys_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5687,
+      "name": "Smoke Projector, large (12 canisters)",
+      "kind": "gear",
+      "group": "Vehicle Accessory",
+      "category": "Vehicle Gear / Accessories / Other",
+      "fields": {
+        "Weight": "5",
+        "Availability": "6/21 days",
+        "$Cost": "1000",
+        "Street Index": "1",
+        "Legal": "4-I",
+        "Book.Page": "r3r.101",
+        "Notes": "Archived; Legality absent from archived fields."
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_other_toys_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5688,
+      "name": "Infrared smoke, small derived",
+      "kind": "gear",
+      "group": "Vehicle Accessory",
+      "category": "Vehicle Gear / Accessories / Other",
+      "fields": {
+        "Weight": "2.5",
+        "Availability": "6/21 days",
+        "$Cost": "840",
+        "Street Index": "2",
+        "Legal": "5-I",
+        "Book.Page": "r3r.101",
+        "Notes": "Archive misspells infrared and stores Weight 5 instead of the small projector’s 2.5."
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_other_toys_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5689,
+      "name": "Infrared smoke, large derived",
+      "kind": "gear",
+      "group": "Vehicle Accessory",
+      "category": "Vehicle Gear / Accessories / Other",
+      "fields": {
+        "Weight": "5",
+        "Availability": "7/28 days",
+        "$Cost": "1200",
+        "Street Index": "2",
+        "Legal": "5-I",
+        "Book.Page": "r3r.101",
+        "Notes": "Archive misspells infrared; fixed variant derives from modifier."
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_other_toys_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 100045,
+      "name": "Spike Strip",
+      "kind": "gear",
+      "group": "Vehicle Accessory",
+      "category": "Vehicle Gear / Accessories / Other",
+      "fields": {
+        "Weight": "5",
+        "Availability": "8/7 days",
+        "$Cost": "500",
+        "Street Index": "2",
+        "Legal": "4-U",
+        "Book.Page": "r3r.101",
+        "Notes": "Missing from active and quarantine."
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_other_toys_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 100046,
+      "name": "Vehicle Termination Chip",
+      "kind": "gear",
+      "group": "Vehicle Accessory",
+      "category": "Vehicle Gear / Accessories / Other",
+      "fields": {
+        "Weight": "—",
+        "Availability": "5/7 days",
+        "$Cost": "500",
+        "Street Index": "2",
+        "Legal": "8P-S",
+        "Book.Page": "r3r.101",
+        "Notes": "Missing from active and quarantine."
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_other_toys_field_audit_2026-12-07.csv"
+    },
+    {
+      "id": 5683,
+      "name": "Zapper Strip",
+      "kind": "gear",
+      "group": "Vehicle Accessory",
+      "category": "Vehicle Gear / Accessories / Other",
+      "fields": {
+        "Weight": "3",
+        "Availability": "10/28 days",
+        "$Cost": "5000",
+        "Street Index": "3",
+        "Legal": "5-V",
+        "Book.Page": "r3r.101",
+        "Notes": "Archived; Legality absent from archived fields."
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "SR3_R3R_other_toys_field_audit_2026-12-07.csv"
+    }
+  ]
+}

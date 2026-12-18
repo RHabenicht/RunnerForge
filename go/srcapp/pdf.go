@@ -101,7 +101,7 @@ func (ch *Character) ExportPDF(w io.Writer) error {
 	line(fmt.Sprintf("Spell Points: %d / %d; Power Points: %.2f / %d", magic.SpellSpent, magic.SpellBudget, magic.PowerSpent, ch.Magic()))
 	section("Skills")
 	for _, skill := range ch.SortedSkills() {
-		s := fmt.Sprintf("%s  •  %s  •  Rating %d", skill.Name, skill.Class(), skill.Rating)
+		s := fmt.Sprintf("%s  •  %s  •  Rating %d  •  Linked: %s", skill.Name, skill.Class(), skill.Rating, ch.SkillLinkDisplay(skill))
 		if spec := skill.SpecializationText(); spec != "" {
 			s += "  •  " + spec
 		}

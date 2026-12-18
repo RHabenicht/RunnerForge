@@ -36,6 +36,15 @@ var skillCodes map[string]string
 func skillCatalogCode(name string) string {
 	skillCodesOnce.Do(func() {
 		skillCodes = map[string]string{}
+		// Legacy saved characters may still carry the old importer labels.
+		skillCodes["pole arms:staffs"] = "STR"
+		skillCodes["unarmed combat-sr3"] = "STR"
+		skillCodes["ac:mythos:folklore"] = "KNO"
+		skillCodes["artisan"] = "INT"
+		skillCodes["performance"] = "CHA"
+		skillCodes["forgery"] = "INT"
+		skillCodes["ma:juijitsu"] = "STR"
+		skillCodes["ma:kick boxing"] = "STR"
 		cat, err := LoadCatalogue()
 		if err != nil {
 			return
@@ -57,6 +66,11 @@ func (s Rated) Class() string {
 		return "Language"
 	case category == "kno" || strings.Contains(category, "knowledge"):
 		return "Knowledge"
+	case category == "active" || category == "act":
+		return "Active"
+	}
+	if _, area := AreaKnowledgePlace(s.Name); area {
+		return "Knowledge"
 	}
 	switch skillCatalogCode(s.Name) {
 	case "KNO":
@@ -74,6 +88,24 @@ func (s Rated) Link() string {
 		return s.LinkedAttribute
 	}
 	return map[string]string{"BOD": "Body", "QCK": "Quickness", "STR": "Strength", "CHA": "Charisma", "INT": "Intelligence", "WIL": "Willpower", "REA": "Reaction"}[skillCatalogCode(s.Name)]
+}
+
+// SkillLinkDisplay resolves catalog defaults as well as custom skill links.
+// Unknown custom skills visibly need a linked attribute before use.
+func (ch *Character) SkillLinkDisplay(skill Rated) string {
+	link := skill.Link()
+	if link == "" {
+		return "Set linked attribute"
+	}
+	rating := ch.skillAttribute(link)
+	if link == "Reaction" {
+		if ch.Shapeshifter != nil {
+			rating = ch.FormReaction("Human") // shapeshifter skills use human form
+		} else {
+			rating = ch.Reaction()
+		}
+	}
+	return fmt.Sprintf("%s %d", link, rating)
 }
 
 type SkillAllocation struct {

@@ -12,6 +12,13 @@ REMOVED = {'sr1','sr2','tss','cb1','cb2','cb3','cb4','cp','pw','n/sl','nagee','n
 # Original r3 records require individual verification against Revised. The
 # verified subset below receives a separate r3r citation; r3 stays excluded.
 APPROVED = {'sr3', 'src', 'cc', 'mits', 'mm', 'mat', 'sota', 'sta2', 'twl', 'yotc', 'r3r'}
+# Keep legacy house skills and duplicate spellings available to saved
+# characters without offering them as printed default skill choices.
+CUSTOM_ONLY_SKILLS = {
+    'AC:Mythos:Folklore', 'Artisan', 'Performance', 'Forgery',
+    'MA:Juijitsu', 'MA:Kick Boxing',
+}
+TYPED_SKILL_GROUPS = {'Area Knowledge(AK)Knowledge skills'}
 FILES = {'gear':'GEAR.DAT','cyberware':'cyber.dat','bioware':'bioware.dat','adept_powers':'adept.dat','spells':'SPELLS.DAT','vehicles':'vehicles.dat','cyberdecks':'DECK.dat','edges_flaws':'EDGE.DAT','magic_gear':'MAGEGEAR.DAT','contacts':'contacts.dat','skills':'SKILLS.DAT','totems':'TOTEMS.DAT'}
 TYPE_LINE=re.compile(r'^0-(\d+)\|')
 ITEM_LINE=re.compile(r'^(\d+)-\*\s*(.*?)\s+(\d+)$')
@@ -78,6 +85,18 @@ def verify_revised_vehicles(books, records):
 
 def verify_core_name_corrections(records):
     for record in records:
+        skill_names = {
+            8249: ('Pole Arms:Staffs', 'Pole Arms/Staffs', 'sr3.86'),
+            8256: ('Unarmed Combat-SR3', 'Unarmed Combat', 'sr3.86'),
+        }
+        if record['id'] in skill_names:
+            old, printed, reference = skill_names[record['id']]
+            if (record['kind'] != 'skills' or record['name'] not in (old, printed)
+                    or 'sr3' not in record['sources']
+                    or record['fields'].get('page_reference') != reference):
+                raise ValueError(f'SR3 skill ID {record["id"]} changed before name correction')
+            record['name'] = printed
+            continue
         if record['id'] != 2490:
             continue
         if (record['kind'] != 'gear' or record['name'] not in
@@ -186,7 +205,10 @@ def write_catalog(books, records, warnings, outpath, quarantine_path):
         # Inspect complete fields, including descriptions and specializations.
         citations = refs(record['fields'].values(), allowed)
         record['sources'] = sorted(set(record['sources']) | set(citations))
-        if valid(record, allowed):
+        if record['kind'] == 'skills' and (record.get('name') in CUSTOM_ONLY_SKILLS
+                                          or record.get('group') in TYPED_SKILL_GROUPS):
+            quarantine.append(record)
+        elif valid(record, allowed):
             retained.append(record)
         else:
             quarantine.append(record)

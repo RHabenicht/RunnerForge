@@ -1,0 +1,19 @@
+archive_id,archive_name,printed_page,printed_feature_summary,archived_notes,comparison_note,scope
+5427,Aztechnology Aguilar-EX,183,fixed hardpoint; 5 missile mounts; ECM 6; ECCM 7; 2 medium launch controls,"External Fixed Hardpoint, 5 External Missle Mounts, ECM 6, ECCM 7, 2 Medium Launch Control Systems",archive misspells Missile,Quarantined; structured factory options pending
+5433,Northrup Wasp PRC-42B,184,micro-turret; ECCM 1,"ECCM 1,Micro-Turret (weapon n/i)",archive adds weapon not included,Quarantined; structured factory options pending
+5434,Northrup Wasp PRC-42F,184,micro-turret; ECCM 1,"ECCM 1,Micro-Turret (weapon n/i)",archive adds weapon not included,Quarantined; structured factory options pending
+5435,Northrup YellowJacket PRC44B,184,micro-turret; ECCM 1,"ECCM 1,Micro-Turret (weapon n/i)",archive adds weapon not included,Quarantined; structured factory options pending
+5436,Northrup YellowJacket PRC44F,184,mini-turret; ECCM 1,"ECCM 1,Mini-Turret (weapon n/i)",archive adds weapon not included,Quarantined; structured factory options pending
+5437,Ares Dragon,184,,,no printed Other Features list,Quarantined; structured factory options pending
+5438,Hughes Airstar,184,concealed armor; partial high living amenities,"Concealed Armor, Partial High Living Amenities",match,Quarantined; structured factory options pending
+5439,Ares TR-55 Class C,185,3 folding bench seats (C only),"3 Folding Seats,VTOL",archive omits Bench from seat label; VTOL is table L/T,Quarantined; structured factory options pending
+5440,Ares TR-55 Class E,185,model variant C/E/T,VTOL,"archive notes only say VTOL, already in printed L/T",Quarantined; structured factory options pending
+5441,Ares TR-55 Class T,185,model variant C/E/T,VTOL,"archive notes only say VTOL, already in printed L/T",Quarantined; structured factory options pending
+5442,Doc Wagon CRT Air Unit,185,anti-theft 6; 2 hardpoints; Medical Clinic 4,"VTOL, Anti-Theft System (Rating 6), 2 External Hardpoints, Medical Clinic(2 patients Rating 4)",archive says 2 patients; description says 4 patients,Quarantined; structured factory options pending
+5443,Doc Wagon Osprey II,185,anti-theft 6; 2 hardpoints; Medical Clinic 4,"VTOL, Anti-Theft System (Rating 6), 2 External Hardpoints, Medical Clinic(2 patients Rating 4)",archive adds 2 patients from description,Quarantined; structured factory options pending
+5444,Fed-Boeing Commuter,185,,,no printed Other Features list,Quarantined; structured factory options pending
+5445,Agusta-Clerva Plutocrat,186,2 folding buckets; reinforced bench; partial high amenities; satellite port,"2 Folding Bucket Seats, Reinforced Bench Seats, Partial High Living Amenities, Electronics Port w/Satelite uplink",archive misspells Satellite,Quarantined; structured factory options pending
+5446,Agusta-Clerva Plutocrat (S),186,"same as standard, plus small turret","2 Folding Bucket Seats, Reinforced Bench Seats, Partial High Living Amenities, Electronics Port w/Satelite uplink, Small Turret",archive misspells Satellite,Quarantined; structured factory options pending
+5447,Doc Wagon SRT,186,anti-theft 6; Medical Clinic 4,"Anti-Theft System (Rating 6),Medical Treatment Gear (1 patient), Carries 1 patient 1 medtech and a pilot","archive says Medical Treatment Gear, not Medical Clinic",Quarantined; structured factory options pending
+5455,Hughes WK-2,186,,,no printed Other Features list,Quarantined; structured factory options pending
+5456,Doc Wagon Hughes WK-2,186,anti-theft 6; 2 hardpoints; Medical Clinic 4,"Anti-Theft System (Rating 6), 2 External Hardpoints, Medical Treatment Gear (2 patients)","archive says Medical Treatment Gear, not Medical Clinic",Quarantined; structured factory options pending

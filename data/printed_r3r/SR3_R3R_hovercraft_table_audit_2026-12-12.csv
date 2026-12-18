@@ -1,0 +1,73 @@
+archive_id,archive_name,printed_page,field,printed_value,archive_value,comparison,scope
+5404,GMC-Nissan Hovertruck,182,Handling,5,5,match,Quarantined hovercraft; no active model import
+5404,GMC-Nissan Hovertruck,182,Speed/Accel,120/5,120/5,match,Quarantined hovercraft; no active model import
+5404,GMC-Nissan Hovertruck,182,Body/Armor,5/0,5/0,match,Quarantined hovercraft; no active model import
+5404,GMC-Nissan Hovertruck,182,Sig/Autonav,2/1,2/1,match,Quarantined hovercraft; no active model import
+5404,GMC-Nissan Hovertruck,182,Pilot/Sensor,-/0,-/0,match,Quarantined hovercraft; no active model import
+5404,GMC-Nissan Hovertruck,182,Cargo/Load,94/1850,94/1850,match,Quarantined hovercraft; no active model import
+5404,GMC-Nissan Hovertruck,182,Seating,2+1b,2+1b,match,Quarantined hovercraft; no active model import
+5404,GMC-Nissan Hovertruck,182,Availability,10/10 days,10/10 days,match,Quarantined hovercraft; no active model import
+5404,GMC-Nissan Hovertruck,182,Street Index,1,1,match,Quarantined hovercraft; no active model import
+5408,Silkorsky-Bell Red Ranger,182,Handling,3,3,match,Quarantined hovercraft; no active model import
+5408,Silkorsky-Bell Red Ranger,182,Speed/Accel,270/16,270/16,match,Quarantined hovercraft; no active model import
+5408,Silkorsky-Bell Red Ranger,182,Body/Armor,3/2,3/2,match,Quarantined hovercraft; no active model import
+5408,Silkorsky-Bell Red Ranger,182,Sig/Autonav,2/3,2/3,match,Quarantined hovercraft; no active model import
+5408,Silkorsky-Bell Red Ranger,182,Pilot/Sensor,-/1,-/1,match,Quarantined hovercraft; no active model import
+5408,Silkorsky-Bell Red Ranger,182,Cargo/Load,10/98,10/98,match,Quarantined hovercraft; no active model import
+5408,Silkorsky-Bell Red Ranger,182,Seating,2,2,match,Quarantined hovercraft; no active model import
+5408,Silkorsky-Bell Red Ranger,182,Availability,17/17 days,17/17 days,match,Quarantined hovercraft; no active model import
+5408,Silkorsky-Bell Red Ranger,182,Street Index,1,1.00,match,Quarantined hovercraft; no active model import
+5409,Chrysler-Nissan G12A(cargo),182,Handling,4,4,match,Quarantined hovercraft; no active model import
+5409,Chrysler-Nissan G12A(cargo),182,Speed/Accel,120/5,120/5,match,Quarantined hovercraft; no active model import
+5409,Chrysler-Nissan G12A(cargo),182,Body/Armor,4/0,4/0,match,Quarantined hovercraft; no active model import
+5409,Chrysler-Nissan G12A(cargo),182,Sig/Autonav,2/2,2/2,match,Quarantined hovercraft; no active model import
+5409,Chrysler-Nissan G12A(cargo),182,Pilot/Sensor,-/0,-/0,match,Quarantined hovercraft; no active model import
+5409,Chrysler-Nissan G12A(cargo),182,Cargo/Load,66/1000,66/1000,match,Quarantined hovercraft; no active model import
+5409,Chrysler-Nissan G12A(cargo),182,Seating,2,2,match,Quarantined hovercraft; no active model import
+5409,Chrysler-Nissan G12A(cargo),182,Availability,4/96 hours,4/96 hrs,match,Quarantined hovercraft; no active model import
+5409,Chrysler-Nissan G12A(cargo),182,Street Index,1,1.00,match,Quarantined hovercraft; no active model import
+5411,GMC Beachcraft Patroller,182,Handling,4,4,match,Quarantined hovercraft; no active model import
+5411,GMC Beachcraft Patroller,182,Speed/Accel,165/9,165/9,match,Quarantined hovercraft; no active model import
+5411,GMC Beachcraft Patroller,182,Body/Armor,4/6,4/6,match,Quarantined hovercraft; no active model import
+5411,GMC Beachcraft Patroller,182,Sig/Autonav,1/2,1/2,match,Quarantined hovercraft; no active model import
+5411,GMC Beachcraft Patroller,182,Pilot/Sensor,-/0,-/0,match,Quarantined hovercraft; no active model import
+5411,GMC Beachcraft Patroller,182,Cargo/Load,65/510,65/510,match,Quarantined hovercraft; no active model import
+5411,GMC Beachcraft Patroller,182,Seating,2,2,match,Quarantined hovercraft; no active model import
+5411,GMC Beachcraft Patroller,182,Availability,15/15 days,15/15 days,match,Quarantined hovercraft; no active model import
+5411,GMC Beachcraft Patroller,182,Street Index,2,2.00,match,Quarantined hovercraft; no active model import
+5412,GMC Beachcraft Vacationer,183,Handling,4,4,match,Quarantined hovercraft; no active model import
+5412,GMC Beachcraft Vacationer,183,Speed/Accel,105/7,105/7,match,Quarantined hovercraft; no active model import
+5412,GMC Beachcraft Vacationer,183,Body/Armor,4/0,4/0,match,Quarantined hovercraft; no active model import
+5412,GMC Beachcraft Vacationer,183,Sig/Autonav,2/3,2/3,match,Quarantined hovercraft; no active model import
+5412,GMC Beachcraft Vacationer,183,Pilot/Sensor,-/0,-/0,match,Quarantined hovercraft; no active model import
+5412,GMC Beachcraft Vacationer,183,Cargo/Load,180 [174 PS]/1250 [600 PS],180[174 PS]/1250[600 PS],match,Quarantined hovercraft; no active model import
+5412,GMC Beachcraft Vacationer,183,Seating,2+2b,2+2b,match,Quarantined hovercraft; no active model import
+5412,GMC Beachcraft Vacationer,183,Availability,15/15 days,15/15 days,match,Quarantined hovercraft; no active model import
+5412,GMC Beachcraft Vacationer,183,Street Index,1,1.00,match,Quarantined hovercraft; no active model import
+5413,Lone Star SWAT Hovertruck,183,Handling,4,4,match,Quarantined hovercraft; no active model import
+5413,Lone Star SWAT Hovertruck,183,Speed/Accel,120/8,120/8,match,Quarantined hovercraft; no active model import
+5413,Lone Star SWAT Hovertruck,183,Body/Armor,4/6,4/6,match,Quarantined hovercraft; no active model import
+5413,Lone Star SWAT Hovertruck,183,Sig/Autonav,2/3,2/3,match,Quarantined hovercraft; no active model import
+5413,Lone Star SWAT Hovertruck,183,Pilot/Sensor,-/0,-/0,match,Quarantined hovercraft; no active model import
+5413,Lone Star SWAT Hovertruck,183,Cargo/Load,28/870,28/870,match,Quarantined hovercraft; no active model import
+5413,Lone Star SWAT Hovertruck,183,Seating,2+5b,2+5b,match,Quarantined hovercraft; no active model import
+5413,Lone Star SWAT Hovertruck,183,Availability,17/17 days,17/17 days,match,Quarantined hovercraft; no active model import
+5413,Lone Star SWAT Hovertruck,183,Street Index,2,2.00,match,Quarantined hovercraft; no active model import
+5414,Mostrans KVP-14T(standard),183,Handling,4,4,match,Quarantined hovercraft; no active model import
+5414,Mostrans KVP-14T(standard),183,Speed/Accel,180/9,180/9,match,Quarantined hovercraft; no active model import
+5414,Mostrans KVP-14T(standard),183,Body/Armor,4/0,4/0,match,Quarantined hovercraft; no active model import
+5414,Mostrans KVP-14T(standard),183,Sig/Autonav,2/1,2/1,match,Quarantined hovercraft; no active model import
+5414,Mostrans KVP-14T(standard),183,Pilot/Sensor,-/0,-/0,match,Quarantined hovercraft; no active model import
+5414,Mostrans KVP-14T(standard),183,Cargo/Load,72/800,72/800,match,Quarantined hovercraft; no active model import
+5414,Mostrans KVP-14T(standard),183,Seating,2,2,match,Quarantined hovercraft; no active model import
+5414,Mostrans KVP-14T(standard),183,Availability,7/7 days,7/7 days,match,Quarantined hovercraft; no active model import
+5414,Mostrans KVP-14T(standard),183,Street Index,1,1.00,match,Quarantined hovercraft; no active model import
+5415,Mostrans KVP-14T(passenger),183,Handling,4,4,match,Quarantined hovercraft; no active model import
+5415,Mostrans KVP-14T(passenger),183,Speed/Accel,180/9,180/9,match,Quarantined hovercraft; no active model import
+5415,Mostrans KVP-14T(passenger),183,Body/Armor,4/0,4/0,match,Quarantined hovercraft; no active model import
+5415,Mostrans KVP-14T(passenger),183,Sig/Autonav,2/1,2/1,match,Quarantined hovercraft; no active model import
+5415,Mostrans KVP-14T(passenger),183,Pilot/Sensor,-/0,-/0,match,Quarantined hovercraft; no active model import
+5415,Mostrans KVP-14T(passenger),183,Cargo/Load,18/300,18/300,match,Quarantined hovercraft; no active model import
+5415,Mostrans KVP-14T(passenger),183,Seating,11b,11b,match,Quarantined hovercraft; no active model import
+5415,Mostrans KVP-14T(passenger),183,Availability,8/8 days,8/8 days,match,Quarantined hovercraft; no active model import
+5415,Mostrans KVP-14T(passenger),183,Street Index,1,1.00,match,Quarantined hovercraft; no active model import

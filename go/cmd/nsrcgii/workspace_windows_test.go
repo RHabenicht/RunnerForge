@@ -5,6 +5,7 @@ package main
 import (
 	"nsrcgii/srcapp"
 	"runtime"
+	"strings"
 	"syscall"
 	"testing"
 	"unsafe"
@@ -13,6 +14,7 @@ import (
 func TestNativeWorkspaceNavigationAndQuote(t *testing.T) {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
+	t.Setenv("APPDATA", t.TempDir())
 	inst, _, _ := procModule.Call(0)
 	class := ptr("RunnerForgeWorkspaceTest")
 	wc := wndclassex{WndProc: syscall.NewCallback(wndProc), Instance: inst, Background: 7, ClassName: class}
@@ -67,8 +69,44 @@ func TestNativeWorkspaceNavigationAndQuote(t *testing.T) {
 	}
 	set(app.controls[ID_NAME], "Navigation check")
 	send(hwnd, WM_COMMAND, ID_CATALOG_PAGE, 0)
-	if !isShown(ID_RESULTS) || isShown(ID_NAME) || isShown(ID_STRESS_RULES) || !isShown(ID_SUMMARY) || app.char.Name != "Navigation check" {
+	if !isShown(ID_RESULTS) || isShown(ID_NAME) || isShown(ID_STRESS_RULES) || !isShown(ID_SUMMARY) || !isShown(ID_ITEM_DETAILS) || app.char.Name != "Navigation check" {
 		t.Fatal("catalog navigation")
+	}
+	var detailsBounds rectangle
+	user32.NewProc("GetWindowRect").Call(app.controls[ID_ITEM_DETAILS], uintptr(unsafe.Pointer(&detailsBounds)))
+	if detailsBounds.Right-detailsBounds.Left < 250 || detailsBounds.Bottom-detailsBounds.Top < 120 {
+		t.Fatal("catalog details were not laid out after navigation", detailsBounds)
+	}
+	if isShown(ID_CATALOG_RATING) || get(app.controls[ID_ADD]) != "Select an item to add" {
+		t.Fatal("empty selection should explain the next action")
+	}
+	selectCatalogKind("skills")
+	set(app.controls[ID_SEARCHTEXT], "Sorcery")
+	send(hwnd, WM_COMMAND, uintptr(ID_KIND|CBN_SELCHANGE<<16), 0)
+	index := -1
+	for i, item := range app.matches {
+		if item.Name == "Sorcery" {
+			index = i
+			break
+		}
+	}
+	if index < 0 {
+		t.Fatal("live skill search did not find Sorcery")
+	}
+	send(app.controls[ID_RESULTS], 0x0186, uintptr(index), 0) // LB_SETCURSEL
+	send(hwnd, WM_COMMAND, uintptr(ID_RESULTS|1<<16), 0)
+	if !isShown(ID_CATALOG_RATING) || !strings.Contains(get(app.controls[ID_ITEM_DETAILS]), "Linked attribute: Willpower") {
+		t.Fatal("selected skill rating or linked attribute missing")
+	}
+	set(app.controls[ID_CATALOG_RATING], "4")
+	app.perform(ID_ADD)
+	if len(app.char.Skills) != 1 || app.char.Skills[0].Name != "Sorcery" || app.char.Skills[0].Rating != 4 {
+		t.Fatalf("selected skill rating was not applied: %+v", app.char.Skills)
+	}
+	app.char.Skills = nil
+	app.perform(ID_SEARCH)
+	if get(app.controls[ID_SEARCHTEXT]) != "" || catalogKind() != "all" || isShown(ID_CATALOG_RATING) {
+		t.Fatal("clear search did not reset catalog filters and selection")
 	}
 	// Exercise actual catalog controls with synthetic flagged items; no published
 	// gear entries are assumed or created by this UI regression test.
@@ -106,6 +144,12 @@ func TestNativeWorkspaceNavigationAndQuote(t *testing.T) {
 	send(hwnd, WM_COMMAND, ID_SETUP_PAGE, 0)
 	if get(app.controls[ID_NAME]) != "Navigation check" || !isShown(ID_NAME) {
 		t.Fatal("return to setup")
+	}
+	set(app.controls[ID_SKILLNAME], "Pistols")
+	set(app.controls[ID_SKILLRATING], "3")
+	send(hwnd, WM_COMMAND, ID_BROWSE_SKILLS, 0)
+	if currentPage != 1 || catalogKind() != "skills" || get(app.controls[ID_SEARCHTEXT]) != "Pistols" || get(app.controls[ID_CATALOG_RATING]) != "3" {
+		t.Fatal("Browse skills did not carry the setup search and rating into the catalog")
 	}
 	openContents()
 	if contentsWindow == 0 {
@@ -176,6 +220,58 @@ func TestNativeWorkspaceNavigationAndQuote(t *testing.T) {
 			t.Fatalf("%s import not saved: %+v", tc.kind, p)
 		}
 		*list = (*list)[:len(*list)-1]
+	}
+	openSkillListEditor()
+	if contentsGroup != "Skill list" || contentsWindow == 0 {
+		t.Fatal("skill list editor did not open")
+	}
+	selectContentCombo(114, "Active")
+	send(contentsWindow, WM_COMMAND, uintptr(114|CBN_SELCHANGE<<16), 0)
+	if contentComboValue(115) != "Choose attribute" {
+		t.Fatal("Active skill must require an attribute choice")
+	}
+	selectContentCombo(114, "Knowledge")
+	send(contentsWindow, WM_COMMAND, uintptr(114|CBN_SELCHANGE<<16), 0)
+	if contentComboValue(115) != "Intelligence" {
+		t.Fatal("Knowledge skill should show Intelligence")
+	}
+	set(contentsFields[10], "Data Tracking")
+	selectContentCombo(114, "Knowledge")
+	selectContentCombo(115, "Intelligence")
+	set(contentsFields[13], "Investigations")
+	if err := contentsApply(); err != nil {
+		t.Fatalf("custom skill list apply: %v", err)
+	}
+	if len(app.catalog.Search("Data Tracking", "Knowledge skills", 10)) != 1 {
+		t.Fatal("custom skill not in selected catalog")
+	}
+	app.char = srcapp.NewCharacter()
+	if err := app.quickAddListedSkill("Data Tracking", 2); err != nil || len(app.char.Skills) != 1 || app.char.Skills[0].Link() != "Intelligence" || app.char.Skills[0].Rating != 2 {
+		t.Fatalf("quick add custom skill: %+v, %v", app.char.Skills, err)
+	}
+	list := app.skillList.Clone()
+	list.Mode = "replace"
+	if err := app.installSkillList(list, true); err != nil {
+		t.Fatal(err)
+	}
+	if len(app.catalog.Search("", "skills", 1000)) != 1 || len(app.catalog.Search("Pistols", "skills", 10)) != 0 {
+		t.Fatal("custom list did not replace bundled skills")
+	}
+	if err := app.quickAddListedSkill("AK:Greater New Orleans", 3); err != nil || len(app.char.Skills) != 2 || app.char.Skills[1].Name != "Area Knowledge: Greater New Orleans" || app.char.Skills[1].Link() != "Intelligence" {
+		t.Fatalf("typed area quick add: %+v, %v", app.char.Skills, err)
+	}
+	if err := app.quickAddListedSkill("Area Knowledge: Greater New Orleans", 3); err == nil {
+		t.Fatal("duplicate Area Knowledge was accepted")
+	}
+	send(hwnd, WM_COMMAND, ID_CATALOG_PAGE, 0)
+	send(hwnd, WM_COMMAND, ID_AREA_KNOWLEDGE, 0)
+	if contentsGroup != "Skills" || !contentsAreaEntry || contentsWindow == 0 || get(contentsFields[12]) != "Knowledge" || get(contentsFields[14]) != "Intelligence" {
+		t.Fatal("Area Knowledge type-in editor did not open")
+	}
+	set(contentsFields[10], "Bourbon Street")
+	set(contentsFields[11], "2")
+	if err := contentsApply(); err != nil || len(app.char.Skills) != 3 || app.char.Skills[2].Name != "Area Knowledge: Bourbon Street" || app.char.Skills[2].Class() != "Knowledge" {
+		t.Fatalf("Area Knowledge entry: %+v, %v", app.char.Skills, err)
 	}
 }
 

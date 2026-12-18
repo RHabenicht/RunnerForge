@@ -1,0 +1,13 @@
+printed_item_or_derived_variant,rigger_3_revised_printed_page,archive_id,catalog_status,published_weight_kg,published_availability,published_cost_nuyen,published_street_index,published_legality,archive_cost_nuyen,archive_issue,verification_note
+Morphing License Plate,101,5913,archived,1,8/14 days,5000,2,4-U,5000,Legality omitted; old page tag r3.100 differs from Revised p.101,Archive r3.100 points to old pagination; Revised table is p. 101.
+Oil-Slick Sprayer,101,,missing_archive_and_active,5,5/14 days,600,2,6-U,,,Missing from active and quarantine.
+Oil tank refills,101,,missing_archive_and_active,2,5/14 days,50,2,8-U,,,Missing from active and quarantine; refill for sprayer.
+"Smoke Projector, small (6 canisters)",101,5686,archived,2.5,5/14 days,700,1,5-I,700,Legality omitted,Archived; Legality absent from archived fields.
+"Smoke Projector, large (12 canisters)",101,5687,archived,5,6/21 days,1000,1,4-I,1000,Legality omitted,Archived; Legality absent from archived fields.
+Infrared smoke modifier,101,,formula_not_modeled,inherited,+1/+7 days,base × 120%,2,5-I,,,Published modifier; archived as two fixed-price variants instead.
+"Infrared smoke, small derived",101,5688,archived,2.5 inherited,6/21 days derived,840 derived,2,5-I,840,Legality omitted; small projector Weight 5 should inherit 2.5; formula modifier converted into fixed variant,Archive misspells infrared and stores Weight 5 instead of the small projector’s 2.5.
+"Infrared smoke, large derived",101,5689,archived,5 inherited,7/28 days derived,1200 derived,2,5-I,1200,Legality omitted; formula modifier converted into fixed variant,Archive misspells infrared; fixed variant derives from modifier.
+Spike Strip,101,,missing_archive_and_active,5,8/7 days,500,2,4-U,,,Missing from active and quarantine.
+Transponder Library Chip,101,,missing_archive_and_active,—,5/48 hrs,Mp × 20,2,6-S,,,Missing from active and quarantine; formula-priced.
+Vehicle Termination Chip,101,,missing_archive_and_active,—,5/7 days,500,2,8P-S,,,Missing from active and quarantine.
+Zapper Strip,101,5683,archived,3,10/28 days,5000,3,5-V,5000,Legality omitted,Archived; Legality absent from archived fields.

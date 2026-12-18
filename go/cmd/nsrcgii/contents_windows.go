@@ -21,9 +21,43 @@ var contentsIndex = -1
 var contentsLoading bool
 var contentsDirty bool
 var contentsImportType string
+var contentsAreaEntry bool
 
 func editorGroups() []string {
-	return append([]string{"Skills", "Character", "Attributes", "Ghoul creation", "Shapeshifter creation", "Implant installation", "Implant network", "Initiative profiles", "Cyberdeck loadout"}, srcapp.PossessionGroups...)
+	return append([]string{"Skills", "Skill list", "Character", "Attributes", "Ghoul creation", "Shapeshifter creation", "Implant installation", "Implant network", "Initiative profiles", "Cyberdeck loadout"}, srcapp.PossessionGroups...)
+}
+func openSkillListEditor() {
+	if contentsWindow != 0 && !contentsMayDiscard(contentsWindow) {
+		return
+	}
+	openContents()
+	if contentsWindow == 0 {
+		return
+	}
+	contentsGroup = "Skill list"
+	contentsAreaEntry = false
+	for i, group := range editorGroups() {
+		if group == contentsGroup {
+			send(contentsFields[1], CB_SETCURSEL, uintptr(i), 0)
+			break
+		}
+	}
+	contentsRefresh()
+}
+
+func openAreaKnowledgeEditor() {
+	if contentsWindow != 0 && !contentsMayDiscard(contentsWindow) {
+		return
+	}
+	openContents()
+	if contentsWindow == 0 {
+		return
+	}
+	contentsGroup = "Skills"
+	contentsAreaEntry = true
+	contentsIndex = -1
+	send(contentsFields[1], CB_SETCURSEL, 0, 0)
+	contentsRefresh()
 }
 
 func openContents() {
@@ -61,6 +95,7 @@ func openCustomShopImport(kind string) {
 		return
 	}
 	contentsGroup = "Gear"
+	contentsAreaEntry = false
 	if kind == "vehicle" {
 		contentsGroup = "Vehicles"
 	}
@@ -93,19 +128,38 @@ func contentComboValue(id int) string {
 	send(h, CB_GETLBTEXT, i, uintptr(unsafe.Pointer(&b[0])))
 	return syscall.UTF16ToString(b)
 }
+func selectContentCombo(id int, value string) {
+	h := contentsFields[id]
+	index := send(h, CB_FINDSTRINGEXACT, ^uintptr(0), uintptr(unsafe.Pointer(ptr(value))))
+	if int32(index) < 0 {
+		index = 0
+	}
+	send(h, CB_SETCURSEL, index, 0)
+}
 func contentsRefresh() {
 	contentsLoading = true
 	defer func() { contentsLoading = false }()
 	list := contentsFields[2]
 	send(list, LB_RESETCONTENT, 0, 0)
 	if contentsGroup == "Skills" {
+		longest := 0
 		for _, s := range app.char.Skills {
-			label := fmt.Sprintf("%s  %d", s.Name, s.Rating)
+			label := fmt.Sprintf("%s  %d  [%s]", s.Name, s.Rating, app.char.SkillLinkDisplay(s))
 			if specs := s.SpecializationText(); specs != "" {
 				label += " (" + specs + ")"
 			}
 			send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
+			longest = max(longest, len([]rune(label)))
 		}
+		send(list, 0x0194, uintptr(longest*9+20), 0) // horizontal extent
+	} else if contentsGroup == "Skill list" {
+		longest := 0
+		for _, skill := range app.skillList.Skills {
+			label := fmt.Sprintf("%s  [%s: %s]", skill.Name, skill.Category, skill.LinkedAttribute)
+			send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
+			longest = max(longest, len([]rune(label)))
+		}
+		send(list, 0x0194, uintptr(longest*9+20), 0)
 	} else if contentsGroup == "Implant network" {
 		for _, p := range app.char.Cyberware {
 			label := p.Name
@@ -147,6 +201,8 @@ func contentsRefresh() {
 	contentsIndex = -1
 	if contentsGroup == "Character" {
 		set(contentsFields[100], "Begin career")
+	} else if contentsGroup == "Skill list" {
+		set(contentsFields[100], "New skill")
 	} else {
 		set(contentsFields[100], "New entry")
 	}
@@ -155,6 +211,20 @@ func contentsRefresh() {
 func contentsLoad() {
 	enable := user32.NewProc("EnableWindow")
 	procShow.Call(contentsFields[109], 0)
+	for _, id := range []int{107, 108, 111, 112, 113} {
+		show := uintptr(0)
+		if contentsGroup == "Skill list" {
+			show = SW_SHOW
+		}
+		procShow.Call(contentsFields[id], show)
+	}
+	for _, id := range []int{114, 115} {
+		show := uintptr(0)
+		if contentsGroup == "Skill list" {
+			show = SW_SHOW
+		}
+		procShow.Call(contentsFields[id], show)
+	}
 	selectedImportApproved := false
 	if (contentsGroup == "Gear" || contentsGroup == "Vehicles") && contentsIndex >= 0 {
 		list := *app.char.Possessions(contentsGroup)
@@ -195,7 +265,7 @@ func contentsLoad() {
 	for id := 10; id <= 17; id++ {
 		set(contentsFields[id], "")
 	}
-	for _, id := range []int{10, 14, 15} {
+	for _, id := range []int{10, 12, 14, 15} {
 		send(contentsFields[id], 0x00CF, 0, 0)
 	} // reset read-only flags when changing groups
 	if contentsGroup == "Cyberdeck loadout" {
@@ -296,6 +366,38 @@ func contentsLoad() {
 		set(contentsFields[17], app.char.Tradition)
 		return
 	}
+	if contentsGroup == "Skill list" {
+		labels = map[int]string{10: "Skill name", 11: "Category", 12: "Linked attribute", 13: "Group (optional)"}
+		for id := 10; id <= 17; id++ {
+			label, exists := labels[id]
+			show := uintptr(0)
+			if exists {
+				show = SW_SHOW
+			}
+			set(contentsLabels[id], label)
+			procShow.Call(contentsLabels[id], show)
+			procShow.Call(contentsFields[id], show)
+		}
+		procShow.Call(contentsFields[11], 0)
+		procShow.Call(contentsFields[12], 0)
+		skill := srcapp.SkillDefinition{Category: "Knowledge"}
+		if contentsIndex >= 0 && contentsIndex < len(app.skillList.Skills) {
+			skill = app.skillList.Skills[contentsIndex]
+		}
+		set(contentsFields[10], skill.Name)
+		selectContentCombo(114, skill.Category)
+		linked := skill.LinkedAttribute
+		if skill.Category != "Active" {
+			linked = "Intelligence"
+		}
+		selectContentCombo(115, linked)
+		user32.NewProc("EnableWindow").Call(contentsFields[115], boolToUintptr(skill.Category == "Active"))
+		set(contentsFields[13], skill.Group)
+		modeIndex := map[string]uintptr{"bundled": 0, "extend": 1, "replace": 2}[app.skillList.Mode]
+		send(contentsFields[111], CB_SETCURSEL, modeIndex, 0)
+		set(contentsFields[112], fmt.Sprintf("%s — %d custom skills", app.skillList.Name, len(app.skillList.Skills)))
+		return
+	}
 	skill := contentsGroup == "Skills"
 	pointEntry := contentsGroup == "Adept powers" || contentsGroup == "Edges / Flaws"
 	if contentsGroup == "Cyberware" {
@@ -316,6 +418,11 @@ func contentsLoad() {
 		labels[12] = "Category: Active, Knowledge, Language"
 		labels[13] = "Specialization (optional)"
 		labels[14] = "Linked attribute (blank = catalog)"
+		if contentsAreaEntry {
+			labels[10] = "Area (e.g. Greater New Orleans or Bourbon Street)"
+			labels[12] = "Category: Knowledge"
+			labels[14] = "Linked attribute: Intelligence"
+		}
 	}
 	for id, label := range labels {
 		set(contentsLabels[id], label)
@@ -336,6 +443,15 @@ func contentsLoad() {
 		set(contentsFields[12], s.Class())
 		set(contentsFields[13], s.Specialization)
 		set(contentsFields[14], s.LinkedAttribute)
+		if contentsAreaEntry {
+			set(contentsFields[10], "")
+			set(contentsFields[12], "Knowledge")
+			set(contentsFields[14], "Intelligence")
+			send(contentsFields[12], 0x00CF, 1, 0)
+			send(contentsFields[14], 0x00CF, 1, 0)
+		} else {
+			set(contentsLabels[14], "Linked attribute: "+app.char.SkillLinkDisplay(s)+" (blank = catalog)")
+		}
 	} else {
 		p := srcapp.Possession{Quantity: 1}
 		list := *app.char.Possessions(contentsGroup)
@@ -394,6 +510,29 @@ func extraKnowledge(ch *srcapp.Character) int {
 	return 0
 }
 func contentsApply() error {
+	if contentsGroup == "Skill list" {
+		list := app.skillList.Clone()
+		linked := contentComboValue(115)
+		if linked == "Choose attribute" {
+			linked = ""
+		}
+		skill := srcapp.SkillDefinition{
+			Name:            strings.TrimSpace(get(contentsFields[10])),
+			Category:        contentComboValue(114),
+			LinkedAttribute: linked,
+			Group:           strings.TrimSpace(get(contentsFields[13])),
+		}
+		if contentsIndex < 0 {
+			list.Skills = append(list.Skills, skill)
+		} else {
+			list.Skills[contentsIndex] = skill
+		}
+		if err := app.installSkillList(list, true); err != nil {
+			return err
+		}
+		contentsRefresh()
+		return nil
+	}
 	if contentsGroup == "Cyberdeck loadout" {
 		return applyDeckContents()
 	}
@@ -469,6 +608,29 @@ func contentsApply() error {
 	}
 
 	name := strings.TrimSpace(get(contentsFields[10]))
+	isArea := contentsGroup == "Skills" && contentsAreaEntry
+	if _, recognized := srcapp.AreaKnowledgePlace(name); contentsGroup == "Skills" && recognized {
+		isArea = true
+	}
+	if isArea {
+		canonical, err := srcapp.AreaKnowledgeName(name)
+		if err != nil {
+			return err
+		}
+		if contentsAreaEntry || contentsIndex < 0 {
+			name = canonical
+		}
+		for index, existing := range app.char.Skills {
+			if index == contentsIndex {
+				continue
+			}
+			oldArea, ok := srcapp.AreaKnowledgePlace(existing.Name)
+			newArea, _ := srcapp.AreaKnowledgePlace(canonical)
+			if ok && strings.EqualFold(oldArea, newArea) {
+				return fmt.Errorf("Area Knowledge for %s is already on this character", newArea)
+			}
+		}
+	}
 	if name == "" {
 		return fmt.Errorf("enter a name")
 	}
@@ -478,12 +640,17 @@ func contentsApply() error {
 	}
 	if contentsGroup == "Skills" {
 		category := strings.TrimSpace(get(contentsFields[12]))
+		linked := strings.TrimSpace(get(contentsFields[14]))
+		if isArea {
+			category = "Knowledge"
+			linked = "Intelligence"
+		}
 		switch category {
 		case "Active", "Knowledge", "Language", "Literacy":
 		default:
 			return fmt.Errorf("choose Active, Knowledge or Language")
 		}
-		s := srcapp.Rated{Name: name, Rating: rating, Category: category, Specialization: strings.TrimSpace(get(contentsFields[13])), LinkedAttribute: strings.TrimSpace(get(contentsFields[14]))}
+		s := srcapp.Rated{Name: name, Rating: rating, Category: category, Specialization: strings.TrimSpace(get(contentsFields[13])), LinkedAttribute: linked}
 		if s.Rating < 1 || (!app.char.Career && s.PurchasedRating() > 6) {
 			return fmt.Errorf("creation rating must be 1–6; a specialized base must be 1–5")
 		}
@@ -494,6 +661,9 @@ func contentsApply() error {
 			valid := s.LinkedAttribute == "Reaction"
 			for _, a := range attrs {
 				valid = valid || a == s.LinkedAttribute
+			}
+			if s.Class() != "Active" && s.LinkedAttribute != "Intelligence" {
+				return fmt.Errorf("Knowledge and Language skills link to Intelligence")
 			}
 			if !valid {
 				return fmt.Errorf("linked attribute must be Body, Quickness, Strength, Charisma, Intelligence, Willpower or Reaction")
@@ -635,12 +805,13 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		contentsGroup = "Skills"
 		contentsIndex = -1
 		contentsImportType = ""
+		contentsAreaEntry = false
 		group := contentCtl(hwnd, "COMBOBOX", "", CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL, 15, 15, 230, 300, 1)
 		for _, s := range editorGroups() {
 			send(group, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(s))))
 		}
 		send(group, CB_SETCURSEL, 0, 0)
-		contentCtl(hwnd, "LISTBOX", "", WS_BORDER|WS_VSCROLL|WS_TABSTOP|LBS_NOTIFY, 15, 55, 230, 440, 2)
+		contentCtl(hwnd, "LISTBOX", "", WS_BORDER|WS_VSCROLL|WS_TABSTOP|LBS_NOTIFY|0x00100000, 15, 55, 230, 440, 2) // WS_HSCROLL
 		for id := 10; id <= 17; id++ {
 			x := 265
 			y := 15 + (id-10)*57
@@ -665,6 +836,9 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 				height = 80
 			}
 			contentCtl(hwnd, "EDIT", "", style, x, y+21, w, height, id)
+			if id == 10 || id == 11 {
+				contentCtl(hwnd, "COMBOBOX", "", CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL, x, y+21, w, 240, 104+id)
+			}
 		}
 		for i, label := range []string{"New entry", "Apply", "Remove", "Close"} {
 			contentCtl(hwnd, "BUTTON", label, WS_TABSTOP, 15+i*180, 520, 165, 32, 100+i)
@@ -672,7 +846,27 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		contentCtl(hwnd, "BUTTON", "Raise skill (karma)", WS_TABSTOP, 265, 475, 210, 30, 104)
 		contentCtl(hwnd, "BUTTON", "Learn / raise specialization", WS_TABSTOP, 490, 475, 230, 30, 105)
 		contentCtl(hwnd, "BUTTON", "Construction options…", WS_TABSTOP, 265, 475, 210, 30, 106)
+		contentCtl(hwnd, "BUTTON", "Import skill list…", WS_TABSTOP, 265, 562, 210, 30, 107)
+		contentCtl(hwnd, "BUTTON", "Export JSON…", WS_TABSTOP, 490, 562, 230, 30, 108)
+		contentCtl(hwnd, "BUTTON", "Export CSV…", WS_TABSTOP, 730, 562, 200, 30, 113)
 		contentCtl(hwnd, "BUTTON", "", BS_AUTOCHECKBOX|WS_TABSTOP, 265, 475, 455, 28, 109)
+		mode := contentCtl(hwnd, "COMBOBOX", "", CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL, 490, 602, 230, 100, 111)
+		for _, label := range []string{"Bundled skills", "Bundled + custom", "Custom list only"} {
+			send(mode, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
+		}
+		for _, spec := range []struct {
+			id      int
+			options []string
+		}{
+			{114, []string{"Active", "Knowledge", "Language"}},
+			{115, []string{"Choose attribute", "Body", "Quickness", "Strength", "Charisma", "Intelligence", "Willpower", "Reaction"}},
+		} {
+			control := contentsFields[spec.id]
+			for _, option := range spec.options {
+				send(control, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(option))))
+			}
+		}
+		contentCtl(hwnd, "STATIC", "", 0, 265, 603, 210, 25, 112)
 		contentsFields[200] = hwnd
 		contentsRefresh()
 		return 0
@@ -692,16 +886,51 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 	case WM_COMMAND:
 		id := int(wp & 0xffff)
 		notification := int(wp >> 16 & 0xffff)
+		if contentsGroup == "Skill list" && !contentsLoading && notification == CBN_SELCHANGE && (id == 114 || id == 115) {
+			contentsDirty = true
+			if id == 114 {
+				active := contentComboValue(114) == "Active"
+				if active {
+					selectContentCombo(115, "Choose attribute")
+				} else {
+					selectContentCombo(115, "Intelligence")
+				}
+				user32.NewProc("EnableWindow").Call(contentsFields[115], boolToUintptr(active))
+			}
+			return 0
+		}
 		if !contentsLoading && notification == EN_CHANGE && id >= 10 && id <= 17 {
 			contentsDirty = true
+			if contentsGroup == "Skills" && (id == 10 || id == 12 || id == 14) {
+				skill := srcapp.Rated{Name: strings.TrimSpace(get(contentsFields[10])), Category: strings.TrimSpace(get(contentsFields[12])), LinkedAttribute: strings.TrimSpace(get(contentsFields[14]))}
+				set(contentsLabels[14], "Linked attribute: "+app.char.SkillLinkDisplay(skill)+" (blank = catalog)")
+			}
 		}
 		if !contentsLoading && id == 109 && notification == 0 { // BN_CLICKED
 			contentsDirty = true
+		}
+		if contentsGroup == "Skill list" && id == 111 && notification == CBN_SELCHANGE && !contentsLoading {
+			if contentsMayDiscard(hwnd) {
+				list := app.skillList.Clone()
+				selected := send(contentsFields[111], CB_GETCURSEL, 0, 0)
+				if selected > 2 {
+					return 0
+				}
+				list.Mode = []string{"bundled", "extend", "replace"}[selected]
+				if err := app.installSkillList(list, true); err != nil {
+					msgbox(err.Error(), MB_ICONWARNING)
+				}
+				contentsRefresh()
+			} else {
+				send(contentsFields[111], CB_SETCURSEL, map[string]uintptr{"bundled": 0, "extend": 1, "replace": 2}[app.skillList.Mode], 0)
+			}
+			return 0
 		}
 		if id == 1 && notification == CBN_SELCHANGE {
 			if contentsMayDiscard(hwnd) {
 				contentsGroup = contentComboValue(1)
 				contentsImportType = ""
+				contentsAreaEntry = false
 				contentsRefresh()
 			} else {
 				for i, g := range editorGroups() {
@@ -717,6 +946,7 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 				if i != LB_ERR {
 					contentsIndex = int(i)
 					contentsImportType = ""
+					contentsAreaEntry = false
 					contentsLoad()
 				}
 			} else {
@@ -724,6 +954,39 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			}
 		}
 		switch id {
+		case 107:
+			if contentsGroup == "Skill list" && contentsMayDiscard(hwnd) {
+				path := pickFile(false, "Skill lists (*.json;*.csv)\x00*.json;*.csv\x00\x00", "")
+				if path != "" {
+					list, err := srcapp.LoadSkillList(path)
+					if err == nil {
+						err = app.installSkillList(list, true)
+					}
+					if err != nil {
+						msgbox("Could not import skill list: "+err.Error(), MB_ICONWARNING)
+					} else {
+						contentsRefresh()
+					}
+				}
+			}
+		case 108:
+			if contentsGroup == "Skill list" && contentsMayDiscard(hwnd) {
+				path := pickFile(true, "Skill list JSON (*.json)\x00*.json\x00\x00", "json")
+				if path != "" {
+					if err := srcapp.SaveSkillList(path, app.skillList); err != nil {
+						msgbox("Could not export skill list: "+err.Error(), MB_ICONWARNING)
+					}
+				}
+			}
+		case 113:
+			if contentsGroup == "Skill list" && contentsMayDiscard(hwnd) {
+				path := pickFile(true, "Skill list CSV (*.csv)\x00*.csv\x00\x00", "csv")
+				if path != "" {
+					if err := srcapp.SaveSkillList(path, app.skillList); err != nil {
+						msgbox("Could not export skill list: "+err.Error(), MB_ICONWARNING)
+					}
+				}
+			}
 		case 106:
 			if contentsGroup == "Cyberdeck loadout" {
 				openQuoteEditor(hwnd)
@@ -789,6 +1052,15 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			if contentsGroup != "Character" && contentsGroup != "Implant installation" && contentsGroup != "Implant network" && contentsIndex >= 0 && contentsMayDiscard(hwnd) {
 				if contentsGroup == "Skills" {
 					app.char.Skills = append(app.char.Skills[:contentsIndex], app.char.Skills[contentsIndex+1:]...)
+				} else if contentsGroup == "Skill list" {
+					list := app.skillList.Clone()
+					list.Skills = append(list.Skills[:contentsIndex], list.Skills[contentsIndex+1:]...)
+					if err := app.installSkillList(list, true); err != nil {
+						msgbox(err.Error(), MB_ICONWARNING)
+						return 0
+					}
+					contentsRefresh()
+					return 0
 				} else {
 					app.char.ReplacePossession(contentsGroup, contentsIndex, nil)
 				}

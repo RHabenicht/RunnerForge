@@ -1,0 +1,15 @@
+{
+  "books": [],
+  "entries": [
+    {
+      "id": 100200,
+      "name": "Chainsaw",
+      "kind": "skills",
+      "group": "Combat skills",
+      "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.114"},
+      "sources": ["cc"],
+      "origin": "Cannon Companion p. 114 skills and linked attributes table"
+    }
+  ]
+}

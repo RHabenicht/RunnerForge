@@ -1,0 +1,205 @@
+archive_id,archive_name,r3_revised_printed_page,field,printed_value,archive_value,comparison,scope
+5538,"Ares Sentinel ""P"" Series Drone",172,Handling,4,4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5538,"Ares Sentinel ""P"" Series Drone",172,Speed/Accel,25/2,25/2,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5538,"Ares Sentinel ""P"" Series Drone",172,Body/Armor,1/12,1/12,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5538,"Ares Sentinel ""P"" Series Drone",172,Sig/Autonav,7/0,7/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5538,"Ares Sentinel ""P"" Series Drone",172,Pilot/Sensor,3/4,3/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5538,"Ares Sentinel ""P"" Series Drone",172,Cargo/Load,1/25,1/25,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5539,Aztech GCR-23C Crawler,173,Handling,4/4,4/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5539,Aztech GCR-23C Crawler,173,Speed/Accel,15/3,15/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5539,Aztech GCR-23C Crawler,173,Body/Armor,1/0,1/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5539,Aztech GCR-23C Crawler,173,Sig/Autonav,8/0,8/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5539,Aztech GCR-23C Crawler,173,Pilot/Sensor,1/1,1/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5539,Aztech GCR-23C Crawler,173,Cargo/Load,1/15,1/15,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5540,Aztech Hedgehog,173,Handling,4/4,4/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5540,Aztech Hedgehog,173,Speed/Accel,15/3,15/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5540,Aztech Hedgehog,173,Body/Armor,1/0,1/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5540,Aztech Hedgehog,173,Sig/Autonav,8/0,8/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5540,Aztech Hedgehog,173,Pilot/Sensor,5/4,5/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5540,Aztech Hedgehog,173,Cargo/Load,1/16,1/16,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5541,Citroen Brouillard Smoke Gen.,173,Handling,4/4,4/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5541,Citroen Brouillard Smoke Gen.,173,Speed/Accel,50/5,50/5,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5541,Citroen Brouillard Smoke Gen.,173,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5541,Citroen Brouillard Smoke Gen.,173,Sig/Autonav,4/0,4/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5541,Citroen Brouillard Smoke Gen.,173,Pilot/Sensor,1/1,1/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5541,Citroen Brouillard Smoke Gen.,173,Cargo/Load,0/250,0/250,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5542,Ferret RPD-VI Perimeter Drone,173,Handling,3/4,3/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5542,Ferret RPD-VI Perimeter Drone,173,Speed/Accel,30/2,30/2,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5542,Ferret RPD-VI Perimeter Drone,173,Body/Armor,1/0,1/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5542,Ferret RPD-VI Perimeter Drone,173,Sig/Autonav,8/0,8/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5542,Ferret RPD-VI Perimeter Drone,173,Pilot/Sensor,3/4,3/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5542,Ferret RPD-VI Perimeter Drone,173,Cargo/Load,4/50,4/50,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5543,FMC TADS Salamander,173,Handling,4/4,4/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5543,FMC TADS Salamander,173,Speed/Accel,60/6,60/6,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5543,FMC TADS Salamander,173,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5543,FMC TADS Salamander,173,Sig/Autonav,4/0,4/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5543,FMC TADS Salamander,173,Pilot/Sensor,2/3,2/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5543,FMC TADS Salamander,173,Cargo/Load,4/125,4/125,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5544,Gaz-Niki GNRD-71 BIS Snooper,174,Handling,4/3,4/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5544,Gaz-Niki GNRD-71 BIS Snooper,174,Speed/Accel,75/3,75/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5544,Gaz-Niki GNRD-71 BIS Snooper,174,Body/Armor,1/0,1/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5544,Gaz-Niki GNRD-71 BIS Snooper,174,Sig/Autonav,8/0,8/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5544,Gaz-Niki GNRD-71 BIS Snooper,174,Pilot/Sensor,1/1,1/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5544,Gaz-Niki GNRD-71 BIS Snooper,174,Cargo/Load,2/30,2/30,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5545,GM-Nissan Doberman,174,Handling,3/5,3/5,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5545,GM-Nissan Doberman,174,Speed/Accel,70/8,70/8,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5545,GM-Nissan Doberman,174,Body/Armor,2/6,2/6,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5545,GM-Nissan Doberman,174,Sig/Autonav,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5545,GM-Nissan Doberman,174,Pilot/Sensor,2/1,2/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5545,GM-Nissan Doberman,174,Cargo/Load,2.5/50,2.5/50,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5546,IWS DLK MK 6,174,Handling,4/4,4/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5546,IWS DLK MK 6,174,Speed/Accel,35/3,35/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5546,IWS DLK MK 6,174,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5546,IWS DLK MK 6,174,Sig/Autonav,7/0,7/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5546,IWS DLK MK 6,174,Pilot/Sensor,2/3,2/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5546,IWS DLK MK 6,174,Cargo/Load,1/350,1/350,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5547,IWS DLK MK 6(Armed),174,Handling,4/4,4/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5547,IWS DLK MK 6(Armed),174,Speed/Accel,35/3,35/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5547,IWS DLK MK 6(Armed),174,Body/Armor,2/4,2/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5547,IWS DLK MK 6(Armed),174,Sig/Autonav,6/0,6/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5547,IWS DLK MK 6(Armed),174,Pilot/Sensor,2/3,2/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5547,IWS DLK MK 6(Armed),174,Cargo/Load,1.5/280,1.5/280,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5548,MCT Hachiman,174,Handling,3/4,3/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5548,MCT Hachiman,174,Speed/Accel,10/2,10/2,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5548,MCT Hachiman,174,Body/Armor,2/5(7),2/5(7),match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5548,MCT Hachiman,174,Sig/Autonav,7/0,7/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5548,MCT Hachiman,174,Pilot/Sensor,3/5,3/5,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5548,MCT Hachiman,174,Cargo/Load,4/125,4/125,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5550,Saab-Thyssen Bloodhound,174,Handling,3/3,3/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5550,Saab-Thyssen Bloodhound,174,Speed/Accel,90/6,90/6,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5550,Saab-Thyssen Bloodhound,174,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5550,Saab-Thyssen Bloodhound,174,Sig/Autonav,4/0,4/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5550,Saab-Thyssen Bloodhound,174,Pilot/Sensor,2/4,2/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5550,Saab-Thyssen Bloodhound,174,Cargo/Load,2/5,2/5,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5551,Steel Lynx Ground Combat Drone,175,Handling,4/6,4/6,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5551,Steel Lynx Ground Combat Drone,175,Speed/Accel,80/6,80/6,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5551,Steel Lynx Ground Combat Drone,175,Body/Armor,2/9,2/9,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5551,Steel Lynx Ground Combat Drone,175,Sig/Autonav,6/0,6/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5551,Steel Lynx Ground Combat Drone,175,Pilot/Sensor,2/1,2/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5551,Steel Lynx Ground Combat Drone,175,Cargo/Load,3/225,3/225,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5552,A.S. Condor LDSD-23,175,Handling,4,4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5552,A.S. Condor LDSD-23,175,Speed/Accel,60/3,60/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5552,A.S. Condor LDSD-23,175,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5552,A.S. Condor LDSD-23,175,Sig/Autonav,10/0,10/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5552,A.S. Condor LDSD-23,175,Pilot/Sensor,1/1,1/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5552,A.S. Condor LDSD-23,175,Cargo/Load,1/50,1/50,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5553,A.S. Condor LDSD-41,175,Handling,4,4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5553,A.S. Condor LDSD-41,175,Speed/Accel,75/5,75/5,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5553,A.S. Condor LDSD-41,175,Body/Armor,2/3,2/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5553,A.S. Condor LDSD-41,175,Sig/Autonav,10/0,10/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5553,A.S. Condor LDSD-41,175,Pilot/Sensor,3/1,3/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5553,A.S. Condor LDSD-41,175,Cargo/Load,4/28,4/28,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5560,Sikorsky-Bell Microskimmer I,175,Handling,3,3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5560,Sikorsky-Bell Microskimmer I,175,Speed/Accel,90/6,90/6,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5560,Sikorsky-Bell Microskimmer I,175,Body/Armor,1/0,1/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5560,Sikorsky-Bell Microskimmer I,175,Sig/Autonav,7/0,7/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5560,Sikorsky-Bell Microskimmer I,175,Pilot/Sensor,1/1,1/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5560,Sikorsky-Bell Microskimmer I,175,Cargo/Load,1/5,1/5,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5561,Sikorsky-Bell Microskimmer II,175,Handling,3,3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5561,Sikorsky-Bell Microskimmer II,175,Speed/Accel,90/45/5/3,90(45)/5(3),match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5561,Sikorsky-Bell Microskimmer II,175,Body/Armor,1/0,1/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5561,Sikorsky-Bell Microskimmer II,175,Sig/Autonav,7/7/0,7(7)/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5561,Sikorsky-Bell Microskimmer II,175,Pilot/Sensor,1/1,1/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5561,Sikorsky-Bell Microskimmer II,175,Cargo/Load,1/5,1/5,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5562,Ares Arms Sentry II,175,Handling,-,-,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5562,Ares Arms Sentry II,175,Speed/Accel,-/-,-/-,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5562,Ares Arms Sentry II,175,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5562,Ares Arms Sentry II,175,Sig/Autonav,7/0,7/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5562,Ares Arms Sentry II,175,Pilot/Sensor,4/4,4/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5562,Ares Arms Sentry II,175,Cargo/Load,1/145,1/145,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5563,Aztech Liebre RPV,176,Handling,3,3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5563,Aztech Liebre RPV,176,Speed/Accel,60/1620/75,60(1620)/75,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5563,Aztech Liebre RPV,176,Body/Armor,3/4,3/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5563,Aztech Liebre RPV,176,Sig/Autonav,5/0,5/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5563,Aztech Liebre RPV,176,Pilot/Sensor,4/4,4/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5563,Aztech Liebre RPV,176,Cargo/Load,5/25,5/25,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5564,CAS Wandjina RPV,176,Handling,5,5,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5564,CAS Wandjina RPV,176,Speed/Accel,60/500/40,60(500)/40,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5564,CAS Wandjina RPV,176,Body/Armor,3/6,3/6,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5564,CAS Wandjina RPV,176,Sig/Autonav,5/0,5/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5564,CAS Wandjina RPV,176,Pilot/Sensor,4/3,4/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5564,CAS Wandjina RPV,176,Cargo/Load,1/325,1/325,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5565,FMC-Stonebrooke TADS Firebird,176,Handling,4,4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5565,FMC-Stonebrooke TADS Firebird,176,Speed/Accel,40/105/30,40(105)/30,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5565,FMC-Stonebrooke TADS Firebird,176,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5565,FMC-Stonebrooke TADS Firebird,176,Sig/Autonav,6/0,6/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5565,FMC-Stonebrooke TADS Firebird,176,Pilot/Sensor,2/3,2/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5565,FMC-Stonebrooke TADS Firebird,176,Cargo/Load,0/5,0/5,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5566,GM-Nissan Spotter,176,Handling,4,3,DIFFERS,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5566,GM-Nissan Spotter,176,Speed/Accel,40/200/35,40(200)/35,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5566,GM-Nissan Spotter,176,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5566,GM-Nissan Spotter,176,Sig/Autonav,6/0,6/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5566,GM-Nissan Spotter,176,Pilot/Sensor,2/1,2/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5566,GM-Nissan Spotter,176,Cargo/Load,0/10,0/10,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5567,GTE-Ford Retrans Unit,176,Handling,4,4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5567,GTE-Ford Retrans Unit,176,Speed/Accel,40/105/30,40(105)/30,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5567,GTE-Ford Retrans Unit,176,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5567,GTE-Ford Retrans Unit,176,Sig/Autonav,6/0,6/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5567,GTE-Ford Retrans Unit,176,Pilot/Sensor,2/1,2/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5567,GTE-Ford Retrans Unit,176,Cargo/Load,4/115,4/115,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5569,P&W Sundowner Aerial Sprayer,177,Handling,4,4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5569,P&W Sundowner Aerial Sprayer,177,Speed/Accel,40/105/30,40(105)/30,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5569,P&W Sundowner Aerial Sprayer,177,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5569,P&W Sundowner Aerial Sprayer,177,Sig/Autonav,6/0,6/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5569,P&W Sundowner Aerial Sprayer,177,Pilot/Sensor,2/1,2/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5569,P&W Sundowner Aerial Sprayer,177,Cargo/Load,0/120,0/120,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5573,Eireann-Tir Prospero,177,Handling,3,3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5573,Eireann-Tir Prospero,177,Speed/Accel,70/9,70/9,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5573,Eireann-Tir Prospero,177,Body/Armor,1/0,1/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5573,Eireann-Tir Prospero,177,Sig/Autonav,5/0,5/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5573,Eireann-Tir Prospero,177,Pilot/Sensor,2/1,2/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5573,Eireann-Tir Prospero,177,Cargo/Load,0/10,0/10,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5575,Lone Star Strato-9 Surv. Drone,177,Handling,3,3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5575,Lone Star Strato-9 Surv. Drone,177,Speed/Accel,100/9,100/9,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5575,Lone Star Strato-9 Surv. Drone,177,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5575,Lone Star Strato-9 Surv. Drone,177,Sig/Autonav,4/0,4/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5575,Lone Star Strato-9 Surv. Drone,177,Pilot/Sensor,2/5,2/5,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5575,Lone Star Strato-9 Surv. Drone,177,Cargo/Load,1/20,1/20,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5576,MCT-Nissan Roto-Drone,177,Handling,4,4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5576,MCT-Nissan Roto-Drone,177,Speed/Accel,70/6,70/6,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5576,MCT-Nissan Roto-Drone,177,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5576,MCT-Nissan Roto-Drone,177,Sig/Autonav,4/0,4/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5576,MCT-Nissan Roto-Drone,177,Pilot/Sensor,1/1,1/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5576,MCT-Nissan Roto-Drone,177,Cargo/Load,4/150,4/150,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5577,"Aeroquip ""Redball Express""",177,Handling,4,4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5577,"Aeroquip ""Redball Express""",177,Speed/Accel,300/35,300/35,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5577,"Aeroquip ""Redball Express""",177,Body/Armor,3/0,3/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5577,"Aeroquip ""Redball Express""",177,Sig/Autonav,5/0,5/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5577,"Aeroquip ""Redball Express""",177,Pilot/Sensor,2/3,2/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5577,"Aeroquip ""Redball Express""",177,Cargo/Load,16/155,16/155,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5578,Ares Guardian Drone,178,Handling,4,4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5578,Ares Guardian Drone,178,Speed/Accel,60/6,60/6,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5578,Ares Guardian Drone,178,Body/Armor,2/12,2/12,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5578,Ares Guardian Drone,178,Sig/Autonav,7/0,7/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5578,Ares Guardian Drone,178,Pilot/Sensor,3/4,3/4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5578,Ares Guardian Drone,178,Cargo/Load,1/25,1/25,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5579,Cyberspace Designs Dalmatian,178,Handling,3,3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5579,Cyberspace Designs Dalmatian,178,Speed/Accel,105/8,105/8,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5579,Cyberspace Designs Dalmatian,178,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5579,Cyberspace Designs Dalmatian,178,Sig/Autonav,6/0,6/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5579,Cyberspace Designs Dalmatian,178,Pilot/Sensor,2/1,2/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5579,Cyberspace Designs Dalmatian,178,Cargo/Load,3/80,3/80,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5580,Cyberspace Designs Wolfhound,178,Handling,3,3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5580,Cyberspace Designs Wolfhound,178,Speed/Accel,210/12,210/12,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5580,Cyberspace Designs Wolfhound,178,Body/Armor,2/0,2/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5580,Cyberspace Designs Wolfhound,178,Sig/Autonav,6/0,6/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5580,Cyberspace Designs Wolfhound,178,Pilot/Sensor,2/1,2/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5580,Cyberspace Designs Wolfhound,178,Cargo/Load,3/80,3/80,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5584,Renraku Arachnoid Mini-drone,178,Handling,3/3,3/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5584,Renraku Arachnoid Mini-drone,178,Speed/Accel,2/-,2/-,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5584,Renraku Arachnoid Mini-drone,178,Body/Armor,-/0,-/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5584,Renraku Arachnoid Mini-drone,178,Sig/Autonav,12/0,12/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5584,Renraku Arachnoid Mini-drone,178,Pilot/Sensor,1/1,1/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5584,Renraku Arachnoid Mini-drone,178,Cargo/Load,0/0,0/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5585,Shiawase Kanmushi Crawler,178,Handling,3/3,3/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5585,Shiawase Kanmushi Crawler,178,Speed/Accel,2/-,2/-,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5585,Shiawase Kanmushi Crawler,178,Body/Armor,-/0,-/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5585,Shiawase Kanmushi Crawler,178,Sig/Autonav,12/0,12/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5585,Shiawase Kanmushi Crawler,178,Pilot/Sensor,1/1,1/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5585,Shiawase Kanmushi Crawler,178,Cargo/Load,0/0,0/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5586,Toyota MK-Guyver S&R Robot,179,Handling,4,4,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5586,Toyota MK-Guyver S&R Robot,179,Speed/Accel,10/-,10/-,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5586,Toyota MK-Guyver S&R Robot,179,Body/Armor,2/3,2/3,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5586,Toyota MK-Guyver S&R Robot,179,Sig/Autonav,5/0,5/0,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5586,Toyota MK-Guyver S&R Robot,179,Pilot/Sensor,3/1,3/1,match,Archived; not in active player catalog. Other table columns and factory features need structured import.
+5586,Toyota MK-Guyver S&R Robot,179,Cargo/Load,5/1025,5/1025,match,Archived; not in active player catalog. Other table columns and factory features need structured import.

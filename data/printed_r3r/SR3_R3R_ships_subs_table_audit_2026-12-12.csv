@@ -1,0 +1,127 @@
+archive_id,archive_name,printed_page,field,printed_value,archive_value,comparison,scope
+5468,MF Akihito-Class Supercarrier,187,Handling,5,5,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5468,MF Akihito-Class Supercarrier,187,Speed/Accel,45(20)/3,45(20)/3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5468,MF Akihito-Class Supercarrier,187,Body/Armor,9/12,9/12,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5468,MF Akihito-Class Supercarrier,187,Sig/Autonav,1(2)/4,1(2)/4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5468,MF Akihito-Class Supercarrier,187,Pilot/Sensor,-/10(2),-/10(2),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5468,MF Akihito-Class Supercarrier,187,Cargo/Load,2984748[158500 PS]/8424995[14250000 PS],2984748[158500 PS]/8424995[1425000 PS],DIFFERS,Quarantined watercraft; compact dual-mode semantics need modeling
+5468,MF Akihito-Class Supercarrier,187,Seating,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5468,MF Akihito-Class Supercarrier,187,Availability,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5468,MF Akihito-Class Supercarrier,187,Street Index,-,1,DIFFERS,Quarantined watercraft; compact dual-mode semantics need modeling
+5469,CSS Stuart Class Corvette,187,Handling,3,3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5469,CSS Stuart Class Corvette,187,Speed/Accel,70(30)/5,70(30)/5,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5469,CSS Stuart Class Corvette,187,Body/Armor,3/3,3/3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5469,CSS Stuart Class Corvette,187,Sig/Autonav,3(4)/4,3(4)/4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5469,CSS Stuart Class Corvette,187,Pilot/Sensor,-/4(4),-/4(4),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5469,CSS Stuart Class Corvette,187,Cargo/Load,302[3600 PS]/2500[52500 PS],302[3600 PS]/2500[52500 PS],match,Quarantined watercraft; compact dual-mode semantics need modeling
+5469,CSS Stuart Class Corvette,187,Seating,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5469,CSS Stuart Class Corvette,187,Availability,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5469,CSS Stuart Class Corvette,187,Street Index,-,1.00,DIFFERS,Quarantined watercraft; compact dual-mode semantics need modeling
+5470,Shiawase Aohana-Class Frigate,187,Handling,4,4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5470,Shiawase Aohana-Class Frigate,187,Speed/Accel,45(20)/4,45(20)/4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5470,Shiawase Aohana-Class Frigate,187,Body/Armor,4/3,4/3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5470,Shiawase Aohana-Class Frigate,187,Sig/Autonav,2(4)/4,2(4)/4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5470,Shiawase Aohana-Class Frigate,187,Pilot/Sensor,-/6(4),-/6(4),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5470,Shiawase Aohana-Class Frigate,187,Cargo/Load,6889[21250 PS]/75000[668000 PS],6889[21250 PS]/75000[668000 PS],match,Quarantined watercraft; compact dual-mode semantics need modeling
+5470,Shiawase Aohana-Class Frigate,187,Seating,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5470,Shiawase Aohana-Class Frigate,187,Availability,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5470,Shiawase Aohana-Class Frigate,187,Street Index,-,1.00,DIFFERS,Quarantined watercraft; compact dual-mode semantics need modeling
+5471,Cunard Princess Victoria Liner,188,Handling,4,4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5471,Cunard Princess Victoria Liner,188,Speed/Accel,50(15)/2,50(15)/2,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5471,Cunard Princess Victoria Liner,188,Body/Armor,5/0,5/0,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5471,Cunard Princess Victoria Liner,188,Sig/Autonav,3(2)/4,3(2)/4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5471,Cunard Princess Victoria Liner,188,Pilot/Sensor,-/4(1),-/4(1),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5471,Cunard Princess Victoria Liner,188,Cargo/Load,39300[35700 PS]/734995[750000 PS],39300[35700 PS]/734995[750000 PS],match,Quarantined watercraft; compact dual-mode semantics need modeling
+5471,Cunard Princess Victoria Liner,188,Seating,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5471,Cunard Princess Victoria Liner,188,Availability,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5471,Cunard Princess Victoria Liner,188,Street Index,2,2.00,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5472,KM Jorgensen Class Merchantman,188,Handling,5,5,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5472,KM Jorgensen Class Merchantman,188,Speed/Accel,25(10)/1,25(10)/1,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5472,KM Jorgensen Class Merchantman,188,Body/Armor,7/0,7/0,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5472,KM Jorgensen Class Merchantman,188,Sig/Autonav,2(2)/3,2(2)/3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5472,KM Jorgensen Class Merchantman,188,Pilot/Sensor,-/1(1),-/1(1),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5472,KM Jorgensen Class Merchantman,188,Cargo/Load,300000[3000 PS]/1999440[37500 PS],300000[3000 PS]/1999440[37500 PS],match,Quarantined watercraft; compact dual-mode semantics need modeling
+5472,KM Jorgensen Class Merchantman,188,Seating,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5472,KM Jorgensen Class Merchantman,188,Availability,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5472,KM Jorgensen Class Merchantman,188,Street Index,1,1.00,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5473,USS New Hampshire Attack Sub,188,Handling,4,4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5473,USS New Hampshire Attack Sub,188,Speed/Accel,(50(35)/22(15))/4(2),(50(35)/22(15))/4(2),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5473,USS New Hampshire Attack Sub,188,Body/Armor,5/9,5/9,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5473,USS New Hampshire Attack Sub,188,Sig/Autonav,(7(7)/6(4))/4,(7(7)/6(4))/4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5473,USS New Hampshire Attack Sub,188,Pilot/Sensor,-/7(9),-/7(9),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5473,USS New Hampshire Attack Sub,188,Cargo/Load,358[11700 PS]/2282360[236250 PS],358[11700 PS]/2282360[236250 PS],match,Quarantined watercraft; compact dual-mode semantics need modeling
+5473,USS New Hampshire Attack Sub,188,Seating,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5473,USS New Hampshire Attack Sub,188,Availability,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5473,USS New Hampshire Attack Sub,188,Street Index,-,1.00,DIFFERS,Quarantined watercraft; compact dual-mode semantics need modeling
+5474,KM Triton Class Submarine,189,Handling,5,5,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5474,KM Triton Class Submarine,189,Speed/Accel,(30(20)/10(2))/1(1),(30(20)/10(2))/1(1),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5474,KM Triton Class Submarine,189,Body/Armor,7/3,7/3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5474,KM Triton Class Submarine,189,Sig/Autonav,(5(4)/5(3))/3,(5(4)/5(3))/3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5474,KM Triton Class Submarine,189,Pilot/Sensor,-/2(2),-/2(2),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5474,KM Triton Class Submarine,189,Cargo/Load,200000[2940 PS]/15000000[36000 PS],200000[2940 PS]/15000000[36000 PS],match,Quarantined watercraft; compact dual-mode semantics need modeling
+5474,KM Triton Class Submarine,189,Seating,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5474,KM Triton Class Submarine,189,Availability,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5474,KM Triton Class Submarine,189,Street Index,1,1.00,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5475,Saeder-Kruppp D.J. Locker,189,Handling,3,3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5475,Saeder-Kruppp D.J. Locker,189,Speed/Accel,15(30)/3(3),15(30)/3(3),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5475,Saeder-Kruppp D.J. Locker,189,Body/Armor,4/0,4/0,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5475,Saeder-Kruppp D.J. Locker,189,Sig/Autonav,(8(8)/6(4))/2,(8(8)/6(4))/2,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5475,Saeder-Kruppp D.J. Locker,189,Pilot/Sensor,-/0(1),-/0(1),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5475,Saeder-Kruppp D.J. Locker,189,Cargo/Load,3/410,3/410,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5475,Saeder-Kruppp D.J. Locker,189,Seating,2,2,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5475,Saeder-Kruppp D.J. Locker,189,Availability,10/10 days,10/10 days,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5475,Saeder-Kruppp D.J. Locker,189,Street Index,1,1.00,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5476,Vulkan Delphin RQ7(standard),189,Handling,4,4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5476,Vulkan Delphin RQ7(standard),189,Speed/Accel,50(30)/3(4),50(30)/3(4),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5476,Vulkan Delphin RQ7(standard),189,Body/Armor,6/2,6/2,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5476,Vulkan Delphin RQ7(standard),189,Sig/Autonav,(8(8)/6(4))/2,(8(8)/6(4))/2,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5476,Vulkan Delphin RQ7(standard),189,Pilot/Sensor,-/1(1),-/1(1),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5476,Vulkan Delphin RQ7(standard),189,Cargo/Load,26[198 PS]/575[1200 PS],26[198 PS]/575[1200 PS],match,Quarantined watercraft; compact dual-mode semantics need modeling
+5476,Vulkan Delphin RQ7(standard),189,Seating,4,4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5476,Vulkan Delphin RQ7(standard),189,Availability,27/27 days,27/27 days,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5476,Vulkan Delphin RQ7(standard),189,Street Index,1,1.00,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5477,Vulkan Delphin RQ7(patrol),189,Handling,5,5,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5477,Vulkan Delphin RQ7(patrol),189,Speed/Accel,50(30)/3(4),50(30)/3(4),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5477,Vulkan Delphin RQ7(patrol),189,Body/Armor,6/9,6/9,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5477,Vulkan Delphin RQ7(patrol),189,Sig/Autonav,(7(7)/5(3))/2,(7(7)/5(5))/2,DIFFERS,Quarantined watercraft; compact dual-mode semantics need modeling
+5477,Vulkan Delphin RQ7(patrol),189,Pilot/Sensor,-/5(3),-/5(3),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5477,Vulkan Delphin RQ7(patrol),189,Cargo/Load,3[198 PS]/120[1200 PS],3[198 PS]/120[1200 PS],match,Quarantined watercraft; compact dual-mode semantics need modeling
+5477,Vulkan Delphin RQ7(patrol),189,Seating,4,4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5477,Vulkan Delphin RQ7(patrol),189,Availability,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5477,Vulkan Delphin RQ7(patrol),189,Street Index,2,2.00,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5478,Vulkan Electronaut,190,Handling,3,3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5478,Vulkan Electronaut,190,Speed/Accel,15/4,15/4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5478,Vulkan Electronaut,190,Body/Armor,4/0,4/0,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5478,Vulkan Electronaut,190,Sig/Autonav,8(8)/2,8(8)/2,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5478,Vulkan Electronaut,190,Pilot/Sensor,-/0(0),-/0(0),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5478,Vulkan Electronaut,190,Cargo/Load,4/150,4/150,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5478,Vulkan Electronaut,190,Seating,2,2,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5478,Vulkan Electronaut,190,Availability,3/3 days,3/3 days,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5478,Vulkan Electronaut,190,Street Index,1,1.00,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5479,KS Vaneyev Class Patrol Sub,190,Handling,3,3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5479,KS Vaneyev Class Patrol Sub,190,Speed/Accel,(45(30)/20(17))/3(2),(45(30)/20(17))/3(2),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5479,KS Vaneyev Class Patrol Sub,190,Body/Armor,4/9,4/9,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5479,KS Vaneyev Class Patrol Sub,190,Sig/Autonav,(6(4)/8(8))/3,(6(4)/8(8))/3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5479,KS Vaneyev Class Patrol Sub,190,Pilot/Sensor,-/4(4),-/4(4),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5479,KS Vaneyev Class Patrol Sub,190,Cargo/Load,823[6600 PS]/41985[127500 PS],823[6600 PS]/41985[127500 PS],match,Quarantined watercraft; compact dual-mode semantics need modeling
+5479,KS Vaneyev Class Patrol Sub,190,Seating,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5479,KS Vaneyev Class Patrol Sub,190,Availability,-,-,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5479,KS Vaneyev Class Patrol Sub,190,Street Index,-,1.00,DIFFERS,Quarantined watercraft; compact dual-mode semantics need modeling
+5480,Mitsuhama Anago(standard),190,Handling,3,3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5480,Mitsuhama Anago(standard),190,Speed/Accel,35/4,35/4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5480,Mitsuhama Anago(standard),190,Body/Armor,2/0,2/0,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5480,Mitsuhama Anago(standard),190,Sig/Autonav,9(9)/1,9(9)/1,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5480,Mitsuhama Anago(standard),190,Pilot/Sensor,1/1(1),1/1(1),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5480,Mitsuhama Anago(standard),190,Cargo/Load,2/450,2/450,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5480,Mitsuhama Anago(standard),190,Seating,2,2,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5480,Mitsuhama Anago(standard),190,Availability,2/24 hours,2/24 hrs,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5480,Mitsuhama Anago(standard),190,Street Index,1,1.00,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5481,Mitsuhama Anago(security),190,Handling,3,3,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5481,Mitsuhama Anago(security),190,Speed/Accel,35/4,35/4,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5481,Mitsuhama Anago(security),190,Body/Armor,2/0,2/0,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5481,Mitsuhama Anago(security),190,Sig/Autonav,9(9)/1,9(9)/1,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5481,Mitsuhama Anago(security),190,Pilot/Sensor,1/1(1),1/1(1),match,Quarantined watercraft; compact dual-mode semantics need modeling
+5481,Mitsuhama Anago(security),190,Cargo/Load,0.5/440,.5/440,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5481,Mitsuhama Anago(security),190,Seating,2,2,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5481,Mitsuhama Anago(security),190,Availability,8/8 days,8/8 Days,match,Quarantined watercraft; compact dual-mode semantics need modeling
+5481,Mitsuhama Anago(security),190,Street Index,2,2.00,match,Quarantined watercraft; compact dual-mode semantics need modeling

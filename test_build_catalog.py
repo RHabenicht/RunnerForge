@@ -47,6 +47,31 @@ class CatalogTests(unittest.TestCase):
                                       output, pathlib.Path(directory) / 'quarantine.json')
             self.assertFalse(output.exists())
 
+    def test_mythos_skill_stays_custom(self):
+        books = [{'code': 'sr3', 'allowed': True}]
+        records = [dict(id=8436, kind='skills', name='AC:Mythos:Folklore',
+                        sources=['sr3'], fields={'page_reference': 'sr3.XXX'})]
+        with tempfile.TemporaryDirectory() as directory:
+            output = pathlib.Path(directory) / 'catalog.json'
+            excluded = pathlib.Path(directory) / 'quarantine.json'
+            result = catalog.write_catalog(books, records, [], output, excluded)
+            self.assertEqual(result['entries'], [])
+            self.assertEqual([item['id'] for item in json.loads(excluded.read_text())], [8436])
+
+    def test_printed_skill_names_and_custom_only_rows(self):
+        data = json.loads((pathlib.Path(__file__).parent / 'go/srcapp/catalog.json').read_text())
+        excluded = json.loads((pathlib.Path(__file__).parent / 'go/data/quarantine.json').read_text())
+        names = {item['name'] for item in data['entries'] if item['kind'] == 'skills'}
+        custom = {item['name'] for item in excluded if item['kind'] == 'skills'}
+        self.assertTrue({'Pole Arms/Staffs', 'Unarmed Combat'} <= names)
+        self.assertTrue(catalog.CUSTOM_ONLY_SKILLS <= custom)
+        self.assertFalse(catalog.CUSTOM_ONLY_SKILLS & names)
+        self.assertFalse(any(item['group'] in catalog.TYPED_SKILL_GROUPS
+                             for item in data['entries'] if item['kind'] == 'skills'))
+        typed = [item for item in excluded if item['kind'] == 'skills'
+                 and item['group'] in catalog.TYPED_SKILL_GROUPS]
+        self.assertEqual(len(typed), 16)
+
     def test_revised_bikes_cars_and_remaining_legacy_exclusions(self):
         root = pathlib.Path(__file__).parent
         active = json.loads((root / 'go/srcapp/catalog.json').read_text())

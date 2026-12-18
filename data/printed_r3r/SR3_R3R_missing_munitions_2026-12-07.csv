@@ -1,0 +1,28 @@
+rigger_3_revised_printed_page,munition_category,printed_name,printed_cost_nuyen,printed_availability,printed_street_index,printed_legality,printed_damage,printed_weight_kg,named_catalog_check,source_detail_and_import_note
+90,Piranha rocket,Armor-Piercing,3000,12/21 days,2.5,1-K,16D,4,no named row found,Blast -8/m; Scatter 2D6; distinct ammunition and launcher rules apply
+90,Piranha rocket,High Explosive,2500,12/21 days,2.5,1-K,12D,2.5,no named row found,Blast -1/m; Scatter 2D6; distinct ammunition and launcher rules apply
+90,Piranha rocket,Ink-Dispensing,4000,12/21 days,2.5,1-K,Special,2.5,no named row found,Blast 25m; Scatter 2D6; distinct ammunition and launcher rules apply
+90,Piranha missile,Armor-Piercing,7500,16/21 days,3.5,1-K,16D,4.25,no named row found,Intelligence 4; Blast -8/m; Scatter 2D6; distinct ammunition and launcher rules apply
+90,Piranha missile,High Explosive,5000,16/21 days,3.5,1-K,12D,2.75,no named row found,Intelligence 4; Blast -1/m; Scatter 2D6; distinct ammunition and launcher rules apply
+90,Piranha missile,Ink-Dispensing,4000,16/21 days,3.5,1-K,Special,2.75,no named row found,Intelligence 4; Blast 25m; Scatter 2D6; distinct ammunition and launcher rules apply
+90,Ammunition per 10,Normal Harpoon,250,1/6 hrs,1,As weapon,12D,20,no named row found,Harpoon Gun ammunition; per ten; distinct ammunition and launcher rules apply
+90,Ammunition per 10,Explosive Head Harpoon,2000,3/12 hrs,2,As weapon,16D,20,no named row found,Harpoon Gun ammunition; per ten; distinct ammunition and launcher rules apply
+90,Ammunition per 10,Light Naval Shells,800,-,-,As weapon,As weapon,250,no named row found,Light Naval Gun ammunition; per ten; distinct ammunition and launcher rules apply
+90,Ammunition per 10,Medium Naval Shells,1500,-,-,As weapon,As weapon,750,no named row found,Medium Naval Gun ammunition; per ten; distinct ammunition and launcher rules apply
+90,Ammunition per 10,Xicohtencatl Light Railgun,150,10/7 days,-,As weapon,As weapon,20,no named row found,Railgun ammunition; per ten; distinct ammunition and launcher rules apply
+90,Ammunition per 10,Relámpago Medium Railgun,800,12/14 days,-,As weapon,As weapon,100,no named row found,Railgun ammunition; per ten; distinct ammunition and launcher rules apply
+90,Ammunition per 10,Vaporizer Heavy Railgun,2500,14/21 days,-,As weapon,As weapon,300,no named row found,Railgun ammunition; per ten; distinct ammunition and launcher rules apply
+92,Guided missile,Saab-Saaker AIM-11R AAM,25000,-,-,1-K,14D,90,no named row found,Intelligence 6; Blast -2/m; Scatter 2D6; distinct ammunition and launcher rules apply
+92,Guided missile,UIM-199 Kingfisher,15000,-,-,1-K,14D,25,no named row found,Intelligence 4; Blast -2/m; Scatter 2D6; distinct ammunition and launcher rules apply
+92,Guided missile,M-GM Outlaw Block I,15000,-,-,1-K,14D,200,no named row found,Intelligence 5; Blast per source text; Scatter 2D6; distinct ammunition and launcher rules apply
+92,Guided missile,M-GM Outlaw Block II,25000,-,-,1-K,14D,200,no named row found,Intelligence 5; Blast per source text; Scatter 2D6; distinct ammunition and launcher rules apply
+92,Guided missile,M-GM Outlaw Block III,35000,-,-,1-K,20D (AV),200,no named row found,Intelligence 6; Blast -8/m; Scatter 2D6; distinct ammunition and launcher rules apply
+92,Guided missile,Loral-Vought Silencer AARM,25000,-,-,1-K,16D,250,no named row found,Intelligence 5; Blast -1/m; Scatter 2D6; distinct ammunition and launcher rules apply
+92,Rocket,Textron RASCAM,100000,-,-,1-K,-,160,no named row found,Eight mines; blast and deployment per text; Scatter 2D6; distinct ammunition and launcher rules apply
+94,Naval missile/torpedo,ASROC,450000,-,-,1-K,14DN,2250,no named row found,Handling 4; speed 750/115; range 16 km/15 km; distinct ammunition and launcher rules apply
+94,Naval missile/torpedo,Javelot,425000,-,-,1-K,8MN,495,no named row found,Handling 3; speed 1100; range 120 km; distinct ammunition and launcher rules apply
+94,Naval missile/torpedo,MADCAP Torpedo,350000,-,-,1-K,14DN,750,no named row found,Handling 4; speed 115; range 15 km; distinct ammunition and launcher rules apply
+94,Naval missile/torpedo,Sea Saber,750000,-,-,1-K,24DN,900,no named row found,Handling 3; speed 1000; range 250 km; distinct ammunition and launcher rules apply
+94,Naval missile/torpedo,Sirocco,600000,-,-,1-K,20SN,750,no named row found,Handling 4; speed 800; range 350 km; distinct ammunition and launcher rules apply
+94,Naval missile/torpedo,Torpedo Decoy,150000,-,-,1-K,None,950,no named row found,Handling 4; speed 150; range 15 km; distinct ammunition and launcher rules apply
+94,Naval missile/torpedo,Torpedo Probe,150000,-,-,1-K,None,950,no named row found,Handling 4; speed 150; range 15 km; distinct ammunition and launcher rules apply

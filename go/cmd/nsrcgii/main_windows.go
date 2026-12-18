@@ -172,13 +172,15 @@ type ofn struct {
 	FlagsEx         uint32
 }
 type application struct {
-	char     *srcapp.Character
-	catalog  *srcapp.Catalogue
-	controls map[int]uintptr
-	matches  []srcapp.Item
-	dirty    bool
-	savePath string
-	loading  bool
+	char        *srcapp.Character
+	baseCatalog *srcapp.Catalogue
+	catalog     *srcapp.Catalogue
+	skillList   srcapp.SkillList
+	controls    map[int]uintptr
+	matches     []srcapp.Item
+	dirty       bool
+	savePath    string
+	loading     bool
 }
 
 func ptr(s string) *uint16 { return syscall.StringToUTF16Ptr(s) }
@@ -244,6 +246,40 @@ func comboVal(id int) string {
 var creationMethods = []string{"Priority", "Build Points"}
 var buildMagicOptions = []string{"Mundane", "Full Magician", "Aspected Magician", "Adept"}
 var buildResourceOptions = []string{"500", "5000", "20000", "90000", "200000", "400000", "650000", "1000000"}
+var catalogCategories = []struct{ label, kind string }{
+	{"All categories", "all"}, {"Gear", "gear"}, {"Cyberware", "cyberware"},
+	{"Bioware", "bioware"}, {"Adept powers", "adept_powers"},
+	{"All skills", "skills"}, {"Active skills", "Active skills"},
+	{"Knowledge skills", "Knowledge skills"}, {"Language skills", "Language skills"},
+	{"Spells", "spells"}, {"Vehicles", "vehicles"}, {"Cyberdecks", "cyberdecks"},
+	{"Edges and flaws", "edges_flaws"}, {"Totems", "totems"},
+	{"Magic gear", "magic_gear"}, {"Contacts", "contacts"}, {"Lifestyles", "lifestyles"},
+}
+
+func catalogCategoryLabels() []string {
+	labels := make([]string, 0, len(catalogCategories))
+	for _, category := range catalogCategories {
+		labels = append(labels, category.label)
+	}
+	return labels
+}
+func catalogKind() string {
+	label := comboVal(ID_KIND)
+	for _, category := range catalogCategories {
+		if category.label == label {
+			return category.kind
+		}
+	}
+	return "all"
+}
+func selectCatalogKind(kind string) {
+	for _, category := range catalogCategories {
+		if category.kind == kind {
+			selectCombo(ID_KIND, category.label)
+			return
+		}
+	}
+}
 
 func selectCombo(id int, selected string) {
 	h := app.controls[id]
@@ -262,6 +298,9 @@ func pickFile(save bool, filter string, def string) string {
 	var o ofn
 	o.Size = uint32(unsafe.Sizeof(o))
 	o.Owner = window
+	if contentsWindow != 0 {
+		o.Owner = contentsWindow
+	}
 	if raceWindow != 0 {
 		o.Owner = raceWindow
 	}
@@ -309,7 +348,7 @@ func setupUI() {
 	label(ID_ESSENCE_VALUE, "", 3)
 	label(ID_STATUS, "Ready  |  SR3 rules and source-checked catalog", 0)
 	for i, id := range []int{ID_NEW, ID_OPEN, ID_SAVE, ID_IMPORT, ID_HTML, ID_PDF, ID_SETUP_PAGE, ID_CATALOG_PAGE, ID_REMOVE} {
-		button([]string{"New", "Open…", "Save", "Import .sr3…", "Export HTML…", "Export PDF…", "Character setup", "Catalog", "Manage records…"}[i], 0, 0, 1, 1, id)
+		button([]string{"New", "Open…", "Save", "Import .sr3…", "Export HTML…", "Export PDF…", "Character setup", "Browse catalog", "Edit character…"}[i], 0, 0, 1, 1, id)
 	}
 	label(ID_NAME_LABEL, "Character name", 0)
 	edit("", 0, 0, 1, 1, ID_NAME, false)
@@ -332,32 +371,39 @@ func setupUI() {
 		label(ID_ATTR_LABEL+i, k, 0)
 		edit(strconv.Itoa(app.char.Attributes[k]), 0, 0, 1, 1, ID_ATTR+i, false)
 	}
-	label(ID_SKILL_LABEL, "Quick-add active skill", 0)
+	label(ID_SKILL_LABEL, "Skill name (exact)", 0)
 	edit("", 0, 0, 1, 1, ID_SKILLNAME, false)
 	label(ID_SKILL_RATING_LABEL, "Rating", 0)
 	edit("1", 0, 0, 1, 1, ID_SKILLRATING, false)
 	button("Add skill", 0, 0, 1, 1, ID_SKILL)
+	button("Browse skills…", 0, 0, 1, 1, ID_BROWSE_SKILLS)
 	button("Validate", 0, 0, 1, 1, ID_CALC)
 	button("Edit race…", 0, 0, 1, 1, ID_EDIT_RACE)
 	button("Load race…", 0, 0, 1, 1, ID_CUSTOM_RACE)
+	button("Skill lists…", 0, 0, 1, 1, ID_SKILL_LIST)
 	label(ID_OPTIONAL_RULES_LABEL, "Optional Rules", 1)
 	ctl("BUTTON", "Stress Rules (Man & Machine)", BS_AUTOCHECKBOX|WS_TABSTOP, 0, 0, 1, 1, ID_STRESS_RULES)
-	label(ID_SEARCH_LABEL, "Search catalog", 0)
+	label(ID_SEARCH_LABEL, "Find by name, category or source", 0)
 	edit("", 0, 0, 1, 1, ID_SEARCHTEXT, false)
 	label(ID_CATEGORY_LABEL, "Category", 0)
-	combo([]string{"all", "gear", "cyberware", "bioware", "adept_powers", "skills", "spells", "vehicles", "cyberdecks", "edges_flaws", "totems", "magic_gear"}, 0, 0, 1, 1, ID_KIND, "all")
-	button("Search", 0, 0, 1, 1, ID_SEARCH)
-	button("Enter custom weapon…", 0, 0, 1, 1, ID_CUSTOM_WEAPON)
-	button("Enter custom vehicle…", 0, 0, 1, 1, ID_CUSTOM_VEHICLE)
+	combo(catalogCategoryLabels(), 0, 0, 1, 1, ID_KIND, "All categories")
+	button("Clear", 0, 0, 1, 1, ID_SEARCH)
 	label(ID_RESULT_LABEL, "Catalog results", 0)
+	label(ID_OVERVIEW_LABEL, "Character overview", 1)
 	results := ctl("LISTBOX", "", catalogListStyle(), 0, 0, 1, 1, ID_RESULTS)
 	if drawThemeEnabled {
 		send(results, 0x01a0, 0, 44)
 	} // LB_SETITEMHEIGHT
+	ctl("EDIT", "Select a result to see its stats and source.", WS_BORDER|WS_VSCROLL|WS_TABSTOP|ES_MULTILINE|ES_AUTOVSCROLL|ES_READONLY, 0, 0, 1, 1, ID_ITEM_DETAILS)
 	ctl("BUTTON", "GM Approval", BS_AUTOCHECKBOX|WS_TABSTOP, 0, 0, 1, 1, ID_GM_APPROVAL)
 	label(ID_GM_PRICE_LABEL, "GM price (¥)", 0)
 	edit("", 0, 0, 1, 1, ID_GM_PRICE, false)
+	label(ID_CATALOG_RATING_LABEL, "Skill rating", 0)
+	edit("1", 0, 0, 1, 1, ID_CATALOG_RATING, false)
 	button("Add selected item", 0, 0, 1, 1, ID_ADD)
+	button("Area Knowledge…", 0, 0, 1, 1, ID_AREA_KNOWLEDGE)
+	button("Enter custom weapon…", 0, 0, 1, 1, ID_CUSTOM_WEAPON)
+	button("Enter custom vehicle…", 0, 0, 1, 1, ID_CUSTOM_VEHICLE)
 	ctl("EDIT", "", WS_BORDER|WS_VSCROLL|WS_TABSTOP|ES_MULTILINE|ES_AUTOVSCROLL|ES_READONLY, 0, 0, 1, 1, ID_SUMMARY)
 	app.search()
 	app.populate()
@@ -489,11 +535,23 @@ func (a *application) updateStatus() {
 }
 func (a *application) search() {
 	q := get(a.controls[ID_SEARCHTEXT])
-	kind := comboVal(ID_KIND)
-	a.matches = a.catalog.SearchPlayer(q, kind, 400)
+	kind := catalogKind()
+	limit := 400
+	if kind == "skills" || strings.HasSuffix(kind, " skills") {
+		limit = 6000
+	}
+	a.matches = a.catalog.SearchPlayer(q, kind, limit+1)
+	truncated := len(a.matches) > limit
+	if truncated {
+		a.matches = a.matches[:limit]
+	}
 	h := a.controls[ID_RESULTS]
 	send(h, LB_RESETCONTENT, 0, 0)
-	set(a.controls[ID_RESULT_LABEL], fmt.Sprintf("%d results (up to 400)", len(a.matches)))
+	label := fmt.Sprintf("%d matches", len(a.matches))
+	if truncated {
+		label = fmt.Sprintf("First %d matches — narrow the search", limit)
+	}
+	set(a.controls[ID_RESULT_LABEL], label)
 	a.resetGMApproval()
 	longest := 0
 	for _, v := range a.matches {
@@ -505,6 +563,128 @@ func (a *application) search() {
 		longest = max(longest, len([]rune(s)))
 	}
 	send(h, 0x0194, uintptr(longest*9+20), 0) // horizontal extent
+	a.refreshCatalogSelection()
+}
+
+func (a *application) selectedCatalogItem() (*srcapp.Item, bool) {
+	index := send(a.controls[ID_RESULTS], LB_GETCURSEL, 0, 0)
+	if index == LB_ERR || int(index) >= len(a.matches) {
+		return nil, false
+	}
+	return &a.matches[index], true
+}
+
+func (a *application) refreshCatalogSelection() {
+	if a.controls[ID_ITEM_DETAILS] == 0 {
+		return
+	}
+	item, selected := a.selectedCatalogItem()
+	skill := selected && item.Kind == "skills"
+	mainVisible(ID_CATALOG_RATING_LABEL, currentPage == 1 && skill)
+	mainVisible(ID_CATALOG_RATING, currentPage == 1 && skill)
+	user32.NewProc("EnableWindow").Call(a.controls[ID_ADD], boolToUintptr(selected))
+	if !selected {
+		set(a.controls[ID_ITEM_DETAILS], "Select a result to see its stats and source.\r\n\r\nType in the search box to filter the list. Choose a category to narrow it further.")
+		set(a.controls[ID_ADD], "Select an item to add")
+	} else {
+		linked := ""
+		if skill {
+			value, _ := item.Fields["linked_attribute"].(string)
+			linked = a.char.SkillLinkDisplay(srcapp.Rated{Name: item.Name, Category: item.Category, LinkedAttribute: value})
+			set(a.controls[ID_ADD], "Add selected skill")
+		} else {
+			set(a.controls[ID_ADD], "Add selected item")
+		}
+		set(a.controls[ID_ITEM_DETAILS], catalogItemDetails(*item, a.catalog.Books, linked))
+	}
+	a.refreshGMApproval()
+}
+
+func boolToUintptr(value bool) uintptr {
+	if value {
+		return 1
+	}
+	return 0
+}
+
+func (a *application) installSkillList(list srcapp.SkillList, save bool) error {
+	validated, err := list.Validated()
+	if err != nil {
+		return err
+	}
+	catalog, err := a.baseCatalog.WithSkillList(validated)
+	if err != nil {
+		return err
+	}
+	if save {
+		if err := srcapp.SaveStoredSkillList(validated); err != nil {
+			return err
+		}
+	}
+	a.skillList = validated
+	a.catalog = catalog
+	if a.controls[ID_SEARCHTEXT] != 0 {
+		a.search()
+	}
+	return nil
+}
+
+func (a *application) quickAddListedSkill(name string, rating int) error {
+	if a.char.Career {
+		return fmt.Errorf("learn skills in Manage records so karma is charged")
+	}
+	if name == "" || rating < 1 || rating > 6 {
+		return fmt.Errorf("enter a listed skill name and rating from 1 to 6")
+	}
+	if area, typed := srcapp.AreaKnowledgePlace(name); typed {
+		skill, err := srcapp.NewAreaKnowledgeSkill(area, rating)
+		if err != nil {
+			return err
+		}
+		for _, current := range a.char.Skills {
+			if place, ok := srcapp.AreaKnowledgePlace(current.Name); ok && strings.EqualFold(place, area) {
+				return fmt.Errorf("Area Knowledge for %s is already on this character", area)
+			}
+		}
+		a.char.Skills = append(a.char.Skills, skill)
+		return nil
+	}
+	var chosen *srcapp.Item
+	for _, item := range a.catalog.SearchPlayer(name, "skills", 6000) {
+		if strings.EqualFold(item.Name, name) {
+			if chosen != nil {
+				return fmt.Errorf("more than one skill has that name; choose one in the catalog")
+			}
+			copy := item
+			chosen = &copy
+		}
+	}
+	if chosen == nil {
+		return fmt.Errorf("skill is not in the active list; browse skills or add it with Skill lists…")
+	}
+	return a.addCatalogSkill(*chosen, rating)
+}
+
+func (a *application) addCatalogSkill(item srcapp.Item, rating int) error {
+	if a.char.Career {
+		return fmt.Errorf("learn skills in Edit character so karma is charged")
+	}
+	if item.Kind != "skills" || rating < 1 || rating > 6 {
+		return fmt.Errorf("choose a skill rating from 1 to 6")
+	}
+	if item.RequiresGMApproval() {
+		return fmt.Errorf("this skill requires GM approval; add an approved definition in Skill lists…")
+	}
+	for _, skill := range a.char.Skills {
+		if strings.EqualFold(skill.Name, item.Name) {
+			return fmt.Errorf("skill already on this character; edit it in Edit character")
+		}
+	}
+	if err := a.char.AddPlayerItem(item); err != nil {
+		return err
+	}
+	a.char.Skills[len(a.char.Skills)-1].Rating = rating
+	return nil
 }
 func (a *application) beforeReplace() bool {
 	if !a.dirty {
@@ -558,30 +738,83 @@ func (a *application) perform(id int) {
 		a.update()
 	case ID_CALC:
 		a.update()
+		issues := a.char.Validate()
+		if len(issues) == 0 {
+			msgbox("No issues found by the current creation checks.", MB_OK)
+		} else {
+			shown := issues
+			if len(shown) > 10 {
+				shown = shown[:10]
+			}
+			message := "Review these character entries:\r\n\r\n• " + strings.Join(shown, "\r\n• ")
+			if len(issues) > len(shown) {
+				message += fmt.Sprintf("\r\n\r\n%d more findings appear in the character overview.", len(issues)-len(shown))
+			}
+			msgbox(message, MB_OK|MB_ICONWARNING)
+		}
 	case ID_SEARCH:
+		selectCatalogKind("all")
+		set(a.controls[ID_SEARCHTEXT], "")
 		a.search()
+		user32.NewProc("SetFocus").Call(a.controls[ID_SEARCHTEXT])
+	case ID_BROWSE_SKILLS:
+		a.sync()
+		currentPage = 1
+		selectCatalogKind("skills")
+		set(a.controls[ID_SEARCHTEXT], strings.TrimSpace(get(a.controls[ID_SKILLNAME])))
+		if rating, err := strconv.Atoi(strings.TrimSpace(get(a.controls[ID_SKILLRATING]))); err == nil && rating >= 1 && rating <= 6 {
+			set(a.controls[ID_CATALOG_RATING], strconv.Itoa(rating))
+		}
+		a.search()
+		a.updateOverview()
+		refreshMainPage()
+		layoutCurrentWindow()
+		user32.NewProc("SetFocus").Call(a.controls[ID_SEARCHTEXT])
 	case ID_CUSTOM_WEAPON:
 		openCustomShopImport("weapon")
 	case ID_CUSTOM_VEHICLE:
 		openCustomShopImport("vehicle")
+	case ID_SKILL_LIST:
+		openSkillListEditor()
+	case ID_AREA_KNOWLEDGE:
+		openAreaKnowledgeEditor()
 	case ID_SKILL:
 		a.sync()
 		n := strings.TrimSpace(get(a.controls[ID_SKILLNAME]))
 		rating, e := strconv.Atoi(get(a.controls[ID_SKILLRATING]))
-		if n == "" || e != nil || rating < 1 || rating > 6 {
+		if e != nil {
 			msgbox("Enter a skill name and rating from 1 to 6.", MB_OK|MB_ICONWARNING)
 			return
 		}
-		a.char.Skills = append(a.char.Skills, srcapp.Rated{Name: n, Rating: rating, Category: "Active"})
-		a.dirty = true
-		a.update()
-	case ID_ADD:
-		a.sync()
-		index := send(a.controls[ID_RESULTS], LB_GETCURSEL, 0, 0)
-		if index == LB_ERR || int(index) >= len(a.matches) {
+		if err := a.quickAddListedSkill(n, rating); err != nil {
+			msgbox(err.Error(), MB_OK|MB_ICONWARNING)
 			return
 		}
-		item := a.matches[index]
+		a.dirty = true
+		a.update()
+		set(a.controls[ID_SKILLNAME], "")
+		set(a.controls[ID_STATUS], fmt.Sprintf("Added %s at rating %d  |  Unsaved changes", n, rating))
+	case ID_ADD:
+		a.sync()
+		item, selected := a.selectedCatalogItem()
+		if !selected {
+			return
+		}
+		if item.Kind == "skills" {
+			rating, err := strconv.Atoi(strings.TrimSpace(get(a.controls[ID_CATALOG_RATING])))
+			if err != nil || rating < 1 || rating > 6 {
+				msgbox("Enter a skill rating from 1 to 6.", MB_OK|MB_ICONWARNING)
+				return
+			}
+			if err := a.addCatalogSkill(*item, rating); err != nil {
+				msgbox(err.Error(), MB_OK|MB_ICONWARNING)
+				return
+			}
+			a.dirty = true
+			a.update()
+			set(a.controls[ID_STATUS], fmt.Sprintf("Added %s at rating %d  |  Unsaved changes", item.Name, rating))
+			return
+		}
 		approved := send(a.controls[ID_GM_APPROVAL], BM_GETCHECK, 0, 0) == BST_CHECKED
 		var price *int
 		if item.RequiresGMPrice() {
@@ -590,13 +823,14 @@ func (a *application) perform(id int) {
 				price = &value
 			}
 		}
-		if err := a.char.AddPlayerItemWithApproval(item, approved, price); err != nil {
+		if err := a.char.AddPlayerItemWithApproval(*item, approved, price); err != nil {
 			msgbox(err.Error(), MB_OK|MB_ICONWARNING)
 			return
 		}
 		a.resetGMApproval()
 		a.dirty = true
 		a.update()
+		set(a.controls[ID_STATUS], fmt.Sprintf("Added %s  |  Unsaved changes", item.Name))
 	case ID_REMOVE:
 		openContents()
 	case ID_SAVE:
@@ -614,7 +848,7 @@ func (a *application) perform(id int) {
 			a.savePath = path
 			a.dirty = false
 			a.updateStatus()
-			msgbox("Character saved.", MB_OK)
+			set(a.controls[ID_STATUS], "Saved  |  "+filepath.Base(path))
 		}
 	case ID_OPEN:
 		if !a.beforeReplace() {
@@ -682,7 +916,14 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			msgbox("Could not load bundled catalog: "+e.Error(), MB_OK|MB_ICONWARNING)
 			return 0
 		}
-		app = &application{char: srcapp.NewCharacter(), catalog: cat, controls: map[int]uintptr{}}
+		app = &application{char: srcapp.NewCharacter(), baseCatalog: cat, catalog: cat, skillList: srcapp.NewSkillList(), controls: map[int]uintptr{}}
+		if list, err := srcapp.LoadStoredSkillList(); err == nil {
+			if err = app.installSkillList(list, false); err != nil {
+				msgbox("Could not use saved skill list: "+err.Error(), MB_OK|MB_ICONWARNING)
+			}
+		} else {
+			msgbox("Could not load saved skill list: "+err.Error(), MB_OK|MB_ICONWARNING)
+		}
 		setupUI()
 		return 0
 	case 0x0024: // WM_GETMINMAXINFO
@@ -723,14 +964,20 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 				app.update()
 			}
 			refreshMainPage()
+			layoutCurrentWindow()
 		} else if id == ID_RESULTS && notif == 1 {
 			app.resetGMApproval()
+			app.refreshCatalogSelection()
+		} else if (id == ID_SEARCHTEXT && notif == EN_CHANGE || id == ID_KIND && notif == CBN_SELCHANGE) && !app.loading {
+			app.search()
 		} else if id == ID_GM_APPROVAL || id == ID_GM_PRICE {
 			// Acquisition input is transient; approval is saved only on the purchased item.
+		} else if id == ID_CATALOG_RATING {
+			// Rating is applied when the selected skill is added.
 		} else if id == ID_STRESS_RULES && notif == 0 && !app.loading {
 			app.dirty = true
 			app.update()
-		} else if id == ID_CUSTOM_WEAPON || id == ID_CUSTOM_VEHICLE || id >= 100 && id <= ID_EDIT_RACE {
+		} else if id == ID_BROWSE_SKILLS || id == ID_CUSTOM_WEAPON || id == ID_CUSTOM_VEHICLE || id == ID_SKILL_LIST || id == ID_AREA_KNOWLEDGE || id >= 100 && id <= ID_EDIT_RACE {
 			app.perform(id)
 		} else if !app.loading && (notif == EN_CHANGE || notif == CBN_SELCHANGE) && id != ID_SUMMARY && id != ID_SEARCHTEXT && id != ID_RESULTS {
 			app.dirty = true
@@ -838,7 +1085,7 @@ func (a *application) refreshGMApproval() {
 	selected := index != LB_ERR && index < uintptr(len(a.matches))
 	required, price := false, false
 	if selected {
-		required = a.matches[index].RequiresGMApproval()
+		required = a.matches[index].RequiresGMApproval() && a.matches[index].Kind != "skills"
 		price = a.matches[index].RequiresGMPrice()
 	}
 	mainVisible(ID_GM_APPROVAL, currentPage != 0 && required)

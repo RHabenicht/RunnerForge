@@ -1,0 +1,14 @@
+archive_id,archived_name,rigger_3_revised_printed_page,printed_short_name,printed_ammunition,printed_mode,printed_damage,printed_weight_kg,printed_availability,printed_cost_nuyen,printed_street_index,printed_legality,old_book_page_tag,represented_field_check,selection_and_schema_note
+5589,AN/EDQ-12 ANDREWS,90,ANDREWS,50,SA/BF,9LN,1200,-,600000,-,1-K,r3.88,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5590,Ares Firelance Vehicle Laser,90,Firelance Laser,40,SA,15S,48,-,300000,-,1-K,r3.88,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5601,Harpoon Gun,90,Harpoon Gun,1,SS,As harpoon,20,3/24hrs,6500,2,2P-D,r3.88,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5603,Light Naval Gun,90,Light Naval Gun,500,SA,8LN,250,-,225000,-,1-K,r3.88,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5604,Medium Naval Gun,90,Medium Naval Gun,500,SS,11MN,600,-,475000,-,1-K,r3.88,"Mode: archive='SA', book='SS'; Damage: archive='11LN', book='11MN'",Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5605,Piranha Launcher,90,Piranha Launcher,NA,SS,As rocket/missile,120,16/21days,15000,3,1-K,r3.88,"Ammunition: archive='8', book='NA'; Damage description misspells missile",Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5597,Aztech Relampago Med. Railgun,90,Relámpago,Belt,SS,8MN,770,-,620000,-,1-K,r3.89,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5591,Ares Vaporizer Heavy Railgun,90,Vaporizer,Belt,SS,15MN,1540,-,1000000,-,1-K,r3.89,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5592,Ares Vengeance Minigun,90,Vengeance MMG,Belt,FA,9S,30,18/28days,50000,3.5,1-K,r3.89,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5593,Ares Vanquisher Minigun,90,Vanquisher HMG,Belt,FA,10S,45,18/28days,75000,3.5,1-K,r3.89,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5594,Ares Vigilant Autocannon,90,Vigilant Cannon,Belt,SS/FA,18D,90,20/45days,90000,5,1-K,r3.91,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5595,Ares Victory Autocannon,90,Victory Cannon,Belt,SS/FA,20D,105,20/45days,125000,5,1-K,r3.91,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
+5596,Aztech Xicohtencatl L. Railgun,90,Xicohtencatl,Belt,SS,6LN,135,-,135000,-,1-K,r3.91,match,Printed Legality absent from archived fields; dash availability/index is GM adjudication.
