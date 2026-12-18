@@ -2,13 +2,19 @@
 
 Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.0 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt.
 
+## Downloads
+
+- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261217/RunnerForge-installer.zip) — extract it and run `RunnerForge-Setup-0.2.0.exe` to install RunnerForge with desktop and Start menu shortcuts.
+- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261217/RunnerForge-%20Standalone.zip) — extract it and run `RunnerForge.exe` without installing.
+- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261217/RunnerForge-source.zip) — current source and build scripts.
+
 ## RunnerForge (New Shadowrun 3 Character Generator) – Community Update
 
 RunnerForge is a standalone redevelopment of the classic NSRCG character creation and management utility for Shadowrun Third Edition, maintained by **NightLife (RHabenicht)**. It is an independent Go-based application, not a claim of ownership of the original Visual Basic program or its data.
 
 ### What's new in RunnerForge
 
-- Native Windows application and per-user installer, with optional desktop shortcut and preservation of user-created saves on uninstall.
+- Native Windows application and per-user installer, with desktop and Start menu shortcuts and preservation of user-created saves on uninstall.
 - Six-second Windows startup splash using the embedded violet RunnerForge banner, with NightLife, Spoon and original NSRCG credits.
 - Neon violet serpent application icon on the executable, main window, taskbar, shortcuts and installer.
 - Priority and adjustable Build Point creation, standard metatypes, 14 Companion metavariants, and an optional external NightLife pack containing all 16 rebuilt races (see [race-pack documentation](race-packs/README.md)).
@@ -33,7 +39,7 @@ Attempts to establish communication concerning the legacy project were made but 
 
 Shadowrun and its associated intellectual property remain the property of their respective rights holders. RunnerForge is an unofficial community tool, not a replacement for the published rulebooks, and is not affiliated with or endorsed by the rights holders.
 
-The authoritative project is [RunnerForge on SourceForge](https://sourceforge.net/projects/runnerforge/). Current release files are published through the [SourceForge files page](https://sourceforge.net/projects/runnerforge/files/).
+The project also has a [SourceForge page](https://sourceforge.net/projects/runnerforge/). The [SourceForge files page](https://sourceforge.net/projects/runnerforge/files/) preserves older downloads; use the current ZIPs linked above for this build.
 
 ## Implant network configuration
 
