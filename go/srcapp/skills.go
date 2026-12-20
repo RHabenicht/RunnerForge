@@ -108,6 +108,24 @@ func (ch *Character) SkillLinkDisplay(skill Rated) string {
 	return fmt.Sprintf("%s %d", link, rating)
 }
 
+// SkillPointCost is the creation cost of one purchased skill rating. The
+// linked attribute is the unaugmented value used by SkillAllocation.
+func (ch *Character) SkillPointCost(skill Rated) (int, bool) {
+	if skill.Class() == "Literacy" || skill.PurchasedRating() < 1 {
+		return 0, false
+	}
+	link := skill.Link()
+	if link == "" || (!containsAttribute(link) && link != "Reaction") {
+		return 0, false
+	}
+	linked := ch.skillAttribute(link)
+	if link == "Reaction" {
+		linked = (ch.skillAttribute("Quickness") + ch.skillAttribute("Intelligence")) / 2
+	}
+	rating := skill.PurchasedRating()
+	return rating + max(0, rating-linked), true
+}
+
 type SkillAllocation struct {
 	Active          int
 	Knowledge       int
@@ -154,11 +172,7 @@ func (ch *Character) SkillAllocation() SkillAllocation {
 			result.Issues = append(result.Issues, "Choose a linked attribute for "+name)
 			continue
 		}
-		linked := ch.skillAttribute(link)
-		if link == "Reaction" {
-			linked = (ch.skillAttribute("Quickness") + ch.skillAttribute("Intelligence")) / 2
-		}
-		cost := rating + max(0, rating-linked)
+		cost, _ := ch.SkillPointCost(skill)
 		switch class {
 		case "Knowledge":
 			result.Knowledge += cost

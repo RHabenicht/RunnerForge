@@ -54,6 +54,13 @@ const (
 	ID_OVERVIEW_LABEL       = 359
 	ID_CATALOG_RATING_LABEL = 360
 	ID_CATALOG_RATING       = 361
+	ID_CATALOG_RATING_UP    = 362
+	ID_CATALOG_RATING_DOWN  = 363
+	ID_CATALOG_COST         = 364
+	ID_ATTR_COST            = 370
+	ID_SKILL_COST           = 376
+	ID_SPEND_LINE           = 377
+	ID_RESOURCE_LINE        = 378
 )
 
 var currentPage int
@@ -113,7 +120,7 @@ func refreshMainPage() {
 		return
 	}
 	setup := currentPage == 0
-	for _, id := range []int{ID_NAME, ID_RACE, ID_NAME_LABEL, ID_RACE_LABEL, ID_METHOD, ID_METHOD_LABEL, ID_BP_MAGIC, ID_MAGIC_LABEL, ID_ATTR_TITLE, ID_SKILL_LABEL, ID_SKILLNAME, ID_SKILL_RATING_LABEL, ID_SKILLRATING, ID_SKILL, ID_BROWSE_SKILLS, ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE, ID_SKILL_LIST, ID_OPTIONAL_RULES_LABEL, ID_STRESS_RULES} {
+	for _, id := range []int{ID_NAME, ID_RACE, ID_NAME_LABEL, ID_RACE_LABEL, ID_METHOD, ID_METHOD_LABEL, ID_BP_MAGIC, ID_MAGIC_LABEL, ID_ATTR_TITLE, ID_SKILL_LABEL, ID_SKILLNAME, ID_SKILL_RATING_LABEL, ID_SKILLRATING, ID_SKILLRATING_UP, ID_SKILLRATING_DOWN, ID_SKILL_COST, ID_SKILL, ID_BROWSE_SKILLS, ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE, ID_SKILL_LIST, ID_OPTIONAL_RULES_LABEL, ID_STRESS_RULES, ID_SPEND_LINE, ID_RESOURCE_LINE} {
 		mainVisible(id, setup)
 	}
 	bp := comboVal(ID_METHOD) == "Build Points"
@@ -127,6 +134,9 @@ func refreshMainPage() {
 	for i := range attrs {
 		mainVisible(ID_ATTR+i, setup)
 		mainVisible(ID_ATTR_LABEL+i, setup)
+		mainVisible(ID_ATTR_UP+i, setup)
+		mainVisible(ID_ATTR_DOWN+i, setup)
+		mainVisible(ID_ATTR_COST+i, setup)
 	}
 	for _, id := range []int{ID_SEARCHTEXT, ID_KIND, ID_SEARCH, ID_ADD, ID_RESULTS, ID_SEARCH_LABEL, ID_CATEGORY_LABEL, ID_RESULT_LABEL, ID_CUSTOM_WEAPON, ID_CUSTOM_VEHICLE, ID_AREA_KNOWLEDGE, ID_ITEM_DETAILS, ID_OVERVIEW_LABEL} {
 		mainVisible(id, !setup)
@@ -166,7 +176,7 @@ func resizeMain(width, height int) {
 	mainPlace(ID_REMOVE, 344, 78, 166, 34)
 	mainPlace(ID_PAGE_TITLE, x, 132, w, 28)
 	mainPlace(ID_SUMMARY_TITLE, rx, 132, rw, 28)
-	metricY, summaryY := 170, 230
+	metricY, summaryY := 170, 286
 	if currentPage == 1 {
 		detailsH := max(120, (g.bottom-170)*40/100)
 		mainPlace(ID_ITEM_DETAILS, rx, 170, rw, detailsH)
@@ -179,6 +189,8 @@ func resizeMain(width, height int) {
 	mainPlace(ID_FUNDS_VALUE, metrics[0].x, metricY+22, metrics[0].w, 29)
 	mainPlace(ID_ESSENCE_LABEL, metrics[1].x, metricY, metrics[1].w, 20)
 	mainPlace(ID_ESSENCE_VALUE, metrics[1].x, metricY+22, metrics[1].w, 29)
+	mainPlace(ID_SPEND_LINE, rx, 230, rw, 23)
+	mainPlace(ID_RESOURCE_LINE, rx, 257, rw, 23)
 	mainPlace(ID_SUMMARY, rx, summaryY, rw, max(60, g.bottom-summaryY))
 	mainPlace(ID_STATUS, 24, height-31, width-48, 22)
 	nameW := w * 58 / 100
@@ -205,19 +217,25 @@ func resizeMain(width, height int) {
 	mainPlace(ID_ATTR_TITLE, x, 326, w, 23)
 	for i, r := range splitRow(x, 354, w, 6, 10, 22) {
 		mainPlace(ID_ATTR_LABEL+i, r.x, r.y, r.w, 20)
-		mainPlace(ID_ATTR+i, r.x, r.y+21, r.w, 27)
+		mainPlace(ID_ATTR+i, r.x, r.y+21, r.w-23, 27)
+		mainPlace(ID_ATTR_UP+i, r.x+r.w-21, r.y+21, 21, 14)
+		mainPlace(ID_ATTR_DOWN+i, r.x+r.w-21, r.y+35, 21, 13)
+		mainPlace(ID_ATTR_COST+i, r.x, r.y+50, r.w, 18)
 	}
-	mainPlace(ID_SKILL_LABEL, x, 413, w-345, 20)
-	mainPlace(ID_BROWSE_SKILLS, x+w-340, 405, 145, 28)
-	mainPlace(ID_SKILLNAME, x, 434, w-195, 27)
-	mainPlace(ID_SKILL_RATING_LABEL, x+w-185, 413, 65, 20)
-	mainPlace(ID_SKILLRATING, x+w-185, 434, 65, 27)
-	mainPlace(ID_SKILL, x+w-110, 431, 110, 32)
-	for i, r := range splitRow(x, 476, w, 4, 8, 30) {
+	mainPlace(ID_SKILL_LABEL, x, 425, w-345, 20)
+	mainPlace(ID_BROWSE_SKILLS, x+w-340, 417, 145, 28)
+	mainPlace(ID_SKILLNAME, x, 446, w-195, 27)
+	mainPlace(ID_SKILL_RATING_LABEL, x+w-185, 425, 65, 20)
+	mainPlace(ID_SKILLRATING, x+w-185, 446, 43, 27)
+	mainPlace(ID_SKILLRATING_UP, x+w-140, 446, 20, 14)
+	mainPlace(ID_SKILLRATING_DOWN, x+w-140, 460, 20, 13)
+	mainPlace(ID_SKILL_COST, x+w-110, 423, 110, 20)
+	mainPlace(ID_SKILL, x+w-110, 446, 110, 32)
+	for i, r := range splitRow(x, 486, w, 4, 8, 30) {
 		mainPlace([]int{ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE, ID_SKILL_LIST}[i], r.x, r.y, r.w, r.h)
 	}
-	mainPlace(ID_OPTIONAL_RULES_LABEL, x, 518, w, 24)
-	mainPlace(ID_STRESS_RULES, x, 544, w, 26)
+	mainPlace(ID_OPTIONAL_RULES_LABEL, x, 524, w, 24)
+	mainPlace(ID_STRESS_RULES, x, 550, w, 26)
 	sw := w - 190
 	mainPlace(ID_SEARCH_LABEL, x, 168, sw, 20)
 	mainPlace(ID_SEARCHTEXT, x, 190, sw, 27)
@@ -233,7 +251,10 @@ func resizeMain(width, height int) {
 	mainPlace(ID_GM_PRICE_LABEL, x+w/2, g.bottom-73, 100, 22)
 	mainPlace(ID_GM_PRICE, x+w/2+100, g.bottom-76, max(60, w/2-100), 28)
 	mainPlace(ID_CATALOG_RATING_LABEL, x, g.bottom-74, 105, 22)
-	mainPlace(ID_CATALOG_RATING, x+112, g.bottom-76, 72, 28)
+	mainPlace(ID_CATALOG_RATING, x+112, g.bottom-76, 48, 28)
+	mainPlace(ID_CATALOG_RATING_UP, x+162, g.bottom-76, 20, 14)
+	mainPlace(ID_CATALOG_RATING_DOWN, x+162, g.bottom-62, 20, 14)
+	mainPlace(ID_CATALOG_COST, x+195, g.bottom-74, max(80, w-195), 22)
 	mainPlace(ID_ADD, x, g.bottom-34, w, 34)
 }
 func layoutCurrentWindow() {
@@ -261,8 +282,11 @@ func layoutContentFields() {
 	listHeight := h - 126
 	if contentsGroup == "Skill list" {
 		listHeight = h - 240
+	} else if contentsGroup == "Skills" && !app.char.Career {
+		listHeight = h - 180
 	}
 	place(contentsFields[2], uiRect{18, 62, left, max(80, listHeight)})
+	place(contentsFields[116], uiRect{18, h - 112, left, 54})
 	// Responsive vertical spacing for all record types, with extra space for deck quotes.
 	bottom := h - 56
 	stride := min(58, max(40, (bottom-170)/6))
@@ -270,6 +294,12 @@ func layoutContentFields() {
 		y := 18 + (id-10)*stride
 		place(contentsLabels[id], uiRect{x, y, right, 21})
 		place(contentsFields[id], uiRect{x, y + 22, right, 26})
+	}
+	if contentsGroup == "Skills" && !app.char.Career {
+		y := 18 + stride
+		place(contentsFields[11], uiRect{x, y + 22, right - 24, 26})
+		place(contentsFields[117], uiRect{x + right - 22, y + 22, 22, 14})
+		place(contentsFields[118], uiRect{x + right - 22, y + 36, 22, 12})
 	}
 	for i, id := range []int{114, 115} {
 		y := 18 + (i+1)*stride

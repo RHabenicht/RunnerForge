@@ -16,6 +16,14 @@ var buildRaceCosts = map[string]int{"Human": 0, "Dwarf": 5, "Ork": 5, "Elf": 10,
 var buildMagicCosts = map[string]int{"Mundane": 0, "Full Magician": 30, "Aspected Magician": 25, "Adept": 25}
 var buildResourceCosts = map[int]int{500: -5, 5000: 0, 20000: 5, 90000: 10, 200000: 15, 400000: 20, 650000: 25, 1000000: 30}
 
+func (ch *Character) BuildPointSpent() int {
+	if ch.BuildPoints == nil {
+		return 0
+	}
+	total, _ := ch.buildPointTotal()
+	return total
+}
+
 func (ch *Character) buildPointTotal() (int, []string) {
 	bp := ch.BuildPoints
 	issues := []string{}

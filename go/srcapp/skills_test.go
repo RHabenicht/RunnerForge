@@ -30,6 +30,39 @@ func TestSkillCostsAndFreePools(t *testing.T) {
 	}
 }
 
+func TestIndividualSkillCostMatchesAllocationAndBuildPoints(t *testing.T) {
+	ch := NewCharacter()
+	ch.Attributes["Body"] = 2
+	ch.Attributes["Quickness"] = 3
+	ch.Attributes["Intelligence"] = 4
+	ch.Attributes["Willpower"] = 5
+	ch.Skills = []Rated{
+		{Name: "Pistols", Rating: 4},
+		{Name: "Car", Rating: 6},
+		{Name: "Electronics", Rating: 3, Specialization: "Maglocks"},
+		{Name: "Custom physical skill", Rating: 3, Category: "Active", LinkedAttribute: "Body"},
+		{Name: "Local knowledge", Rating: 5, Category: "Knowledge"},
+	}
+	for i, want := range []int{5, 9, 4, 4, 6} {
+		if got, ok := ch.SkillPointCost(ch.Skills[i]); !ok || got != want {
+			t.Errorf("%s cost = %d, valid %v; want %d", ch.Skills[i].Name, got, ok, want)
+		}
+	}
+	if got, ok := ch.SkillPointCost(Rated{Name: "Unlisted skill", Rating: 3, Category: "Active"}); ok || got != 0 {
+		t.Fatal("unlinked custom skill showed a cost")
+	}
+	allocation := ch.SkillAllocation()
+	if allocation.Active != 22 || allocation.Knowledge != 6 {
+		t.Fatalf("individual costs differ from pools: %+v", allocation)
+	}
+	ch.BuildPoints = &BuildPointAllocation{Budget: 120, Resources: 5000, Magic: "Mundane"}
+	before := ch.BuildPointSpent()
+	ch.Attributes["Body"]++ // +2 attribute BP, -1 on the Body-linked skill.
+	if after := ch.BuildPointSpent(); after != before+1 {
+		t.Fatalf("live BP total changed by %d, want 1", after-before)
+	}
+}
+
 func TestEveryCatalogSkillShowsItsLinkedAttribute(t *testing.T) {
 	cat, err := LoadCatalogue()
 	if err != nil {

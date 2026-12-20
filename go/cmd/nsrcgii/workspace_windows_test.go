@@ -52,6 +52,15 @@ func TestNativeWorkspaceNavigationAndQuote(t *testing.T) {
 	if get(app.controls[ID_ESSENCE_VALUE]) != "6.00" || get(app.controls[ID_FUNDS_VALUE]) == "" {
 		t.Fatal("overview totals missing")
 	}
+	set(app.controls[ID_ATTR], "4")
+	if app.char.Attributes["Body"] != 1 || get(app.controls[ID_ATTR_COST]) != "4 pts" || !strings.Contains(get(app.controls[ID_SPEND_LINE]), "Attributes 9 / 27") {
+		t.Fatal("typing an attribute should preview its cost without applying the draft")
+	}
+	send(hwnd, WM_COMMAND, ID_ATTR_UP, 0)
+	if get(app.controls[ID_ATTR]) != "5" || !strings.Contains(get(app.controls[ID_SPEND_LINE]), "Attributes 10 / 27") {
+		t.Fatal("attribute increment did not update the spend preview")
+	}
+	set(app.controls[ID_ATTR], "1")
 	if drawThemeEnabled {
 		style, _, _ := user32.NewProc("GetWindowLongW").Call(app.controls[ID_SAVE], ^uintptr(15))
 		if style&0xf != 0xb {
@@ -63,10 +72,31 @@ func TestNativeWorkspaceNavigationAndQuote(t *testing.T) {
 		}
 	}
 	selectCombo(ID_METHOD, "Build Points")
-	refreshMainPage()
+	send(hwnd, WM_COMMAND, uintptr(ID_METHOD|CBN_SELCHANGE<<16), 0)
 	if !isShown(ID_BP_BUDGET) || isShown(ID_PRIORITY) || !isShown(ID_BP_MAGIC) {
 		t.Fatal("BP visibility")
 	}
+	if app.char.BuildPoints != nil || !strings.Contains(get(app.controls[ID_SPEND_LINE]), "Attr 12 BP") || !strings.Contains(get(app.controls[ID_SPEND_LINE]), "Total 12/120 BP") {
+		t.Fatal("Build Point draft was not previewed independently of the character")
+	}
+	selectCombo(ID_BP_RESOURCES, "20000")
+	send(hwnd, WM_COMMAND, uintptr(ID_BP_RESOURCES|CBN_SELCHANGE<<16), 0)
+	if get(app.controls[ID_FUNDS_VALUE]) != "¥20000" || !strings.Contains(get(app.controls[ID_RESOURCE_LINE]), "¥20000") {
+		t.Fatal("resource tier change did not update the spend preview")
+	}
+	selectCombo(ID_BP_RESOURCES, "5000")
+	send(hwnd, WM_COMMAND, uintptr(ID_BP_RESOURCES|CBN_SELCHANGE<<16), 0)
+	set(app.controls[ID_SKILLNAME], "Pistols")
+	set(app.controls[ID_SKILLRATING], "4")
+	if get(app.controls[ID_SKILL_COST]) != "Cost: 7 pts" {
+		t.Fatal("skill rating cost did not respond to typing")
+	}
+	send(hwnd, WM_COMMAND, ID_SKILLRATING_UP, 0)
+	if get(app.controls[ID_SKILLRATING]) != "5" || get(app.controls[ID_SKILL_COST]) != "Cost: 9 pts" {
+		t.Fatal("skill increment did not recalculate cost")
+	}
+	set(app.controls[ID_SKILLNAME], "")
+	set(app.controls[ID_SKILLRATING], "1")
 	set(app.controls[ID_NAME], "Navigation check")
 	send(hwnd, WM_COMMAND, ID_CATALOG_PAGE, 0)
 	if !isShown(ID_RESULTS) || isShown(ID_NAME) || isShown(ID_STRESS_RULES) || !isShown(ID_SUMMARY) || !isShown(ID_ITEM_DETAILS) || app.char.Name != "Navigation check" {
@@ -164,6 +194,15 @@ func TestNativeWorkspaceNavigationAndQuote(t *testing.T) {
 			procDestroy.Call(contentsWindow)
 		}
 	}()
+	set(contentsFields[10], "Pistols")
+	set(contentsFields[11], "3")
+	if len(app.char.Skills) != 0 || !strings.Contains(get(contentsLabels[11]), "5 Active points") || !strings.Contains(get(contentsFields[116]), "Active 5 BP after Apply") {
+		t.Fatal("unapplied skill did not preview individual cost and pool total")
+	}
+	send(contentsWindow, WM_COMMAND, 117, 0)
+	if get(contentsFields[11]) != "4" || !strings.Contains(get(contentsLabels[11]), "7 Active points") || !strings.Contains(get(contentsFields[116]), "Active 7 BP after Apply") {
+		t.Fatal("skill editor increment did not update the pool preview")
+	}
 	contentsGroup = "Cyberdeck loadout"
 	contentsRefresh()
 	initial := srcapp.DeckConstruction{ASIST: "hot", Wireless: "radio", WirelessRating: 3, WirelessDeviceCost: 500, ICCM: true, Hardwired: "bod,masking"}
@@ -191,6 +230,7 @@ func TestNativeWorkspaceNavigationAndQuote(t *testing.T) {
 	if get(contentsFields[17]) != beforeDraft {
 		t.Fatal("cancel modified draft")
 	}
+	contentsRefresh() // Discard the uncommitted deck draft before switching editors.
 	for _, tc := range []struct {
 		button int
 		kind   string
