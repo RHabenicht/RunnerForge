@@ -395,8 +395,11 @@ func setupUI() {
 	button("Edit race…", 0, 0, 1, 1, ID_EDIT_RACE)
 	button("Load race…", 0, 0, 1, 1, ID_CUSTOM_RACE)
 	button("Skill lists…", 0, 0, 1, 1, ID_SKILL_LIST)
-	label(ID_OPTIONAL_RULES_LABEL, "Optional Rules", 1)
+	label(ID_OPTIONAL_RULES_LABEL, "Traits and optional rules", 1)
 	ctl("BUTTON", "Stress Rules (Man & Machine)", BS_AUTOCHECKBOX|WS_TABSTOP, 0, 0, 1, 1, ID_STRESS_RULES)
+	ctl("BUTTON", "Albino (Companion)", BS_AUTOCHECKBOX|WS_TABSTOP, 0, 0, 1, 1, ID_ALBINO)
+	label(ID_ALBINO_FLAW_LABEL, "Required Flaw", 0)
+	combo(append([]string{"Choose a Flaw"}, srcapp.AlbinoFlaws...), 0, 0, 1, 1, ID_ALBINO_FLAW, "Choose a Flaw")
 	label(ID_SEARCH_LABEL, "Find by name, category or source", 0)
 	edit("", 0, 0, 1, 1, ID_SEARCHTEXT, false)
 	label(ID_CATEGORY_LABEL, "Category", 0)
@@ -439,6 +442,16 @@ func (a *application) populate() {
 		checked = BST_CHECKED
 	}
 	send(a.controls[ID_STRESS_RULES], BM_SETCHECK, checked, 0)
+	checked = 0
+	if a.char.Albino {
+		checked = BST_CHECKED
+	}
+	send(a.controls[ID_ALBINO], BM_SETCHECK, checked, 0)
+	flaw := a.char.AlbinoFlaw
+	if flaw == "" {
+		flaw = "Choose a Flaw"
+	}
+	selectCombo(ID_ALBINO_FLAW, flaw)
 	a.populateRaces()
 	method := "Priority"
 	allocation := srcapp.BuildPointAllocation{Budget: 120, Resources: 5000, Magic: a.char.MagicChoice()}
@@ -494,6 +507,11 @@ func (a *application) sync() {
 	a.char.Name = get(a.controls[ID_NAME])
 	if h := a.controls[ID_STRESS_RULES]; h != 0 {
 		a.char.StressRules = send(h, BM_GETCHECK, 0, 0) == BST_CHECKED
+	}
+	a.char.Albino = send(a.controls[ID_ALBINO], BM_GETCHECK, 0, 0) == BST_CHECKED
+	a.char.AlbinoFlaw = ""
+	if a.char.Albino && comboVal(ID_ALBINO_FLAW) != "Choose a Flaw" {
+		a.char.AlbinoFlaw = comboVal(ID_ALBINO_FLAW)
 	}
 	a.char.MagicType = comboVal(ID_BP_MAGIC)
 	if race := comboVal(ID_RACE); race != "" {
@@ -566,6 +584,11 @@ func (a *application) creationPreview() (*srcapp.Character, bool) {
 		ch.Priority[k] = v
 	}
 	ch.Name = get(a.controls[ID_NAME])
+	ch.Albino = send(a.controls[ID_ALBINO], BM_GETCHECK, 0, 0) == BST_CHECKED
+	ch.AlbinoFlaw = ""
+	if ch.Albino && comboVal(ID_ALBINO_FLAW) != "Choose a Flaw" {
+		ch.AlbinoFlaw = comboVal(ID_ALBINO_FLAW)
+	}
 	ch.MagicType = comboVal(ID_BP_MAGIC)
 	if race := comboVal(ID_RACE); race != "" {
 		ch.Race = race
@@ -1152,6 +1175,11 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		} else if id == ID_STRESS_RULES && notif == 0 && !app.loading {
 			app.dirty = true
 			app.update()
+		} else if id == ID_ALBINO && notif == 0 && !app.loading {
+			app.dirty = true
+			refreshMainPage()
+			app.updateOverview()
+			app.updateStatus()
 		} else if id == ID_BROWSE_SKILLS || id == ID_CUSTOM_WEAPON || id == ID_CUSTOM_VEHICLE || id == ID_SKILL_LIST || id == ID_AREA_KNOWLEDGE || id >= 100 && id <= ID_EDIT_RACE {
 			app.perform(id)
 		} else if !app.loading && (notif == EN_CHANGE || notif == CBN_SELCHANGE) && id != ID_SUMMARY && id != ID_SEARCHTEXT && id != ID_RESULTS {

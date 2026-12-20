@@ -104,8 +104,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=runnerforge-0.2.0-dev-20261220
-          notes="Three downloads from the same tested Windows build: installer, standalone executable, and source code. Includes live attribute, skill, and resource spending previews. Extract the installer ZIP and run RunnerForge-Setup-0.2.0.exe to install."
+          tag=runnerforge-0.2.0-dev-20261220-albino
+          notes="Three downloads from the same tested Windows build: installer, standalone executable, and source code. Includes live attribute, skill, and resource spending previews, plus the saved Albino trait and required Flaw. Extract the installer ZIP and run RunnerForge-Setup-0.2.0.exe to install."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" RunnerForge-installer.zip RunnerForge-Standalone.zip RunnerForge-source.zip --clobber
             gh release edit "$tag" --target "$(git rev-parse HEAD)" --title "RunnerForge 0.2.0 development build" --notes "$notes"

@@ -59,6 +59,9 @@ func (ch *Character) ExportPDF(w io.Writer) error {
 	if traits := ch.RacialTraits(); traits != "" {
 		line("Racial traits: " + traits)
 	}
+	if albino := ch.AlbinoDescription(); albino != "" {
+		line(albino)
+	}
 	if s := ch.GhoulDescription(); s != "" {
 		line(s)
 	}

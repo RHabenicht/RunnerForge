@@ -37,6 +37,27 @@ func TestNativeWorkspaceNavigationAndQuote(t *testing.T) {
 	if !isShown(ID_STRESS_RULES) || app.char.StressRules || send(app.controls[ID_STRESS_RULES], BM_GETCHECK, 0, 0) != 0 {
 		t.Fatal("optional Stress rules must initially be unchecked")
 	}
+	if !isShown(ID_ALBINO) || isShown(ID_ALBINO_FLAW) || app.char.Albino {
+		t.Fatal("Albino option must start unchecked with its Flaw choice hidden")
+	}
+	send(app.controls[ID_ALBINO], 0x00f5, 0, 0) // BM_CLICK
+	if !isShown(ID_ALBINO_FLAW) || app.char.Albino || !strings.Contains(get(app.controls[ID_SUMMARY]), "Choose one required Albino Flaw") {
+		t.Fatal("Albino draft did not show its required free Flaw")
+	}
+	selectCombo(ID_ALBINO_FLAW, "Sensitive System")
+	send(hwnd, WM_COMMAND, uintptr(ID_ALBINO_FLAW|CBN_SELCHANGE<<16), 0)
+	if !strings.Contains(get(app.controls[ID_SUMMARY]), "required Flaw: Sensitive System") || app.char.Albino {
+		t.Fatal("Albino Flaw preview changed the character before Apply")
+	}
+	app.update()
+	if !app.char.Albino || app.char.AlbinoFlaw != "Sensitive System" || app.char.EffectiveAttribute("Willpower") != 2 {
+		t.Fatal("Albino selection did not apply the saved Willpower and free Flaw")
+	}
+	send(app.controls[ID_ALBINO], 0x00f5, 0, 0)
+	app.update()
+	if app.char.Albino || app.char.AlbinoFlaw != "" || isShown(ID_ALBINO_FLAW) {
+		t.Fatal("unchecking Albino did not clear its setting and Flaw")
+	}
 	send(app.controls[ID_STRESS_RULES], 0x00f5, 0, 0) // BM_CLICK
 	if !app.char.StressRules || !app.dirty {
 		t.Fatal("Stress checkbox did not update character")
