@@ -230,6 +230,7 @@ func TestNativeWorkspaceNavigationAndQuote(t *testing.T) {
 	if get(contentsFields[17]) != beforeDraft {
 		t.Fatal("cancel modified draft")
 	}
+	contentsRefresh() // Discard the uncommitted deck draft before switching editors.
 	for _, tc := range []struct {
 		button int
 		kind   string
