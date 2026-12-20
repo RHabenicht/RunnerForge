@@ -1,12 +1,14 @@
 # RunnerForge
 
+> All projects here are works in progress. Downloads are test builds; features, data, and interfaces may change as development continues. Feedback and bug reports are welcome.
+
 Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.0 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt.
 
 ## Downloads
 
-- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261217/RunnerForge-installer.zip) — extract it and run `RunnerForge-Setup-0.2.0.exe` to install RunnerForge with desktop and Start menu shortcuts.
-- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261217/RunnerForge-Standalone.zip) — extract it and run `RunnerForge.exe` without installing.
-- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261217/RunnerForge-source.zip) — current source and build scripts.
+- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220/RunnerForge-installer.zip) — extract it and run `RunnerForge-Setup-0.2.0.exe` to install RunnerForge with desktop and Start menu shortcuts.
+- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220/RunnerForge-Standalone.zip) — extract it and run `RunnerForge.exe` without installing.
+- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220/RunnerForge-source.zip) — current source and build scripts.
 
 ## RunnerForge (New Shadowrun 3 Character Generator) – Community Update
 
