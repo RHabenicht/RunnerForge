@@ -92,6 +92,10 @@ const (
 	ID_BP_BUDGET        = 267
 	ID_BP_MAGIC         = 268
 	ID_BP_RESOURCES     = 269
+	ID_SKILLRATING_UP   = 270
+	ID_SKILLRATING_DOWN = 271
+	ID_ATTR_UP          = 272
+	ID_ATTR_DOWN        = 278
 )
 
 var (
@@ -188,10 +192,11 @@ func send(hwnd uintptr, m uint32, w, l uintptr) uintptr {
 	r, _, _ := procSend.Call(hwnd, uintptr(m), w, l)
 	return r
 }
+
 // Win32 returns -1 for an empty list or combo selection. On 64-bit Windows
 // syscall.Proc.Call sign-extends that value, so compare its low 32 bits.
 func invalidSelection(index uintptr) bool { return uint32(index) == LB_ERR }
-func set(hwnd uintptr, s string) { procSet.Call(hwnd, uintptr(unsafe.Pointer(ptr(s)))) }
+func set(hwnd uintptr, s string)          { procSet.Call(hwnd, uintptr(unsafe.Pointer(ptr(s)))) }
 func get(hwnd uintptr) string {
 	if hwnd == 0 {
 		return ""
@@ -373,11 +378,17 @@ func setupUI() {
 	for i, k := range attrs {
 		label(ID_ATTR_LABEL+i, k, 0)
 		edit(strconv.Itoa(app.char.Attributes[k]), 0, 0, 1, 1, ID_ATTR+i, false)
+		button("▲", 0, 0, 1, 1, ID_ATTR_UP+i)
+		button("▼", 0, 0, 1, 1, ID_ATTR_DOWN+i)
+		label(ID_ATTR_COST+i, "", 0)
 	}
 	label(ID_SKILL_LABEL, "Skill name (exact)", 0)
 	edit("", 0, 0, 1, 1, ID_SKILLNAME, false)
 	label(ID_SKILL_RATING_LABEL, "Rating", 0)
 	edit("1", 0, 0, 1, 1, ID_SKILLRATING, false)
+	button("▲", 0, 0, 1, 1, ID_SKILLRATING_UP)
+	button("▼", 0, 0, 1, 1, ID_SKILLRATING_DOWN)
+	label(ID_SKILL_COST, "Cost: —", 0)
 	button("Add skill", 0, 0, 1, 1, ID_SKILL)
 	button("Browse skills…", 0, 0, 1, 1, ID_BROWSE_SKILLS)
 	button("Validate", 0, 0, 1, 1, ID_CALC)
@@ -403,6 +414,11 @@ func setupUI() {
 	edit("", 0, 0, 1, 1, ID_GM_PRICE, false)
 	label(ID_CATALOG_RATING_LABEL, "Skill rating", 0)
 	edit("1", 0, 0, 1, 1, ID_CATALOG_RATING, false)
+	button("▲", 0, 0, 1, 1, ID_CATALOG_RATING_UP)
+	button("▼", 0, 0, 1, 1, ID_CATALOG_RATING_DOWN)
+	label(ID_CATALOG_COST, "", 0)
+	label(ID_SPEND_LINE, "", 0)
+	label(ID_RESOURCE_LINE, "", 0)
 	button("Add selected item", 0, 0, 1, 1, ID_ADD)
 	button("Area Knowledge…", 0, 0, 1, 1, ID_AREA_KNOWLEDGE)
 	button("Enter custom weapon…", 0, 0, 1, 1, ID_CUSTOM_WEAPON)
@@ -416,7 +432,7 @@ func setupUI() {
 func (a *application) populate() {
 	a.loading = true
 	a.resetGMApproval()
-	defer func() { a.loading = false; a.dirty = false; refreshMainPage(); a.updateStatus() }()
+	defer func() { a.loading = false; a.dirty = false; refreshMainPage(); a.updateOverview(); a.updateStatus() }()
 	set(a.controls[ID_NAME], a.char.Name)
 	checked := uintptr(0)
 	if a.char.StressRules {
@@ -522,9 +538,146 @@ func (a *application) update() {
 	a.updateStatus()
 }
 func (a *application) updateOverview() {
-	set(a.controls[ID_SUMMARY], a.char.Summary())
-	set(a.controls[ID_FUNDS_VALUE], fmt.Sprintf("¥%d", a.char.ResourceBudget()-a.char.ResourceAllocation().Spent))
-	set(a.controls[ID_ESSENCE_VALUE], fmt.Sprintf("%.2f", a.char.Essence()))
+	ch := a.char
+	valid := true
+	if currentPage == 0 && !a.loading {
+		ch, valid = a.creationPreview()
+	}
+	if valid {
+		set(a.controls[ID_SUMMARY], ch.Summary())
+	} else {
+		set(a.controls[ID_SUMMARY], "Finish the numeric entry to update the overview.\r\n\r\n"+a.char.Summary())
+	}
+	set(a.controls[ID_FUNDS_VALUE], fmt.Sprintf("¥%d", ch.ResourceBudget()-ch.ResourceAllocation().Spent))
+	set(a.controls[ID_ESSENCE_VALUE], fmt.Sprintf("%.2f", ch.Essence()))
+	a.refreshSpendPreview(ch, valid)
+}
+
+// Creation controls are a draft until Save, Validate, or another explicit
+// action applies them. Copy the maps so a live preview cannot alter the save.
+func (a *application) creationPreview() (*srcapp.Character, bool) {
+	ch := *a.char
+	ch.Attributes = make(map[string]int, len(a.char.Attributes))
+	for k, v := range a.char.Attributes {
+		ch.Attributes[k] = v
+	}
+	ch.Priority = make(map[string]string, len(a.char.Priority))
+	for k, v := range a.char.Priority {
+		ch.Priority[k] = v
+	}
+	ch.Name = get(a.controls[ID_NAME])
+	ch.MagicType = comboVal(ID_BP_MAGIC)
+	if race := comboVal(ID_RACE); race != "" {
+		ch.Race = race
+	}
+	valid := true
+	if comboVal(ID_METHOD) == "Build Points" {
+		budget, err := strconv.Atoi(strings.TrimSpace(get(a.controls[ID_BP_BUDGET])))
+		if err != nil || budget < 1 {
+			valid = false
+		}
+		resources, _ := strconv.Atoi(comboVal(ID_BP_RESOURCES))
+		ch.BuildPoints = &srcapp.BuildPointAllocation{Budget: budget, Resources: resources, Magic: ch.MagicType, ExtraKnowledge: extraKnowledge(a.char)}
+	} else {
+		ch.BuildPoints = nil
+	}
+	for i, k := range pri {
+		ch.Priority[k] = comboVal(ID_PRIORITY + i)
+	}
+	for i, k := range attrs {
+		n, err := strconv.Atoi(strings.TrimSpace(get(a.controls[ID_ATTR+i])))
+		if err != nil || n < 1 || n > 6 {
+			valid = false
+			set(a.controls[ID_ATTR_COST+i], "—")
+			continue
+		}
+		ch.Attributes[k] = n
+		if ch.BuildPoints == nil {
+			set(a.controls[ID_ATTR_COST+i], fmt.Sprintf("%d pts", n))
+		} else {
+			set(a.controls[ID_ATTR_COST+i], fmt.Sprintf("%d BP", n*2))
+		}
+	}
+	return &ch, valid
+}
+
+func (a *application) refreshSpendPreview(ch *srcapp.Character, valid bool) {
+	if !valid {
+		set(a.controls[ID_SPEND_LINE], "Finish the numeric entry for current totals")
+		set(a.controls[ID_RESOURCE_LINE], "")
+	} else {
+		if ch.BuildPoints != nil {
+			set(a.controls[ID_SPEND_LINE], fmt.Sprintf("Attr %d BP  •  Skills %d BP  •  Total %d/%d BP", 2*ch.AttributeSpent(), ch.SkillSpent(), ch.BuildPointSpent(), ch.BuildPoints.Budget))
+		} else {
+			set(a.controls[ID_SPEND_LINE], fmt.Sprintf("Attributes %d / %d  •  Skills %d / %d", ch.AttributeSpent(), ch.AttributeBudget(), ch.SkillSpent(), ch.SkillBudget()))
+		}
+		spent := ch.ResourceAllocation().Spent
+		set(a.controls[ID_RESOURCE_LINE], fmt.Sprintf("Resources ¥%d spent / ¥%d  •  ¥%d left", spent, ch.ResourceBudget(), ch.ResourceBudget()-spent))
+	}
+	a.refreshQuickSkillCost(ch)
+	a.refreshCatalogSkillCost(ch)
+}
+
+func (a *application) refreshQuickSkillCost(ch *srcapp.Character) {
+	name := strings.TrimSpace(get(a.controls[ID_SKILLNAME]))
+	rating, err := strconv.Atoi(strings.TrimSpace(get(a.controls[ID_SKILLRATING])))
+	label := "Cost: —"
+	if name != "" && err == nil && rating >= 1 && rating <= 6 {
+		var skill *srcapp.Rated
+		if area, typed := srcapp.AreaKnowledgePlace(name); typed {
+			if candidate, e := srcapp.NewAreaKnowledgeSkill(area, rating); e == nil {
+				skill = &candidate
+			}
+		} else {
+			for _, item := range a.catalog.SearchPlayer(name, "skills", 6000) {
+				if strings.EqualFold(item.Name, name) {
+					if skill != nil {
+						skill = nil // Ambiguous name; choose in the catalog.
+						break
+					}
+					linked, _ := item.Fields["linked_attribute"].(string)
+					candidate := srcapp.Rated{Name: item.Name, Category: item.Category, LinkedAttribute: linked, Rating: rating}
+					skill = &candidate
+				}
+			}
+		}
+		if skill != nil {
+			if cost, ok := ch.SkillPointCost(*skill); ok {
+				label = fmt.Sprintf("Cost: %d pts", cost)
+			}
+		}
+	}
+	set(a.controls[ID_SKILL_COST], label)
+}
+
+func (a *application) refreshCatalogSkillCost(ch *srcapp.Character) {
+	label := ""
+	if item, selected := a.selectedCatalogItem(); selected && item.Kind == "skills" {
+		rating, err := strconv.Atoi(strings.TrimSpace(get(a.controls[ID_CATALOG_RATING])))
+		if err == nil && rating >= 1 && rating <= 6 {
+			linked, _ := item.Fields["linked_attribute"].(string)
+			if cost, ok := ch.SkillPointCost(srcapp.Rated{Name: item.Name, Category: item.Category, LinkedAttribute: linked, Rating: rating}); ok {
+				label = fmt.Sprintf("Cost: %d %s pts", cost, srcapp.Rated{Name: item.Name, Category: item.Category}.Class())
+			}
+		}
+	}
+	set(a.controls[ID_CATALOG_COST], label)
+}
+
+func stepRating(hwnd uintptr, delta, minimum, maximum int) bool {
+	previous := get(hwnd)
+	value, err := strconv.Atoi(strings.TrimSpace(previous))
+	if err != nil {
+		value = minimum
+	} else {
+		value = max(minimum, min(maximum, value+delta))
+	}
+	next := strconv.Itoa(value)
+	if next == previous {
+		return false
+	}
+	set(hwnd, next)
+	return true
 }
 func (a *application) updateStatus() {
 	status := "Ready"
@@ -585,6 +738,9 @@ func (a *application) refreshCatalogSelection() {
 	skill := selected && item.Kind == "skills"
 	mainVisible(ID_CATALOG_RATING_LABEL, currentPage == 1 && skill)
 	mainVisible(ID_CATALOG_RATING, currentPage == 1 && skill)
+	mainVisible(ID_CATALOG_RATING_UP, currentPage == 1 && skill)
+	mainVisible(ID_CATALOG_RATING_DOWN, currentPage == 1 && skill)
+	mainVisible(ID_CATALOG_COST, currentPage == 1 && skill)
 	user32.NewProc("EnableWindow").Call(a.controls[ID_ADD], boolToUintptr(selected))
 	if !selected {
 		set(a.controls[ID_ITEM_DETAILS], "Select a result to see its stats and source.\r\n\r\nType in the search box to filter the list. Choose a category to narrow it further.")
@@ -601,6 +757,7 @@ func (a *application) refreshCatalogSelection() {
 		set(a.controls[ID_ITEM_DETAILS], catalogItemDetails(*item, a.catalog.Books, linked))
 	}
 	a.refreshGMApproval()
+	a.refreshCatalogSkillCost(a.char)
 }
 
 func boolToUintptr(value bool) uintptr {
@@ -968,6 +1125,7 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			}
 			refreshMainPage()
 			layoutCurrentWindow()
+			app.updateOverview()
 		} else if id == ID_RESULTS && notif == 1 {
 			app.resetGMApproval()
 			app.refreshCatalogSelection()
@@ -976,7 +1134,21 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		} else if id == ID_GM_APPROVAL || id == ID_GM_PRICE {
 			// Acquisition input is transient; approval is saved only on the purchased item.
 		} else if id == ID_CATALOG_RATING {
-			// Rating is applied when the selected skill is added.
+			if notif == EN_CHANGE && !app.loading {
+				app.refreshCatalogSkillCost(app.char)
+			}
+		} else if id >= ID_ATTR_UP && id < ID_ATTR_UP+len(attrs) && notif == 0 {
+			stepRating(app.controls[ID_ATTR+id-ID_ATTR_UP], 1, 1, 6)
+		} else if id >= ID_ATTR_DOWN && id < ID_ATTR_DOWN+len(attrs) && notif == 0 {
+			stepRating(app.controls[ID_ATTR+id-ID_ATTR_DOWN], -1, 1, 6)
+		} else if id == ID_SKILLRATING_UP && notif == 0 {
+			stepRating(app.controls[ID_SKILLRATING], 1, 1, 6)
+		} else if id == ID_SKILLRATING_DOWN && notif == 0 {
+			stepRating(app.controls[ID_SKILLRATING], -1, 1, 6)
+		} else if id == ID_CATALOG_RATING_UP && notif == 0 {
+			stepRating(app.controls[ID_CATALOG_RATING], 1, 1, 6)
+		} else if id == ID_CATALOG_RATING_DOWN && notif == 0 {
+			stepRating(app.controls[ID_CATALOG_RATING], -1, 1, 6)
 		} else if id == ID_STRESS_RULES && notif == 0 && !app.loading {
 			app.dirty = true
 			app.update()
@@ -987,6 +1159,9 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			app.updateStatus()
 			if id == ID_METHOD {
 				refreshMainPage()
+			}
+			if currentPage == 0 {
+				app.updateOverview()
 			}
 		}
 		return 0

@@ -138,13 +138,20 @@ func selectContentCombo(id int, value string) {
 }
 func contentsRefresh() {
 	contentsLoading = true
-	defer func() { contentsLoading = false }()
+	defer func() { contentsLoading = false; layoutContentFields() }()
 	list := contentsFields[2]
 	send(list, LB_RESETCONTENT, 0, 0)
 	if contentsGroup == "Skills" {
 		longest := 0
 		for _, s := range app.char.Skills {
 			label := fmt.Sprintf("%s  %d  [%s]", s.Name, s.Rating, app.char.SkillLinkDisplay(s))
+			if !app.char.Career {
+				if cost, ok := app.char.SkillPointCost(s); ok {
+					label += fmt.Sprintf("  •  %d %s pts", cost, s.Class())
+				} else {
+					label += "  •  cost pending"
+				}
+			}
 			if specs := s.SpecializationText(); specs != "" {
 				label += " (" + specs + ")"
 			}
@@ -152,6 +159,7 @@ func contentsRefresh() {
 			longest = max(longest, len([]rune(label)))
 		}
 		send(list, 0x0194, uintptr(longest*9+20), 0) // horizontal extent
+		set(contentsFields[116], skillSpendSummary(app.char, false))
 	} else if contentsGroup == "Skill list" {
 		longest := 0
 		for _, skill := range app.skillList.Skills {
@@ -211,6 +219,13 @@ func contentsRefresh() {
 func contentsLoad() {
 	enable := user32.NewProc("EnableWindow")
 	procShow.Call(contentsFields[109], 0)
+	skillControls := uintptr(0)
+	if contentsGroup == "Skills" && !app.char.Career {
+		skillControls = SW_SHOW
+	}
+	for _, id := range []int{116, 117, 118} {
+		procShow.Call(contentsFields[id], skillControls)
+	}
 	for _, id := range []int{107, 108, 111, 112, 113} {
 		show := uintptr(0)
 		if contentsGroup == "Skill list" {
@@ -452,6 +467,7 @@ func contentsLoad() {
 		} else {
 			set(contentsLabels[14], "Linked attribute: "+app.char.SkillLinkDisplay(s)+" (blank = catalog)")
 		}
+		refreshSkillDraftCost()
 	} else {
 		p := srcapp.Possession{Quantity: 1}
 		list := *app.char.Possessions(contentsGroup)
@@ -508,6 +524,58 @@ func extraKnowledge(ch *srcapp.Character) int {
 		return ch.BuildPoints.ExtraKnowledge
 	}
 	return 0
+}
+func skillSpendSummary(ch *srcapp.Character, preview bool) string {
+	allocation := ch.SkillAllocation()
+	active := fmt.Sprintf("Active %d/%d", allocation.Active, ch.SkillBudget())
+	if ch.BuildPoints != nil {
+		active = fmt.Sprintf("Active %d BP", allocation.Active)
+	}
+	if preview {
+		active += " after Apply"
+	}
+	return fmt.Sprintf("%s  •  Knowledge %d/%d\r\nLanguages %d/%d (excess uses Knowledge)", active, allocation.Knowledge, allocation.KnowledgeBudget, allocation.Language, allocation.LanguageBudget)
+}
+func refreshSkillDraftCost() {
+	if contentsGroup != "Skills" {
+		return
+	}
+	if app.char.Career {
+		set(contentsLabels[11], "Base rating (career increases use karma)")
+		return
+	}
+	rating, err := strconv.Atoi(strings.TrimSpace(get(contentsFields[11])))
+	skill := srcapp.Rated{
+		Name: strings.TrimSpace(get(contentsFields[10])), Rating: rating,
+		Category:        strings.TrimSpace(get(contentsFields[12])),
+		Specialization:  strings.TrimSpace(get(contentsFields[13])),
+		LinkedAttribute: strings.TrimSpace(get(contentsFields[14])),
+	}
+	set(contentsFields[116], skillSpendSummary(app.char, false))
+	if err != nil || rating < 1 || rating > 6 || skill.PurchasedRating() > 6 || skill.Name == "" {
+		set(contentsLabels[11], "Base rating (enter a skill to see its point cost)")
+		return
+	}
+	cost, ok := app.char.SkillPointCost(skill)
+	if !ok {
+		set(contentsLabels[11], "Base rating (choose a linked attribute for its cost)")
+		return
+	}
+	change := cost
+	if contentsIndex >= 0 && contentsIndex < len(app.char.Skills) {
+		if old, valid := app.char.SkillPointCost(app.char.Skills[contentsIndex]); valid && app.char.Skills[contentsIndex].Class() == skill.Class() {
+			change -= old
+		}
+	}
+	set(contentsLabels[11], fmt.Sprintf("Base rating  •  %d %s points (%+d change)", cost, skill.Class(), change))
+	draft := *app.char
+	draft.Skills = append([]srcapp.Rated(nil), app.char.Skills...)
+	if contentsIndex >= 0 && contentsIndex < len(draft.Skills) {
+		draft.Skills[contentsIndex] = skill
+	} else {
+		draft.Skills = append(draft.Skills, skill)
+	}
+	set(contentsFields[116], skillSpendSummary(&draft, true))
 }
 func contentsApply() error {
 	if contentsGroup == "Skill list" {
@@ -867,6 +935,9 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			}
 		}
 		contentCtl(hwnd, "STATIC", "", 0, 265, 603, 210, 25, 112)
+		contentCtl(hwnd, "STATIC", "", 0, 18, 603, 230, 46, 116)
+		contentCtl(hwnd, "BUTTON", "▲", WS_TABSTOP, 0, 0, 20, 14, 117)
+		contentCtl(hwnd, "BUTTON", "▼", WS_TABSTOP, 0, 0, 20, 13, 118)
 		contentsFields[200] = hwnd
 		contentsRefresh()
 		return 0
@@ -904,6 +975,9 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			if contentsGroup == "Skills" && (id == 10 || id == 12 || id == 14) {
 				skill := srcapp.Rated{Name: strings.TrimSpace(get(contentsFields[10])), Category: strings.TrimSpace(get(contentsFields[12])), LinkedAttribute: strings.TrimSpace(get(contentsFields[14]))}
 				set(contentsLabels[14], "Linked attribute: "+app.char.SkillLinkDisplay(skill)+" (blank = catalog)")
+			}
+			if contentsGroup == "Skills" {
+				refreshSkillDraftCost()
 			}
 		}
 		if !contentsLoading && id == 109 && notification == 0 { // BN_CLICKED
@@ -954,6 +1028,14 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			}
 		}
 		switch id {
+		case 117, 118:
+			if contentsGroup == "Skills" && !app.char.Career && notification == 0 {
+				delta := 1
+				if id == 118 {
+					delta = -1
+				}
+				stepRating(contentsFields[11], delta, 1, 6)
+			}
 		case 107:
 			if contentsGroup == "Skill list" && contentsMayDiscard(hwnd) {
 				path := pickFile(false, "Skill lists (*.json;*.csv)\x00*.json;*.csv\x00\x00", "")
