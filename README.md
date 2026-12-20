@@ -6,9 +6,9 @@ Standalone Shadowrun Third Edition character generator for Windows 10/11. Versio
 
 ## Downloads
 
-- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220/RunnerForge-installer.zip) — extract it and run `RunnerForge-Setup-0.2.0.exe` to install RunnerForge with desktop and Start menu shortcuts.
-- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220/RunnerForge-Standalone.zip) — extract it and run `RunnerForge.exe` without installing.
-- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220/RunnerForge-source.zip) — current source and build scripts.
+- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-installer.zip) — extract it and run `RunnerForge-Setup-0.2.0.exe` to install RunnerForge with desktop and Start menu shortcuts.
+- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-Standalone.zip) — extract it and run `RunnerForge.exe` without installing.
+- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-source.zip) — current source and build scripts.
 
 ## RunnerForge (New Shadowrun 3 Character Generator) – Community Update
 
@@ -72,6 +72,8 @@ The **Skill lists…** button manages skills shared across characters. Add a nam
 Starting ghouls: choose Build Points, build the ordinary character, then open **Edit character… → Ghoul creation**. Enter the actual third-stage Willpower (6) test successes (two extra dice, no Karma). The editor offers the explicit GM-approved two-point attribute alternative. Purchases remain stored before transformation; final attributes, racial limits, Essence, Magic and skill costs use the applicable rules. Starting cyberware is assumed installed after transformation and costs double Essence. Choices lock when beginning a career. Career-acquired infection, geasa and combat/condition effects are not automated.
 
 Shapeshifters: open **Edit character… → Shapeshifter creation**, choose a species and buy its animal physical attributes separately. Main-window attributes are human-form purchases. Select the active form and movement there; both forms are saved and exported. Skill costs use human form. Resources are fixed at ¥5,000; cyberware and free starting contacts are disallowed. After career start, **Raise attribute** advances the active form only. Seals require an explicit GM interpretation of the conflicting printed tables. See [source decisions and implementation limits](docs/SPECIAL_CHARACTERS_2026-11-13.md).
+
+Albinism: check **Albino (Companion)** on Character setup and select one required Flaw. The character receives +1 Willpower and +1 racial-modified Willpower limit; the sheet records the mild sunlight allergy and chosen Flaw. The required Flaw grants no Build Points. The choice is saved with the character, independently of race and shapeshifter form. Legacy `.sr3` imports preserve the Albino checkbox and ask you to select the required Flaw.
 
 ## Cyberlimb installation
 

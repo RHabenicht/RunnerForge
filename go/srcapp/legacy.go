@@ -60,6 +60,10 @@ func ParseLegacy(text string) (*Character, error) {
 		c.Race = "Human"
 		c.LegacyWarnings = append(c.LegacyWarnings, "unrecognized race in original")
 	}
+	if flag := strings.ToLower(strings.TrimSpace(m["Race"]["chkAlbino"])); flag == "true" || flag == "1" || flag == "-1" {
+		c.Albino = true
+		c.LegacyWarnings = append(c.LegacyWarnings, "Albino setting imported; choose its required free Flaw (original AlbinoSel: "+m["Race"]["AlbinoSel"]+")")
+	}
 	for _, k := range attributeKeys {
 		val := strings.Split(m["Attributes"][k], "|")[0]
 		if n, e := strconv.Atoi(strings.TrimSpace(val)); e == nil {

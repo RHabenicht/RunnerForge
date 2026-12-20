@@ -157,6 +157,8 @@ type Possession struct {
 }
 type Character struct {
 	StressRules          bool                  `json:"stress_rules,omitempty"`
+	Albino               bool                  `json:"albino,omitempty"`
+	AlbinoFlaw           string                `json:"albino_flaw,omitempty"`
 	DeckLoadout          *DeckLoadout          `json:"deck_loadout,omitempty"`
 	WiredActiveLevel     *int                  `json:"wired_active_level,omitempty"`
 	MatrixSetup          *MatrixSetup          `json:"matrix_setup,omitempty"`
@@ -423,6 +425,7 @@ func (ch *Character) Validate() []string {
 	issues = append(issues, sensoryIssues...)
 	issues = append(issues, ch.GhoulIssues()...)
 	issues = append(issues, ch.ShapeshifterIssues()...)
+	issues = append(issues, ch.AlbinoIssues()...)
 	if !ch.Career {
 		_, edgeIssues := ch.EdgeFlawPoints()
 		issues = append(issues, edgeIssues...)
@@ -650,6 +653,9 @@ func (ch *Character) Summary() string {
 	fmt.Fprintf(&sb, "Name: %s\r\nSR3 • %s\r\n", ch.Name, ch.Race)
 	if traits := ch.RacialTraits(); traits != "" {
 		fmt.Fprintf(&sb, "Racial traits: %s\r\n", traits)
+	}
+	if albino := ch.AlbinoDescription(); albino != "" {
+		fmt.Fprintf(&sb, "%s\r\n", albino)
 	}
 	if description := ch.GhoulDescription(); description != "" {
 		fmt.Fprintf(&sb, "%s\r\n", description)

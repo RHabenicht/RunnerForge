@@ -76,7 +76,7 @@ var ghoulCommon = map[string]int{"Body": 2, "Strength": 1, "Charisma": -1, "Inte
 
 func (ch *Character) ordinaryAttribute(name string) int {
 	race, _ := ch.raceDefinition()
-	return ch.Attributes[name] + race.Modifiers[name] + ch.bonusAttributePoint(name)
+	return ch.Attributes[name] + race.Modifiers[name] + ch.bonusAttributePoint(name) + ch.albinoWillpower(name)
 }
 
 func (ch *Character) ghoulAttribute(name string) int {
@@ -125,7 +125,7 @@ func (ch *Character) RacialModifiedLimit(name string) int {
 		return ch.formLimit(name, ch.Shapeshifter.Form)
 	}
 	race, _ := ch.raceDefinition()
-	n := 6 + race.Modifiers[name]
+	n := 6 + race.Modifiers[name] + ch.albinoWillpower(name)
 	if ch.Ghoul != nil {
 		n += ghoulCommon[name]
 	}

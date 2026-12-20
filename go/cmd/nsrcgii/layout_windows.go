@@ -61,6 +61,9 @@ const (
 	ID_SKILL_COST           = 376
 	ID_SPEND_LINE           = 377
 	ID_RESOURCE_LINE        = 378
+	ID_ALBINO               = 379
+	ID_ALBINO_FLAW_LABEL    = 380
+	ID_ALBINO_FLAW          = 381
 )
 
 var currentPage int
@@ -120,9 +123,12 @@ func refreshMainPage() {
 		return
 	}
 	setup := currentPage == 0
-	for _, id := range []int{ID_NAME, ID_RACE, ID_NAME_LABEL, ID_RACE_LABEL, ID_METHOD, ID_METHOD_LABEL, ID_BP_MAGIC, ID_MAGIC_LABEL, ID_ATTR_TITLE, ID_SKILL_LABEL, ID_SKILLNAME, ID_SKILL_RATING_LABEL, ID_SKILLRATING, ID_SKILLRATING_UP, ID_SKILLRATING_DOWN, ID_SKILL_COST, ID_SKILL, ID_BROWSE_SKILLS, ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE, ID_SKILL_LIST, ID_OPTIONAL_RULES_LABEL, ID_STRESS_RULES, ID_SPEND_LINE, ID_RESOURCE_LINE} {
+	for _, id := range []int{ID_NAME, ID_RACE, ID_NAME_LABEL, ID_RACE_LABEL, ID_METHOD, ID_METHOD_LABEL, ID_BP_MAGIC, ID_MAGIC_LABEL, ID_ATTR_TITLE, ID_SKILL_LABEL, ID_SKILLNAME, ID_SKILL_RATING_LABEL, ID_SKILLRATING, ID_SKILLRATING_UP, ID_SKILLRATING_DOWN, ID_SKILL_COST, ID_SKILL, ID_BROWSE_SKILLS, ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE, ID_SKILL_LIST, ID_OPTIONAL_RULES_LABEL, ID_STRESS_RULES, ID_ALBINO, ID_SPEND_LINE, ID_RESOURCE_LINE} {
 		mainVisible(id, setup)
 	}
+	albino := setup && send(app.controls[ID_ALBINO], BM_GETCHECK, 0, 0) == BST_CHECKED
+	mainVisible(ID_ALBINO_FLAW_LABEL, albino)
+	mainVisible(ID_ALBINO_FLAW, albino)
 	bp := comboVal(ID_METHOD) == "Build Points"
 	for i := range pri {
 		mainVisible(ID_PRIORITY+i, setup && !bp)
@@ -235,7 +241,10 @@ func resizeMain(width, height int) {
 		mainPlace([]int{ID_CALC, ID_EDIT_RACE, ID_CUSTOM_RACE, ID_SKILL_LIST}[i], r.x, r.y, r.w, r.h)
 	}
 	mainPlace(ID_OPTIONAL_RULES_LABEL, x, 524, w, 24)
-	mainPlace(ID_STRESS_RULES, x, 550, w, 26)
+	mainPlace(ID_STRESS_RULES, x, 550, w/2-6, 26)
+	mainPlace(ID_ALBINO, x+w/2, 550, w/2, 26)
+	mainPlace(ID_ALBINO_FLAW_LABEL, x, 581, 110, 20)
+	mainPlace(ID_ALBINO_FLAW, x+115, 577, w-115, 145)
 	sw := w - 190
 	mainPlace(ID_SEARCH_LABEL, x, 168, sw, 20)
 	mainPlace(ID_SEARCHTEXT, x, 190, sw, 27)
