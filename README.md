@@ -2,13 +2,13 @@
 
 > All projects here are works in progress. Downloads are test builds; features, data, and interfaces may change as development continues. Feedback and bug reports are welcome.
 
-Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.0 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt.
+Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.43 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt. The [version history](docs/VERSION_HISTORY.md) explains the revision count from the original 0.2.0 installer.
 
 ## Downloads
 
-- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-0.2.0-dev-20261220-albino-installer.zip) — extract it and run `RunnerForge-Setup-0.2.0.exe` to install RunnerForge with desktop and Start menu shortcuts.
-- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-0.2.0-dev-20261220-albino-standalone.zip) — extract it and run `RunnerForge.exe` without installing.
-- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-0.2.0-dev-20261220-albino-source.zip) — current source and build scripts.
+- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.43/RunnerForge-0.2.43-installer.zip) — extract it and run `RunnerForge-Setup-0.2.43.exe` to install RunnerForge with desktop and Start menu shortcuts.
+- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.43/RunnerForge-0.2.43-standalone.zip) — extract it and run `RunnerForge.exe` without installing.
+- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.43/RunnerForge-0.2.43-source.zip) — current source and build scripts.
 
 ## RunnerForge (New Shadowrun 3 Character Generator) – Community Update
 
@@ -95,7 +95,7 @@ Historical CI tests used Windows Server 2022 to exercise native controls, PDF ou
 
 ## Catalog and limits
 
-The current development catalog loads 6,518 base records plus 38 curated supplement entries (6,556 unique IDs), including 69 vehicle rows checked against *Rigger 3 Revised* (11 bikes and 58 cars). The quarantine archive contains 2,564 records, of which 24 have reviewed active counterparts. See [vehicle catalog audit](docs/VEHICLE_CATALOG_AUDIT_2026-12-06.md) for the remaining source checks. Source filtering alone does not establish that each record was verified against its book.
+The current development catalog loads 6,701 active entries, including vehicles checked against *Rigger 3 Revised* and the 12 newly checked SR3 core and *Man & Machine* gear entries. See the [vehicle audit](docs/VEHICLE_CATALOG_AUDIT_2026-12-06.md) and [PySRCG comparison](docs/PYSRCG_REVIEW_2026-12-21.md) for source checks and remaining gaps. Source filtering alone does not establish that each record was verified against its book.
 
 On the Catalog page, choose **Enter custom weapon…** or **Enter custom vehicle…** to record an item made in the shop. Enter its name, shop price, statistics and modifications manually, then check **Authorize custom weapon/vehicle shop import** before applying. The entry appears in Gear or Vehicles with its authorization and manual details on the character sheet. It does not change the published catalog.
 

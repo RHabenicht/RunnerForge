@@ -17,7 +17,7 @@ import (
 	"strings"
 )
 
-//go:embed catalog.json equipment_supplement.json skill_supplement.json printed_r3r_vehicles.json printed_r3r_gear.json
+//go:embed catalog.json equipment_supplement.json skill_supplement.json printed_r3r_vehicles.json printed_r3r_gear.json verified_sr3_core_mm_gear.json
 var embeddedCatalog embed.FS
 
 type Book struct {
@@ -55,6 +55,14 @@ func LoadCatalogue() (*Catalogue, error) {
 		return nil, e
 	}
 	for n := range x.Entries {
+		if x.Entries[n].ID == 5938 { // Pintle Mount, SR3 p.312; retain the legacy catalog ID.
+			x.Entries[n].Category = "Vehicle Gear / Weapon mounts"
+			x.Entries[n].Fields["Availability"] = "4/96hrs"
+			x.Entries[n].Fields["Street Index"] = "1.5"
+			x.Entries[n].Fields["Legal"] = "Legal"
+			x.Entries[n].Fields["RC"] = "2"
+			x.Entries[n].Fields["Source correction"] = "Shadowrun, Third Edition p.312"
+		}
 		if raw, ok := verifiedLegality[x.Entries[n].ID]; ok {
 			x.Entries[n].Fields["LegalCode"] = raw
 			x.Entries[n].Fields["Legality verification"] = "Man & Machine pp. 36, 38–39"

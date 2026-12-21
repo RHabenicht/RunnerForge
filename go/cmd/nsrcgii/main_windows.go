@@ -120,7 +120,7 @@ var (
 	procUpdate    = user32.NewProc("UpdateWindow")
 	procModule    = kernel32.NewProc("GetModuleHandleW")
 	procStock     = gdi32.NewProc("GetStockObject")
-	title         = "RunnerForge — Shadowrun Third Edition"
+	title         = "RunnerForge 0.2.43 — Shadowrun Third Edition"
 	window        uintptr
 	app           *application
 )

@@ -1,0 +1,269 @@
+{
+  "books": [],
+  "entries": [
+    {
+      "id": 100201,
+      "name": "Samuvani Criscraft Otter",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "45/6",
+        "Body/Armor": "5/0",
+        "Sig/Autonav": "3/2",
+        "Pilot/Sensor": "—/1",
+        "Cargo/Load": "48/650",
+        "$Cost": "32500",
+        "Availability": "2/48hrs",
+        "Street Index": "1",
+        "Seating": "2 bucket",
+        "Notes": "Five-meter fiberglass open hull.",
+        "Book.Page": "sr3.309"
+      },
+      "sources": [
+        "sr3"
+      ],
+      "origin": "Shadowrun, Third Edition p.309; verified against printed table"
+    },
+    {
+      "id": 100202,
+      "name": "Sendanko Marlin",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "30/3",
+        "Body/Armor": "3/0",
+        "Sig/Autonav": "6/0",
+        "Pilot/Sensor": "—/0",
+        "Cargo/Load": "12/150",
+        "$Cost": "18750",
+        "Availability": "2/2days",
+        "Street Index": "1",
+        "Seating": "2 bucket (front), 1 bench (rear)",
+        "Book.Page": "sr3.309"
+      },
+      "sources": [
+        "sr3"
+      ],
+      "origin": "Shadowrun, Third Edition p.309; verified against printed table"
+    },
+    {
+      "id": 100203,
+      "name": "Hughes WK-2 Stallion",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Rotorcraft",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "190/14",
+        "Body/Armor": "4/0",
+        "Sig/Autonav": "3/3",
+        "Pilot/Sensor": "—/1",
+        "Cargo/Load": "72/1250",
+        "$Cost": "257500",
+        "Availability": "13/13days",
+        "Street Index": "1",
+        "Seating": "2 bucket",
+        "Entry Points": "2 + 1 sliding door",
+        "Book.Page": "sr3.310"
+      },
+      "sources": [
+        "sr3"
+      ],
+      "origin": "Shadowrun, Third Edition p.310; verified against printed table"
+    },
+    {
+      "id": 100204,
+      "name": "Generic Surveillance Drone",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Drones",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "70/9",
+        "Body/Armor": "1/0",
+        "Sig/Autonav": "5/—",
+        "Pilot/Sensor": "2/1",
+        "Cargo/Load": "0/10",
+        "$Cost": "8125",
+        "Availability": "2/24hrs",
+        "Street Index": "1",
+        "Setup/Breakdown": "3 minutes",
+        "Landing/Takeoff": "VTOL",
+        "Other Features": "Remote Control Interface; Rigger Adaptation; thermographic and low-light video scanners",
+        "Book.Page": "sr3.312"
+      },
+      "sources": [
+        "sr3"
+      ],
+      "origin": "Shadowrun, Third Edition p.312; verified against printed table"
+    },
+    {
+      "id": 100205,
+      "name": "External Firmpoint Fixed Mount",
+      "kind": "vehicles",
+      "group": "Vehicle modifications",
+      "category": "Vehicle Gear / Weapon mounts",
+      "fields": {
+        "CF": "1",
+        "Load": "10 kg",
+        "RC": "–1/2",
+        "$Cost": "750",
+        "Availability": "6/7days",
+        "Street Index": "2",
+        "Legal": "3P–V",
+        "Notes": "Mount only; weapon not included.",
+        "Book.Page": "sr3.312"
+      },
+      "sources": [
+        "sr3"
+      ],
+      "origin": "Shadowrun, Third Edition p.312; verified against printed table"
+    },
+    {
+      "id": 100206,
+      "name": "External Hardpoint Fixed Mount",
+      "kind": "vehicles",
+      "group": "Vehicle modifications",
+      "category": "Vehicle Gear / Weapon mounts",
+      "fields": {
+        "CF": "2",
+        "Load": "10 kg",
+        "RC": "–1/2",
+        "$Cost": "2000",
+        "Availability": "6/7days",
+        "Street Index": "2",
+        "Legal": "3P–V",
+        "Notes": "Mount only; weapon not included.",
+        "Book.Page": "sr3.312"
+      },
+      "sources": [
+        "sr3"
+      ],
+      "origin": "Shadowrun, Third Edition p.312; verified against printed table"
+    },
+    {
+      "id": 100207,
+      "name": "Internal Firmpoint Fixed Mount",
+      "kind": "vehicles",
+      "group": "Vehicle modifications",
+      "category": "Vehicle Gear / Weapon mounts",
+      "fields": {
+        "CF": "5",
+        "Load": "10 kg",
+        "RC": "–1/2",
+        "$Cost": "1500",
+        "Availability": "6/7days",
+        "Street Index": "2",
+        "Legal": "3P–V",
+        "Notes": "Mount only; weapon not included.",
+        "Book.Page": "sr3.312"
+      },
+      "sources": [
+        "sr3"
+      ],
+      "origin": "Shadowrun, Third Edition p.312; verified against printed table"
+    },
+    {
+      "id": 100208,
+      "name": "Internal Hardpoint Fixed Mount",
+      "kind": "vehicles",
+      "group": "Vehicle modifications",
+      "category": "Vehicle Gear / Weapon mounts",
+      "fields": {
+        "CF": "7",
+        "Load": "10 kg",
+        "RC": "–1/2",
+        "$Cost": "3000",
+        "Availability": "6/7days",
+        "Street Index": "2",
+        "Legal": "3P–V",
+        "Notes": "Mount only; weapon not included.",
+        "Book.Page": "sr3.312"
+      },
+      "sources": [
+        "sr3"
+      ],
+      "origin": "Shadowrun, Third Edition p.312; verified against printed table"
+    },
+    {
+      "id": 100209,
+      "name": "ASIST Converter (external plug-in)",
+      "kind": "gear",
+      "group": "External electronics",
+      "category": "Electronics / External adapters",
+      "fields": {
+        "$Cost": "50",
+        "Availability": "4/24hrs",
+        "Street Index": "1",
+        "Legal": "Legal",
+        "Notes": "External plug-in module for otaku datajack Matrix access.",
+        "Book.Page": "mm.19"
+      },
+      "sources": [
+        "mm"
+      ],
+      "origin": "Man and Machine p.19; verified against printed table"
+    },
+    {
+      "id": 100210,
+      "name": "Optiscan Remote Adaptor",
+      "kind": "gear",
+      "group": "External electronics",
+      "category": "Electronics / External adapters",
+      "fields": {
+        "$Cost": "2000",
+        "Availability": "8/2wks",
+        "Street Index": "2",
+        "Legal": "3P–N",
+        "Notes": "External device needs DNI equipment and a datajack; line of sight required.",
+        "Book.Page": "mm.15"
+      },
+      "sources": [
+        "mm"
+      ],
+      "origin": "Man and Machine p.15; verified against printed table"
+    },
+    {
+      "id": 100211,
+      "name": "External Transducer",
+      "kind": "gear",
+      "group": "External electronics",
+      "category": "Electronics / External adapters",
+      "fields": {
+        "$Cost": "1000",
+        "Availability": "3/72hrs",
+        "Street Index": "1",
+        "Legal": "Legal",
+        "Notes": "Linked between a datajack and communications device for silent communication.",
+        "Book.Page": "mm.19"
+      },
+      "sources": [
+        "mm"
+      ],
+      "origin": "Man and Machine p.19; verified against printed table"
+    },
+    {
+      "id": 100212,
+      "name": "Induction Adaptor",
+      "kind": "gear",
+      "group": "External electronics",
+      "category": "Electronics / External adapters",
+      "fields": {
+        "$Cost": "100",
+        "Availability": "4/48hrs",
+        "Street Index": "1.5",
+        "Legal": "Legal",
+        "Notes": "Attaches the jack cable to an induction datajack.",
+        "Book.Page": "mm.21"
+      },
+      "sources": [
+        "mm"
+      ],
+      "origin": "Man and Machine p.21; verified against printed table"
+    }
+  ]
+}
