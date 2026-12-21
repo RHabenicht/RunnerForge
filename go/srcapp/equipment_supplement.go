@@ -13,7 +13,7 @@ func (c *Catalogue) loadEquipmentSupplement() error {
 	for _, item := range c.Entries {
 		ids[item.ID] = true
 	}
-	for _, name := range []string{"equipment_supplement.json", "skill_supplement.json", "printed_r3r_vehicles.json", "printed_r3r_gear.json"} {
+	for _, name := range []string{"equipment_supplement.json", "skill_supplement.json", "printed_r3r_vehicles.json", "printed_r3r_gear.json", "verified_sr3_core_mm_gear.json"} {
 		b, err := embeddedCatalog.ReadFile(name)
 		if err != nil {
 			return err
