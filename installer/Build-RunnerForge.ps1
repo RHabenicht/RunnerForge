@@ -11,6 +11,7 @@ function Invoke-Checked([string]$Program, [string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { throw "$Program failed with exit code $LASTEXITCODE" }
 }
 $root = (Resolve-Path -LiteralPath $Source).Path
+$version = (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()
 foreach ($relative in @('README.md','LICENSE','go\go.mod','go\cmd\nsrcgii','installer\RunnerForge.iss')) {
     if (!(Test-Path -LiteralPath (Join-Path $root $relative))) { throw "Source tree missing $relative" }
 }
@@ -19,6 +20,7 @@ if (!(Get-Command go -ErrorAction SilentlyContinue)) { throw 'Install Go (versio
 if (!(Test-Path -LiteralPath $InnoCompiler -PathType Leaf)) { throw 'Install Inno Setup 6 or specify -InnoCompiler.' }
 Push-Location $root
 try {
+    Invoke-Checked 'python' @('tools/check_version.py')
     Invoke-Checked 'python' @('-m','unittest','discover','-s','.','-p','test_*.py')
     Push-Location (Join-Path $root 'go')
     try {
@@ -31,9 +33,9 @@ try {
                 Start-Sleep -Milliseconds 500
                 $p.Refresh()
                 if ($p.HasExited) { throw 'RunnerForge exited before opening a window.' }
-                if ($p.MainWindowHandle -ne 0 -and $p.MainWindowTitle -match '^RunnerForge') { break }
+                if ($p.MainWindowHandle -ne 0 -and $p.MainWindowTitle -like "RunnerForge $version*") { break }
             }
-            if ($p.MainWindowHandle -eq 0 -or $p.MainWindowTitle -notmatch 'RunnerForge') { throw 'RunnerForge main window not found.' }
+            if ($p.MainWindowHandle -eq 0 -or $p.MainWindowTitle -notlike "RunnerForge $version*") { throw 'RunnerForge versioned main window not found.' }
             if (!$p.CloseMainWindow() -or !$p.WaitForExit(10000)) { throw 'RunnerForge did not close normally.' }
         } finally { if (!$p.HasExited) { Stop-Process -Id $p.Id -Force } }
     } finally { Pop-Location }

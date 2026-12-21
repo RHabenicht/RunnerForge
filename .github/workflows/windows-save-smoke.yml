@@ -21,22 +21,24 @@ jobs:
         with:
           go-version-file: go/go.mod
           cache: false
+      - run: python ../tools/check_version.py
       - run: go test -timeout 3m -v ./...
       - run: go vet ./...
       - run: go build -ldflags="-H windowsgui" -o RunnerForge.exe ./cmd/nsrcgii
       - name: Check native window startup
         shell: pwsh
         run: |
+          $version = (Get-Content ..\VERSION -Raw).Trim()
           $p = Start-Process ./RunnerForge.exe -PassThru
           try {
             for ($i = 0; $i -lt 40; $i++) {
               Start-Sleep -Milliseconds 500
               $p.Refresh()
               if ($p.HasExited) { throw "Application exited before opening a window" }
-              if ($p.MainWindowHandle -ne 0 -and $p.MainWindowTitle -match '^RunnerForge') { break }
+              if ($p.MainWindowHandle -ne 0 -and $p.MainWindowTitle -like "RunnerForge $version*") { break }
             }
-            if ($p.MainWindowHandle -eq 0 -or $p.MainWindowTitle -notmatch 'RunnerForge') {
-              throw "RunnerForge main window did not open"
+            if ($p.MainWindowHandle -eq 0 -or $p.MainWindowTitle -notlike "RunnerForge $version*") {
+              throw "RunnerForge $version main window did not open"
             }
             if (-not $p.CloseMainWindow() -or -not $p.WaitForExit(10000)) {
               throw "Application did not close normally"
@@ -59,7 +61,7 @@ jobs:
           retention-days: 1
           name: RunnerForge-Windows-development
           path: |
-            dist/RunnerForge-Setup-0.2.0.exe
+            dist/RunnerForge-Setup-*.exe
             go/RunnerForge.exe
           if-no-files-found: error
 
@@ -80,9 +82,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version=0.2.0-dev-20261220-albino
+          version="$(tr -d '\r\n' < VERSION)"
           git archive --format=zip --prefix=RunnerForge/ -o "RunnerForge-$version-source.zip" HEAD
-          zip -j -9 "RunnerForge-$version-installer.zip" dist/RunnerForge-Setup-0.2.0.exe
+          zip -j -9 "RunnerForge-$version-installer.zip" "dist/RunnerForge-Setup-$version.exe"
           zip -j -9 "RunnerForge-$version-standalone.zip" go/RunnerForge.exe
           for type in source installer standalone; do
             unzip -t "RunnerForge-$version-$type.zip"
@@ -94,7 +96,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          version=0.2.0-dev-20261220-albino
+          version="$(tr -d '\r\n' < VERSION)"
           git add -f RunnerForge-"$version"-*.zip
           git commit -m "Publish RunnerForge $version download ZIPs"
           git push origin HEAD:main
@@ -104,19 +106,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=runnerforge-0.2.0-dev-20261220-albino
-          version=0.2.0-dev-20261220-albino
-          notes="Three versioned downloads from the same tested Windows build: installer, standalone executable, and source code. Includes live attribute, skill, and resource spending previews, plus the saved Albino trait and required Flaw. Extract the installer ZIP and run RunnerForge-Setup-0.2.0.exe to install."
+          version="$(tr -d '\r\n' < VERSION)"
+          tag="runnerforge-$version"
+          notes="Development test build $version. Three downloads from the same tested Windows source: installer, standalone executable, and source code. Includes live spending previews, saved Albino trait, and 12 book-verified SR3 gear additions with a corrected Pintle Mount. Extract the installer ZIP and run RunnerForge-Setup-$version.exe to install. See docs/VERSION_HISTORY.md for the revision count."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" RunnerForge-"$version"-*.zip --clobber
-            for old in RunnerForge-installer.zip RunnerForge-Standalone.zip RunnerForge-source.zip; do
-              gh release delete-asset "$tag" "$old" --yes
-            done
-            gh release edit "$tag" --target "$(git rev-parse HEAD)" --title "RunnerForge 0.2.0 development build" --notes "$notes"
+            gh release edit "$tag" --target "$(git rev-parse HEAD)" --title "RunnerForge $version development build" --notes "$notes"
           else
             gh release create "$tag" \
               RunnerForge-"$version"-*.zip \
               --target "$(git rev-parse HEAD)" --prerelease \
-              --title "RunnerForge 0.2.0 development build" \
+              --title "RunnerForge $version development build" \
               --notes "$notes"
           fi
