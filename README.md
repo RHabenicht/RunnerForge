@@ -6,9 +6,9 @@ Standalone Shadowrun Third Edition character generator for Windows 10/11. Versio
 
 ## Downloads
 
-- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-installer.zip) — extract it and run `RunnerForge-Setup-0.2.0.exe` to install RunnerForge with desktop and Start menu shortcuts.
-- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-Standalone.zip) — extract it and run `RunnerForge.exe` without installing.
-- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-source.zip) — current source and build scripts.
+- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-0.2.0-dev-20261220-albino-installer.zip) — extract it and run `RunnerForge-Setup-0.2.0.exe` to install RunnerForge with desktop and Start menu shortcuts.
+- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-0.2.0-dev-20261220-albino-standalone.zip) — extract it and run `RunnerForge.exe` without installing.
+- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.0-dev-20261220-albino/RunnerForge-0.2.0-dev-20261220-albino-source.zip) — current source and build scripts.
 
 ## RunnerForge (New Shadowrun 3 Character Generator) – Community Update
 
