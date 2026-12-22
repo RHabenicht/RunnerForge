@@ -45,6 +45,7 @@ func skillCatalogCode(name string) string {
 		skillCodes["forgery"] = "INT"
 		skillCodes["ma:juijitsu"] = "STR"
 		skillCodes["ma:kick boxing"] = "STR"
+		skillCodes["fixed-wing aircraft"] = "REA" // SR3 errata v4.1 p.89; old saves
 		cat, err := LoadCatalogue()
 		if err != nil {
 			return
@@ -87,6 +88,9 @@ func (s Rated) Link() string {
 	if s.LinkedAttribute != "" {
 		return s.LinkedAttribute
 	}
+	if _, _, ok := MartialArtsStyle(s.Name); ok {
+		return "Strength"
+	}
 	return map[string]string{"BOD": "Body", "QCK": "Quickness", "STR": "Strength", "CHA": "Charisma", "INT": "Intelligence", "WIL": "Willpower", "REA": "Reaction"}[skillCatalogCode(s.Name)]
 }
 
@@ -123,7 +127,13 @@ func (ch *Character) SkillPointCost(skill Rated) (int, bool) {
 		linked = (ch.skillAttribute("Quickness") + ch.skillAttribute("Intelligence")) / 2
 	}
 	rating := skill.PurchasedRating()
-	return rating + max(0, rating-linked), true
+	cost := rating + max(0, rating-linked)
+	if ch.CannonMartialArts && skill.Class() == "Active" {
+		if _, _, ok := MartialArtsStyle(skill.Name); ok {
+			cost += len(skill.Maneuvers) * 2
+		}
+	}
+	return cost, true
 }
 
 type SkillAllocation struct {
@@ -156,6 +166,14 @@ func (ch *Character) SkillAllocation() SkillAllocation {
 		names[key] = true
 		if name == "" {
 			result.Issues = append(result.Issues, "Skill name is required")
+		}
+		if ch.CannonMartialArts {
+			if strings.EqualFold(name, "Unarmed Combat") {
+				result.Issues = append(result.Issues, "Cannon Companion martial arts replaces Unarmed Combat with a style skill")
+			}
+			if err := ValidateMartialArtsSkill(skill, !ch.Career); err != nil {
+				result.Issues = append(result.Issues, err.Error())
+			}
 		}
 		if !ch.Career && len(skill.AdditionalSpecializations) > 0 {
 			result.Issues = append(result.Issues, "Only one specialization per skill at creation: "+name)

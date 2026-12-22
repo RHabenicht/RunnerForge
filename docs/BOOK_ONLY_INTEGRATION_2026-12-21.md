@@ -1,0 +1,15 @@
+# Book-only SR3 integration — 0.2.44
+
+The NullSheen generator and the permitted `criticalfault/Shadowrun-Character-Generator` source were used to identify features to check. **All new game values and allowed options below were transcribed from Third Edition books or the supplied official SR3 errata.** No NullSheen-only entries, SR2 tables or fan rules were imported.
+
+## Included
+
+- **Rigger 3 Revised pp.160–163:** 17 named watercraft variants, with printed prices, handling and other vehicle fields. The separate design worksheet uses 13 gasoline chassis/power-plant pairs from pp.198 and 202, four improvements from pp.114–115, and final cost/availability from p.113. The player must check the custom import authorization box. Diesel, electric, methane, other chassis, armor, autonav and other modifications are not quoted by this worksheet.
+- **Magic in the Shadows p.170:** 50 ritual material price variants, 40 generic spell-formula price templates, nutrient solution, two FAB-I packages, 20 FAB-II price variants and 10 Guardian Vines price variants. A formula template must be named for a specific printed spell by the player; its legality is left unresolved because the printed rule depends on spell type and Force. Corrected the legacy Semi-precious Gems label and p.170 reference for 33 enchanting material rows.
+- **Cannon Companion pp.74–83, 88–90:** 14 base firearm frames with a checked subset of design options and modifications; 13 searchable martial style skills, their allowed maneuvers, optional creation cost and career Karma cost. The firearm worksheet rejects unsupported options and requires custom import authorization. Martial advantages, disadvantages and combat actions are recorded for reference, not resolved by a combat simulator.
+- **Sprawl Survival Guide pp.128–129:** six-category detailed lifestyle points and monthly price, prepaid month accounting and the Z/E area Space restriction. Lifestyle edges and flaws are not yet computed.
+- **Official SR3 errata v4.1 and Man & Machine errata v2.0:** corrected Heavy Crossbow and Shock Glove damage, Combat Axe classification, Winged Aircraft name, Data Display Unit concealability, optical memory-chip prices, skillsoft-jukebox concealability, ten FAE Bomb prices and selected legality codes. Added Wire Clippers and Neuro-stun VIII. Old saved Fixed-Wing Aircraft skill names retain their Reaction link.
+
+The printed Cannon Companion p.78 Ares Thunderer example says 585 DP and 6.1 kg, while its construction instructions on pp.74, 81 and 83 imply 589 DP and 9.1 kg after a clip conversion to four rounds, increasing both clips back to ten, and adding the printed 2.5 kg shock pads. The worksheet follows the stated option and modification rules and does not silently substitute the contradictory example totals.
+
+The active catalog has 6,856 entries after these additions. Existing legacy entries outside the named checks have **not** received a complete book-by-book verification. No repository publication or installer acceptance is implied by this source checkpoint.

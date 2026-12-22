@@ -64,6 +64,8 @@ const (
 	ID_ALBINO               = 379
 	ID_ALBINO_FLAW_LABEL    = 380
 	ID_ALBINO_FLAW          = 381
+	ID_DESIGN_WEAPON        = 382
+	ID_DESIGN_VEHICLE       = 383
 )
 
 var currentPage int
@@ -144,7 +146,7 @@ func refreshMainPage() {
 		mainVisible(ID_ATTR_DOWN+i, setup)
 		mainVisible(ID_ATTR_COST+i, setup)
 	}
-	for _, id := range []int{ID_SEARCHTEXT, ID_KIND, ID_SEARCH, ID_ADD, ID_RESULTS, ID_SEARCH_LABEL, ID_CATEGORY_LABEL, ID_RESULT_LABEL, ID_CUSTOM_WEAPON, ID_CUSTOM_VEHICLE, ID_AREA_KNOWLEDGE, ID_ITEM_DETAILS, ID_OVERVIEW_LABEL} {
+	for _, id := range []int{ID_SEARCHTEXT, ID_KIND, ID_SEARCH, ID_ADD, ID_RESULTS, ID_SEARCH_LABEL, ID_CATEGORY_LABEL, ID_RESULT_LABEL, ID_CUSTOM_WEAPON, ID_CUSTOM_VEHICLE, ID_DESIGN_WEAPON, ID_DESIGN_VEHICLE, ID_AREA_KNOWLEDGE, ID_ITEM_DETAILS, ID_OVERVIEW_LABEL} {
 		mainVisible(id, !setup)
 	}
 	app.refreshCatalogSelection()
@@ -252,7 +254,10 @@ func resizeMain(width, height int) {
 	mainPlace(ID_KIND, x+sw+10, 190, 180, 240)
 	mainPlace(ID_SEARCH, x, 226, 110, 30)
 	mainPlace(ID_RESULT_LABEL, x+120, 232, w-120, 20)
-	mainPlace(ID_RESULTS, x, 266, w, max(50, g.bottom-390))
+	mainPlace(ID_RESULTS, x, 266, w, max(50, g.bottom-429))
+	for i, r := range splitRow(x, g.bottom-154, w, 2, 10, 32) {
+		mainPlace([]int{ID_DESIGN_WEAPON, ID_DESIGN_VEHICLE}[i], r.x, r.y, r.w, r.h)
+	}
 	for i, r := range splitRow(x, g.bottom-116, w, 3, 10, 32) {
 		mainPlace([]int{ID_AREA_KNOWLEDGE, ID_CUSTOM_WEAPON, ID_CUSTOM_VEHICLE}[i], r.x, r.y, r.w, r.h)
 	}
@@ -291,11 +296,29 @@ func layoutContentFields() {
 	listHeight := h - 126
 	if contentsGroup == "Skill list" {
 		listHeight = h - 240
-	} else if contentsGroup == "Skills" && !app.char.Career {
+	} else if (contentsGroup == "Skills" && !app.char.Career) || contentsGroup == "Detailed lifestyle" || designGroup() {
 		listHeight = h - 180
 	}
 	place(contentsFields[2], uiRect{18, 62, left, max(80, listHeight)})
 	place(contentsFields[116], uiRect{18, h - 112, left, 54})
+	if contentsGroup == "Detailed lifestyle" || designGroup() {
+		for id := 10; id <= 17; id++ {
+			col, row := (id-10)%2, (id-10)/2
+			x0 := x + col*(right+12)/2
+			width := (right - 12) / 2
+			y0 := 26 + row*87
+			place(contentsLabels[id], uiRect{x0, y0, width, 25})
+			place(contentsFields[id], uiRect{x0, y0 + 27, width, 30})
+		}
+		if designGroup() {
+			place(contentsFields[120], uiRect{x, 394, right, 30})
+			place(contentsFields[109], uiRect{x, 434, right, 30})
+		}
+		for i, field := range splitRow(18, h-44, w-36, 4, 10, 32) {
+			place(contentsFields[100+i], field)
+		}
+		return
+	}
 	// Responsive vertical spacing for all record types, with extra space for deck quotes.
 	bottom := h - 56
 	stride := min(58, max(40, (bottom-170)/6))
@@ -336,6 +359,7 @@ func layoutContentFields() {
 	for i, field := range splitRow(x, bottom-32, right, 2, 12, 28) {
 		place(contentsFields[104+i], field)
 	}
+	place(contentsFields[119], uiRect{x + (right+12)/2, bottom - 32, (right - 12) / 2, 28})
 	place(contentsFields[109], uiRect{x, bottom - 32, right, 28})
 	if contentsGroup == "Skill list" {
 		for i, field := range splitRow(18, h-154, w-36, 3, 12, 32) {

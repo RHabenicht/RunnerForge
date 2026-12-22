@@ -120,7 +120,7 @@ var (
 	procUpdate    = user32.NewProc("UpdateWindow")
 	procModule    = kernel32.NewProc("GetModuleHandleW")
 	procStock     = gdi32.NewProc("GetStockObject")
-	title         = "RunnerForge 0.2.43 — Shadowrun Third Edition"
+	title         = "RunnerForge 0.2.44 — Shadowrun Third Edition"
 	window        uintptr
 	app           *application
 )
@@ -426,6 +426,8 @@ func setupUI() {
 	button("Area Knowledge…", 0, 0, 1, 1, ID_AREA_KNOWLEDGE)
 	button("Enter custom weapon…", 0, 0, 1, 1, ID_CUSTOM_WEAPON)
 	button("Enter custom vehicle…", 0, 0, 1, 1, ID_CUSTOM_VEHICLE)
+	button("Design firearm (CC)…", 0, 0, 1, 1, ID_DESIGN_WEAPON)
+	button("Design vehicle (R3R)…", 0, 0, 1, 1, ID_DESIGN_VEHICLE)
 	ctl("EDIT", "", WS_BORDER|WS_VSCROLL|WS_TABSTOP|ES_MULTILINE|ES_AUTOVSCROLL|ES_READONLY, 0, 0, 1, 1, ID_SUMMARY)
 	app.search()
 	app.populate()
@@ -957,6 +959,10 @@ func (a *application) perform(id int) {
 		openCustomShopImport("weapon")
 	case ID_CUSTOM_VEHICLE:
 		openCustomShopImport("vehicle")
+	case ID_DESIGN_WEAPON:
+		openBookDesigner("weapon")
+	case ID_DESIGN_VEHICLE:
+		openBookDesigner("vehicle")
 	case ID_SKILL_LIST:
 		openSkillListEditor()
 	case ID_AREA_KNOWLEDGE:

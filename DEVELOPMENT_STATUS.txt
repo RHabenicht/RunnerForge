@@ -227,3 +227,18 @@ installer remain unverified. SourceForge publication pending. See docs/NATIVE_WO
 2026-12-03: Standardized visible Catalog spelling; retained legacy bioware save compatibility.
 
 2026-12-03 — modern native theme: owner-drawn action buttons and catalog rows, dark header, cards, overview metrics, flat edit borders, embedded Common Controls v6 manifest and launch-time high contrast fallback. Rules and save schema unchanged. Windows visual acceptance still pending.
+
+0.2.44 source checkpoint — 2026-12-21:
+Added book-checked Rigger 3 Revised watercraft, Magic in the Shadows supplies
+and spell-formula templates, Cannon Companion martial styles and a bounded
+firearm design worksheet, Sprawl Survival Guide detailed lifestyle costs,
+and a bounded gasoline vehicle design worksheet. The supplied official SR3
+and Man & Machine errata corrected selected legacy prices, names, legality,
+and damage and supplied two missing gear entries. New custom designs require
+the player's import checkbox and retain their inputs and quote in JSON.
+The active catalog has 6,856 entries; older catalog rows outside these checks
+are not collectively book-verified. The design worksheets do not implement
+every printed option. See docs/BOOK_ONLY_INTEGRATION_2026-12-21.md.
+Portable Go tests and vet, seven Python tests, Windows amd64 vet, GUI build,
+and native-test compilation passed on Linux. Native Windows interface and
+installer testing are pending.

@@ -1,0 +1,41 @@
+{
+  "books": [],
+  "entries": [
+    {
+      "id": 100540,
+      "name": "Wire Clippers",
+      "kind": "gear",
+      "group": "Gear",
+      "category": "Gear / Security tools",
+      "fields": {
+        "Concealability": "12",
+        "Weight": "1",
+        "Availability": "Always",
+        "$Cost": "25",
+        "Street Index": "1",
+        "Legal": "Legal",
+        "Book.Page": "sr3.294",
+        "Source correction": "Shadowrun Third Edition errata v4.1 p.294"
+      },
+      "sources": ["sr3"],
+      "origin": "Shadowrun Third Edition official errata v4.1 p.294"
+    },
+    {
+      "id": 100541,
+      "name": "Neuro-stun VIII",
+      "kind": "gear",
+      "group": "Gear",
+      "category": "Drugs and Chemicals / Pharmaceutical compounds",
+      "fields": {
+        "Availability": "4/24 hrs",
+        "$Cost": "20",
+        "Street Index": "1.5",
+        "Legal": "6P-X",
+        "Book.Page": "mm.158",
+        "Source correction": "Man & Machine errata v2.0 p.158"
+      },
+      "sources": ["mm"],
+      "origin": "Man & Machine official errata v2.0 p.158"
+    }
+  ]
+}

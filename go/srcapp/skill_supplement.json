@@ -10,6 +10,71 @@
       "fields": {"attribute": "STR", "page_reference": "cc.114"},
       "sources": ["cc"],
       "origin": "Cannon Companion p. 114 skills and linked attributes table"
+    },
+    {
+      "id": 100401, "name": "Aikido", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.88"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100402, "name": "Arnis De Mano", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.88"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100403, "name": "Brawling", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.88"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100404, "name": "Capoeira", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.89"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100405, "name": "Carromeleg", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.89"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; Capoeira variant with Focus Will"
+    },
+    {
+      "id": 100406, "name": "Karate", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.89"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100407, "name": "Kung Fu", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.89"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100408, "name": "Muay Thai", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.89"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100409, "name": "Ninjutsu", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.89"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100410, "name": "Pentjak-Silat", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.90"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100411, "name": "Tae Kwon Do", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.90"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100412, "name": "Tai Chi Ch'uan", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.90"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
+    },
+    {
+      "id": 100413, "name": "Wildcat", "kind": "skills", "group": "Combat skills", "category": "STR",
+      "fields": {"attribute": "STR", "page_reference": "cc.90"}, "sources": ["cc"],
+      "origin": "Cannon Companion pp.88–90; martial arts skill"
     }
   ]
 }

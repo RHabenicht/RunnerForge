@@ -17,7 +17,7 @@ import (
 	"strings"
 )
 
-//go:embed catalog.json equipment_supplement.json skill_supplement.json printed_r3r_vehicles.json printed_r3r_gear.json verified_sr3_core_mm_gear.json
+//go:embed catalog.json equipment_supplement.json skill_supplement.json printed_r3r_vehicles.json printed_r3r_gear.json verified_sr3_core_mm_gear.json verified_r3r_mits_gear.json verified_sr3_errata_gear.json
 var embeddedCatalog embed.FS
 
 type Book struct {
@@ -120,6 +120,7 @@ func (c *Catalogue) search(q, kind string, limit int, playerOnly bool) []Item {
 }
 
 type Rated struct {
+	Maneuvers                 []string       `json:"maneuvers,omitempty"`
 	AdditionalSpecializations map[string]int `json:"additional_specializations,omitempty"`
 	SpecializationValue       *int           `json:"specialization_rating,omitempty"`
 	Name                      string         `json:"name"`
@@ -129,41 +130,45 @@ type Rated struct {
 	LinkedAttribute           string         `json:"linked_attribute,omitempty"`
 }
 type Possession struct {
-	GMApproved           bool     `json:"gm_approved,omitempty"`
-	GMPriceEntered       bool     `json:"gm_price_entered,omitempty"`
-	CustomShopType       string   `json:"custom_shop_type,omitempty"`
-	CustomShopAuthorized bool     `json:"custom_shop_authorized,omitempty"`
-	DNIAdapted           bool     `json:"dni_adapted,omitempty"`
-	NetworkID            string   `json:"network_id,omitempty"`
-	NetworkHost          string   `json:"network_host,omitempty"`
-	NetworkTarget        string   `json:"network_target,omitempty"`
-	ExternalSmartDisplay bool     `json:"external_smart_display,omitempty"`
-	AdrenalActive        bool     `json:"adrenal_active,omitempty"`
-	BioQuality           string   `json:"bio_quality,omitempty"`
-	ArmorFacing          string   `json:"armor_facing,omitempty"`
-	LimbPosition         string   `json:"limb_position,omitempty"`
-	SingleEye            bool     `json:"single_eye,omitempty"`
-	EssenceFree          bool     `json:"essence_free,omitempty"`
-	InstallID            string   `json:"install_id,omitempty"`
-	InstalledIn          string   `json:"installed_in,omitempty"`
-	CustomECU            *float64 `json:"custom_ecu,omitempty"`
-	Grade                string   `json:"grade,omitempty"`
-	BioIndex             *float64 `json:"bio_index,omitempty"`
-	EssenceUnresolved    bool     `json:"essence_unresolved,omitempty"`
-	PointCost            *float64 `json:"point_cost,omitempty"`
-	Name                 string   `json:"name"`
-	UnitCost             *int     `json:"unit_cost,omitempty"`
-	Quantity             int      `json:"quantity,omitempty"`
-	Rating               int      `json:"rating,omitempty"`
-	CatalogID            int      `json:"catalog_id,omitempty"`
-	Kind                 string   `json:"kind"`
-	Notes                string   `json:"notes,omitempty"`
-	EssenceCost          float64  `json:"essence_cost,omitempty"`
-	Modifiers            string   `json:"modifiers,omitempty"`
-	Source               string   `json:"source,omitempty"`
-	Raw                  string   `json:"raw,omitempty"`
+	DetailedLifestyle    *DetailedLifestyle `json:"detailed_lifestyle,omitempty"`
+	VehicleDesign        *VehicleDesign     `json:"vehicle_design,omitempty"`
+	WeaponDesign         *WeaponDesign      `json:"weapon_design,omitempty"`
+	GMApproved           bool               `json:"gm_approved,omitempty"`
+	GMPriceEntered       bool               `json:"gm_price_entered,omitempty"`
+	CustomShopType       string             `json:"custom_shop_type,omitempty"`
+	CustomShopAuthorized bool               `json:"custom_shop_authorized,omitempty"`
+	DNIAdapted           bool               `json:"dni_adapted,omitempty"`
+	NetworkID            string             `json:"network_id,omitempty"`
+	NetworkHost          string             `json:"network_host,omitempty"`
+	NetworkTarget        string             `json:"network_target,omitempty"`
+	ExternalSmartDisplay bool               `json:"external_smart_display,omitempty"`
+	AdrenalActive        bool               `json:"adrenal_active,omitempty"`
+	BioQuality           string             `json:"bio_quality,omitempty"`
+	ArmorFacing          string             `json:"armor_facing,omitempty"`
+	LimbPosition         string             `json:"limb_position,omitempty"`
+	SingleEye            bool               `json:"single_eye,omitempty"`
+	EssenceFree          bool               `json:"essence_free,omitempty"`
+	InstallID            string             `json:"install_id,omitempty"`
+	InstalledIn          string             `json:"installed_in,omitempty"`
+	CustomECU            *float64           `json:"custom_ecu,omitempty"`
+	Grade                string             `json:"grade,omitempty"`
+	BioIndex             *float64           `json:"bio_index,omitempty"`
+	EssenceUnresolved    bool               `json:"essence_unresolved,omitempty"`
+	PointCost            *float64           `json:"point_cost,omitempty"`
+	Name                 string             `json:"name"`
+	UnitCost             *int               `json:"unit_cost,omitempty"`
+	Quantity             int                `json:"quantity,omitempty"`
+	Rating               int                `json:"rating,omitempty"`
+	CatalogID            int                `json:"catalog_id,omitempty"`
+	Kind                 string             `json:"kind"`
+	Notes                string             `json:"notes,omitempty"`
+	EssenceCost          float64            `json:"essence_cost,omitempty"`
+	Modifiers            string             `json:"modifiers,omitempty"`
+	Source               string             `json:"source,omitempty"`
+	Raw                  string             `json:"raw,omitempty"`
 }
 type Character struct {
+	CannonMartialArts    bool                  `json:"cannon_martial_arts,omitempty"`
 	StressRules          bool                  `json:"stress_rules,omitempty"`
 	Albino               bool                  `json:"albino,omitempty"`
 	AlbinoFlaw           string                `json:"albino_flaw,omitempty"`

@@ -6,7 +6,7 @@ The December 3 work-chat transfer also calls the active development version
 0.2.0. Subsequent test builds and four GitHub release tags kept that number,
 adding dates or descriptive suffixes instead of recording source revisions.
 
-**0.2.43** is the first corrected version label. The 43 is a count of
+**0.2.43** was the first corrected version label. The 43 is a count of
 verifiable, distinct application/installer source checkpoints after that first
 0.2.0 installer, including test and data changes. Packaging-only reruns and
 README-only changes are excluded. Previous releases remain under their original
@@ -19,7 +19,12 @@ names; versions 0.2.1 through 0.2.42 were not separately published as such.
 | December 3 modern native source ZIP | 1 | `RunnerForge-modern-native-source.zip` from the work-chat transfer |
 | Repository integration of that work | 1 | `31405b0` (also changed Bonus Attribute Point and PDF export) |
 | Later repository application, installer, and test changes | 10 | `aeb9c63`, `b5b5942`, `bca5ba5`, `0776df2`, `ecb9540`, `639b389`, `f878a3e`, `516e297`, `658375f`, and the book-checked PySRCG review update |
-| **Total after 0.2.0** | **43** | **Current version 0.2.43** |
+| **Historical total through 0.2.43** | **43** | **First corrected version 0.2.43** |
+
+**0.2.44** is the next source revision: printed SR3 gear and errata additions,
+optional martial arts, detailed lifestyle pricing, and limited firearm and
+vehicle design worksheets. The last number now advances by one per verifiable
+source revision rather than recounting older unnumbered builds.
 
 The 20 distinct source snapshots are preserved in
 `RunnerForge-Development-History.zip` in the user's earlier work archive:

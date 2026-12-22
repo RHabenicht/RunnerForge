@@ -2,13 +2,15 @@
 
 > All projects here are works in progress. Downloads are test builds; features, data, and interfaces may change as development continues. Feedback and bug reports are welcome.
 
-Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.43 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt. The [version history](docs/VERSION_HISTORY.md) explains the revision count from the original 0.2.0 installer.
+Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.44 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt. The [version history](docs/VERSION_HISTORY.md) explains the revision count from the original 0.2.0 installer.
 
 ## Downloads
 
-- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.43/RunnerForge-0.2.43-installer.zip) — extract it and run `RunnerForge-Setup-0.2.43.exe` to install RunnerForge with desktop and Start menu shortcuts.
-- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.43/RunnerForge-0.2.43-standalone.zip) — extract it and run `RunnerForge.exe` without installing.
-- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.43/RunnerForge-0.2.43-source.zip) — current source and build scripts.
+The 0.2.44 links become active only after the Windows installer and release workflow pass. This source checkpoint has not been published.
+
+- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.44/RunnerForge-0.2.44-installer.zip) — extract it and run `RunnerForge-Setup-0.2.44.exe` to install RunnerForge with desktop and Start menu shortcuts.
+- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.44/RunnerForge-0.2.44-standalone.zip) — extract it and run `RunnerForge.exe` without installing.
+- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.44/RunnerForge-0.2.44-source.zip) — current source and build scripts.
 
 ## RunnerForge (New Shadowrun 3 Character Generator) – Community Update
 
@@ -29,7 +31,8 @@ RunnerForge is a standalone redevelopment of the classic NSRCG character creatio
 - Editable possessions, equipment quantities and prices, contacts and prepaid lifestyles; unresolved prices are flagged.
 - Career snapshots, karma accounting and stepwise skill, specialization and attribute advancement with purchase history.
 - Legacy character import with retained source records, JSON saves and HTML/PDF character-sheet exports.
-- Catalog filtering, 35 checked equipment additions, source documentation and automated regression, native UI and installer tests.
+- Catalog filtering, book-checked Third Edition additions and errata corrections, source documentation and automated regression tests.
+- Optional Cannon Companion martial arts with maneuver purchases, detailed Sprawl Survival Guide lifestyle pricing, and limited book-checked firearm and gasoline vehicle design worksheets.
 
 ### Licensing & copyright notice
 
@@ -95,9 +98,11 @@ Historical CI tests used Windows Server 2022 to exercise native controls, PDF ou
 
 ## Catalog and limits
 
-The current development catalog loads 6,701 active entries, including vehicles checked against *Rigger 3 Revised* and the 12 newly checked SR3 core and *Man & Machine* gear entries. See the [vehicle audit](docs/VEHICLE_CATALOG_AUDIT_2026-12-06.md) and [PySRCG comparison](docs/PYSRCG_REVIEW_2026-12-21.md) for source checks and remaining gaps. Source filtering alone does not establish that each record was verified against its book.
+The current development catalog loads 6,856 active entries, including the latest book-checked vehicles, magic supplies, spell-formula price templates, martial styles, and official errata entries. See the [integration scope](docs/BOOK_ONLY_INTEGRATION_2026-12-21.md) and [vehicle audit](docs/VEHICLE_CATALOG_AUDIT_2026-12-06.md) for source checks and remaining gaps. Source filtering alone does not establish that each record was verified against its book.
 
 On the Catalog page, choose **Enter custom weapon…** or **Enter custom vehicle…** to record an item made in the shop. Enter its name, shop price, statistics and modifications manually, then check **Authorize custom weapon/vehicle shop import** before applying. The entry appears in Gear or Vehicles with its authorization and manual details on the character sheet. It does not change the published catalog.
+
+Choose **Design firearm (CC)…** or **Design vehicle (R3R)…** for a printed Cannon Companion firearm frame or Rigger 3 Revised gasoline chassis. These worksheets quote supported book options and save the full design with the character after the same authorization checkbox. Choose **Book frames and options…** inside the designer for the supported names and limits. The existing manual-entry buttons remain available for other book designs.
 
 Custom racial traits and many catalog modifiers are reference text. Remaining compound implant combinations, complete limb enhancement effects, augmentation stacking, advanced magic, otaku and full legacy-field fidelity still need implementation or verification. The application does not yet provide complete SR3 legality checking.
 

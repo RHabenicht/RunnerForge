@@ -1,0 +1,2951 @@
+{
+  "books": [],
+  "entries": [
+    {
+      "id": 100300,
+      "name": "Aztechnology Nightrunner (methane)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "75/8",
+        "Body/Armor": "3/0",
+        "Sig/Autonav": "4/4/3",
+        "Pilot/Sensor": "—/0/0",
+        "Cargo/Load": "14/250",
+        "Seating": "2",
+        "Entry Points": "—",
+        "Fuel": "M (250 b)",
+        "Economy": "1 km/bar",
+        "Chassis": "Skiff",
+        "$Cost": "30000",
+        "Street Index": "1",
+        "Availability": "2/48hrs",
+        "Book.Page": "r3r.160"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.160; checked against printed vehicle table"
+    },
+    {
+      "id": 100301,
+      "name": "Aztechnology Nightrunner (electric)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "45/5",
+        "Body/Armor": "3/0",
+        "Sig/Autonav": "5/5/3",
+        "Pilot/Sensor": "—/0/0",
+        "Cargo/Load": "14/250",
+        "Seating": "2",
+        "Entry Points": "—",
+        "Fuel": "E (400 PF)",
+        "Economy": "0.6 km/PF",
+        "Chassis": "Skiff",
+        "$Cost": "45625",
+        "Street Index": "1",
+        "Availability": "3/72hrs",
+        "Book.Page": "r3r.160"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.160; checked against printed vehicle table"
+    },
+    {
+      "id": 100302,
+      "name": "Surfstar Marine Seacop",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "90/7",
+        "Body/Armor": "3/1",
+        "Sig/Autonav": "3/3/2",
+        "Pilot/Sensor": "—/0/0",
+        "Cargo/Load": "10/45",
+        "Seating": "1 + 2 bucket",
+        "Entry Points": "—",
+        "Fuel": "G (100 l)",
+        "Economy": "7 km/l",
+        "Chassis": "Skiff",
+        "$Cost": "170000",
+        "Street Index": "2",
+        "Availability": "15/15days",
+        "Book.Page": "r3r.161",
+        "Other Features": "Electronics port with Rating 4 radio (1.2 CF); external fixed firmpoint (1 CF ammo bin); spotlight"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.161; checked against printed vehicle table"
+    },
+    {
+      "id": 100303,
+      "name": "Colorado Craft Cigarette Hydrofoil",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "4 (5)",
+        "Speed/Accel": "75 (105)/10 (15)",
+        "Body/Armor": "3/0",
+        "Sig/Autonav": "3 (1)/2",
+        "Pilot/Sensor": "—/0",
+        "Cargo/Load": "8/240",
+        "Seating": "2",
+        "Entry Points": "—",
+        "Fuel": "G (100 l)",
+        "Economy": "3 km/l",
+        "Chassis": "Speedboat",
+        "$Cost": "35000",
+        "Street Index": "1",
+        "Availability": "2/48hrs",
+        "Book.Page": "r3r.161",
+        "Other Features": "Parenthesized handling, speed, acceleration and signature apply with hydrofoil engaged"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.161; checked against printed vehicle table"
+    },
+    {
+      "id": 100304,
+      "name": "Aztechnology Tiburón Patrol Boat",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "90/5",
+        "Body/Armor": "5/4",
+        "Sig/Autonav": "3/3/3",
+        "Pilot/Sensor": "—/7/0",
+        "Cargo/Load": "20/505",
+        "Seating": "2 + 1 bucket",
+        "Entry Points": "—",
+        "Fuel": "D (500 l)",
+        "Economy": "2 km/l",
+        "Chassis": "Cruiser",
+        "$Cost": "650000",
+        "Street Index": "2",
+        "Availability": "—",
+        "Book.Page": "r3r.161",
+        "Other Features": "Two mini-turrets (1 CF ammo bin each); Improved Signature 1 (factored in)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.161; checked against printed vehicle table"
+    },
+    {
+      "id": 100305,
+      "name": "Aztechnology Tiburón Patrol Boat (combat)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "90/5",
+        "Body/Armor": "5/4",
+        "Sig/Autonav": "3/3/3",
+        "Pilot/Sensor": "—/7/0",
+        "Cargo/Load": "18/475",
+        "Seating": "2 + 1 bucket",
+        "Entry Points": "—",
+        "Fuel": "D (500 l)",
+        "Economy": "2 km/l",
+        "Chassis": "Cruiser",
+        "$Cost": "2670000",
+        "Street Index": "3",
+        "Availability": "—",
+        "Book.Page": "r3r.161",
+        "Other Features": "Three micro-turrets (1 CF ammo bin each); one mini-turret (1 CF ammo bin); Improved Signature 3 (factored in)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.161; checked against printed vehicle table"
+    },
+    {
+      "id": 100306,
+      "name": "Biohm & Voss River Commander",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "75/4",
+        "Body/Armor": "5/9",
+        "Sig/Autonav": "1/1/3",
+        "Pilot/Sensor": "—/1/0",
+        "Cargo/Load": "55/800",
+        "Seating": "2 + 1 bucket",
+        "Entry Points": "—",
+        "Fuel": "D (500 l)",
+        "Economy": "2 km/l",
+        "Chassis": "Cruiser",
+        "$Cost": "260000",
+        "Street Index": "2",
+        "Availability": "19/19days",
+        "Book.Page": "r3r.161",
+        "Other Features": "Three micro-turrets (1 CF ammo bin each); mini-turret (1 CF ammo bin)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.161; checked against printed vehicle table"
+    },
+    {
+      "id": 100307,
+      "name": "GMC Riverine",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "90/5",
+        "Body/Armor": "5/6",
+        "Sig/Autonav": "2/2/2",
+        "Pilot/Sensor": "—/1/0",
+        "Cargo/Load": "16/175",
+        "Seating": "2 + 5 bucket",
+        "Entry Points": "2 doors",
+        "Fuel": "D (200 l)",
+        "Economy": "2 km/l",
+        "Chassis": "Cruiser",
+        "$Cost": "100000",
+        "Street Index": "1",
+        "Availability": "5/5days",
+        "Book.Page": "r3r.162",
+        "Other Features": "Partial Basic Living Amenities; folding bench seats; ring mount"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.162; checked against printed vehicle table"
+    },
+    {
+      "id": 100308,
+      "name": "GMC Riverine (security)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "90/5",
+        "Body/Armor": "5/6",
+        "Sig/Autonav": "1/1/2",
+        "Pilot/Sensor": "—/1/0",
+        "Cargo/Load": "51/1355",
+        "Seating": "2 + 2 bucket",
+        "Entry Points": "2 doors",
+        "Fuel": "D (200 l)",
+        "Economy": "2 km/l",
+        "Chassis": "Cruiser",
+        "$Cost": "150000",
+        "Street Index": "3",
+        "Availability": "18/18days",
+        "Book.Page": "r3r.162",
+        "Other Features": "Partial Basic Living Amenities; folding bench seats; micro-turret and mini-turret (1 CF ammo bin each)"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.162; checked against printed vehicle table"
+    },
+    {
+      "id": 100309,
+      "name": "GMC Riverine (police)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "90/5",
+        "Body/Armor": "5/6",
+        "Sig/Autonav": "2/2/2",
+        "Pilot/Sensor": "—/1/0",
+        "Cargo/Load": "55/1345",
+        "Seating": "2 + 2 bucket",
+        "Entry Points": "2 doors",
+        "Fuel": "D (200 l)",
+        "Economy": "2 km/l",
+        "Chassis": "Cruiser",
+        "$Cost": "125000",
+        "Street Index": "2",
+        "Availability": "13/13days",
+        "Book.Page": "r3r.162",
+        "Other Features": "Partial Basic Living Amenities; folding bench seats; external fixed hardpoint (1 CF ammo bin); ring mount"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.162; checked against printed vehicle table"
+    },
+    {
+      "id": 100310,
+      "name": "Zemlya-Poltava Swordsman",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "75/5",
+        "Body/Armor": "5/0",
+        "Sig/Autonav": "3/3/2",
+        "Pilot/Sensor": "—/1/0",
+        "Cargo/Load": "30/300",
+        "Seating": "2 + 3 bucket",
+        "Entry Points": "—",
+        "Fuel": "G (200 l)",
+        "Economy": "4 km/l",
+        "Chassis": "Cruiser",
+        "$Cost": "29000",
+        "Street Index": "1",
+        "Availability": "2/48hrs",
+        "Book.Page": "r3r.162",
+        "Other Features": "Folding bench seats"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.162; checked against printed vehicle table"
+    },
+    {
+      "id": 100311,
+      "name": "Zemlya-Poltava Swordsman (AME)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "30/3",
+        "Body/Armor": "5/0",
+        "Sig/Autonav": "5/5/2",
+        "Pilot/Sensor": "—/1/0",
+        "Cargo/Load": "30/300",
+        "Seating": "2 + 3 bucket",
+        "Entry Points": "—",
+        "Fuel": "EC (200 PF)",
+        "Economy": "1 km/PF",
+        "Chassis": "Cruiser",
+        "$Cost": "58375",
+        "Street Index": "1",
+        "Availability": "3/72hrs",
+        "Book.Page": "r3r.162",
+        "Other Features": "Folding bench seats; electric drive"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.162; checked against printed vehicle table"
+    },
+    {
+      "id": 100312,
+      "name": "Zemlya-Poltava Swordsman (P.O.)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "4",
+        "Speed/Accel": "90/6",
+        "Body/Armor": "5/0",
+        "Sig/Autonav": "3/3/2",
+        "Pilot/Sensor": "—/1/0",
+        "Cargo/Load": "30/300",
+        "Seating": "2 + 3 bucket",
+        "Entry Points": "—",
+        "Fuel": "G (200 l)",
+        "Economy": "4 km/l",
+        "Chassis": "Cruiser",
+        "$Cost": "37000",
+        "Street Index": "1",
+        "Availability": "2/48hrs",
+        "Book.Page": "r3r.162",
+        "Other Features": "Folding bench seats; Poseidon motor"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.162; checked against printed vehicle table"
+    },
+    {
+      "id": 100313,
+      "name": "Suzuki Watersport (gasoline)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "2",
+        "Speed/Accel": "45/7",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "3/3/0",
+        "Pilot/Sensor": "—/1",
+        "Cargo/Load": "4/38",
+        "Seating": "1",
+        "Entry Points": "—",
+        "Fuel": "G (20 l)",
+        "Economy": "7 km/l",
+        "Chassis": "Scooter",
+        "$Cost": "10000",
+        "Street Index": "1",
+        "Availability": "2/24hrs",
+        "Book.Page": "r3r.162"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.162; checked against printed vehicle table"
+    },
+    {
+      "id": 100314,
+      "name": "Suzuki Watersport (electric)",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "2",
+        "Speed/Accel": "30/4",
+        "Body/Armor": "2/0",
+        "Sig/Autonav": "5/5/0",
+        "Pilot/Sensor": "—/1",
+        "Cargo/Load": "1/37",
+        "Seating": "1",
+        "Entry Points": "—",
+        "Fuel": "E (180 PF)",
+        "Economy": "0.5 km/PF",
+        "Chassis": "Scooter",
+        "$Cost": "11000",
+        "Street Index": "1",
+        "Availability": "2/24hrs",
+        "Book.Page": "r3r.162"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.162; checked against printed vehicle table"
+    },
+    {
+      "id": 100315,
+      "name": "Harland & Wolff Classique",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "5",
+        "Speed/Accel": "45/4",
+        "Body/Armor": "8/0",
+        "Sig/Autonav": "2/2/2",
+        "Pilot/Sensor": "—/1/0",
+        "Cargo/Load": "120 [210 PS]/2500",
+        "Seating": "2",
+        "Entry Points": "2",
+        "Fuel": "D (500 l)",
+        "Economy": "2 km/l",
+        "Chassis": "Yacht",
+        "$Cost": "207500",
+        "Street Index": "2",
+        "Availability": "15/15days",
+        "Book.Page": "r3r.163",
+        "Other Features": "10 high living amenities; 10-person life raft; cabin space for 12 passengers"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.163; checked against printed vehicle table"
+    },
+    {
+      "id": 100316,
+      "name": "Marine Technologies Dolphin II",
+      "kind": "vehicles",
+      "group": "Vehicles",
+      "category": "Vehicles / Boats",
+      "fields": {
+        "Handling": "3",
+        "Speed/Accel": "45/4",
+        "Body/Armor": "8/0",
+        "Sig/Autonav": "2/2/4",
+        "Pilot/Sensor": "—/1/0",
+        "Cargo/Load": "9 [210 PS]/1200",
+        "Seating": "1",
+        "Entry Points": "2",
+        "Fuel": "D (200 l)",
+        "Economy": "3 km/l",
+        "Chassis": "Yacht",
+        "$Cost": "125000",
+        "Street Index": "2",
+        "Availability": "11/11days",
+        "Book.Page": "r3r.163",
+        "Other Features": "6 improved living amenities; 10-person life raft; partly covered bridge seats five"
+      },
+      "sources": [
+        "r3r"
+      ],
+      "origin": "Rigger 3 Revised p.163; checked against printed vehicle table"
+    },
+    {
+      "id": 100317,
+      "name": "Ritual Sorcery Materials (Combat, Force 1)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "1000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "8P–T",
+        "Unit": "one ritual's materials",
+        "Rating": "1"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100318,
+      "name": "Ritual Sorcery Materials (Combat, Force 2)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "2000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "8P–T",
+        "Unit": "one ritual's materials",
+        "Rating": "2"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100319,
+      "name": "Ritual Sorcery Materials (Combat, Force 3)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "3000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "8P–T",
+        "Unit": "one ritual's materials",
+        "Rating": "3"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100320,
+      "name": "Ritual Sorcery Materials (Combat, Force 4)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "4000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "8P–T",
+        "Unit": "one ritual's materials",
+        "Rating": "4"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100321,
+      "name": "Ritual Sorcery Materials (Combat, Force 5)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "5000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "8P–T",
+        "Unit": "one ritual's materials",
+        "Rating": "5"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100322,
+      "name": "Ritual Sorcery Materials (Combat, Force 6)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "6000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "8P–T",
+        "Unit": "one ritual's materials",
+        "Rating": "6"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100323,
+      "name": "Ritual Sorcery Materials (Combat, Force 7)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "7000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "8P–T",
+        "Unit": "one ritual's materials",
+        "Rating": "7"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100324,
+      "name": "Ritual Sorcery Materials (Combat, Force 8)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "8000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "8P–T",
+        "Unit": "one ritual's materials",
+        "Rating": "8"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100325,
+      "name": "Ritual Sorcery Materials (Combat, Force 9)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "9000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "8P–T",
+        "Unit": "one ritual's materials",
+        "Rating": "9"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100326,
+      "name": "Ritual Sorcery Materials (Combat, Force 10)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "10000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "8P–T",
+        "Unit": "one ritual's materials",
+        "Rating": "10"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100327,
+      "name": "Ritual Sorcery Materials (Detection, Force 1)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "100",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "1"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100328,
+      "name": "Ritual Sorcery Materials (Detection, Force 2)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "200",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "2"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100329,
+      "name": "Ritual Sorcery Materials (Detection, Force 3)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "300",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "3"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100330,
+      "name": "Ritual Sorcery Materials (Detection, Force 4)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "400",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "4"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100331,
+      "name": "Ritual Sorcery Materials (Detection, Force 5)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "500",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "5"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100332,
+      "name": "Ritual Sorcery Materials (Detection, Force 6)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "600",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "6"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100333,
+      "name": "Ritual Sorcery Materials (Detection, Force 7)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "700",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "7"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100334,
+      "name": "Ritual Sorcery Materials (Detection, Force 8)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "800",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "8"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100335,
+      "name": "Ritual Sorcery Materials (Detection, Force 9)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "900",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "9"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100336,
+      "name": "Ritual Sorcery Materials (Detection, Force 10)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "1000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "10"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100337,
+      "name": "Ritual Sorcery Materials (Healing, Force 1)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "500",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "1"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100338,
+      "name": "Ritual Sorcery Materials (Healing, Force 2)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "1000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "2"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100339,
+      "name": "Ritual Sorcery Materials (Healing, Force 3)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "1500",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "3"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100340,
+      "name": "Ritual Sorcery Materials (Healing, Force 4)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "2000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "4"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100341,
+      "name": "Ritual Sorcery Materials (Healing, Force 5)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "2500",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "5"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100342,
+      "name": "Ritual Sorcery Materials (Healing, Force 6)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "3000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "6"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100343,
+      "name": "Ritual Sorcery Materials (Healing, Force 7)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "3500",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "7"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100344,
+      "name": "Ritual Sorcery Materials (Healing, Force 8)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "4000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "8"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100345,
+      "name": "Ritual Sorcery Materials (Healing, Force 9)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "4500",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "9"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100346,
+      "name": "Ritual Sorcery Materials (Healing, Force 10)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "5000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "10"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100347,
+      "name": "Ritual Sorcery Materials (Illusion, Force 1)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "100",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "1"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100348,
+      "name": "Ritual Sorcery Materials (Illusion, Force 2)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "200",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "2"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100349,
+      "name": "Ritual Sorcery Materials (Illusion, Force 3)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "300",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "3"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100350,
+      "name": "Ritual Sorcery Materials (Illusion, Force 4)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "400",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "4"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100351,
+      "name": "Ritual Sorcery Materials (Illusion, Force 5)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "500",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "5"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100352,
+      "name": "Ritual Sorcery Materials (Illusion, Force 6)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "600",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "6"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100353,
+      "name": "Ritual Sorcery Materials (Illusion, Force 7)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "700",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "7"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100354,
+      "name": "Ritual Sorcery Materials (Illusion, Force 8)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "800",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "8"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100355,
+      "name": "Ritual Sorcery Materials (Illusion, Force 9)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "900",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "9"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100356,
+      "name": "Ritual Sorcery Materials (Illusion, Force 10)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "1000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "10"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100357,
+      "name": "Ritual Sorcery Materials (Manipulation, Force 1)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "1000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "1"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100358,
+      "name": "Ritual Sorcery Materials (Manipulation, Force 2)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "2000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "2"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100359,
+      "name": "Ritual Sorcery Materials (Manipulation, Force 3)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "3000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "3"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100360,
+      "name": "Ritual Sorcery Materials (Manipulation, Force 4)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "4000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "4"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100361,
+      "name": "Ritual Sorcery Materials (Manipulation, Force 5)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "5000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "5"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100362,
+      "name": "Ritual Sorcery Materials (Manipulation, Force 6)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "6000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "6"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100363,
+      "name": "Ritual Sorcery Materials (Manipulation, Force 7)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "7000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "7"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100364,
+      "name": "Ritual Sorcery Materials (Manipulation, Force 8)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "8000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "8"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100365,
+      "name": "Ritual Sorcery Materials (Manipulation, Force 9)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "9000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "9"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100366,
+      "name": "Ritual Sorcery Materials (Manipulation, Force 10)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Sorcery supplies",
+      "fields": {
+        "$Cost": "10000",
+        "Availability": "3/24hrs",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "one ritual's materials",
+        "Rating": "10"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100367,
+      "name": "Biofiber Nutrient Solution (per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "5",
+        "Availability": "6/1wk",
+        "Street Index": "1",
+        "Book.Page": "mits.170",
+        "Legal": "Legal",
+        "Unit": "m²"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100368,
+      "name": "FAB Strain-I (50 m³ aerosol)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "5000",
+        "Availability": "6/1wk",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "9P–U",
+        "Unit": "50 m³ aerosol"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100369,
+      "name": "FAB Strain-I (500 m³ aerosol)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "45000",
+        "Availability": "8/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "500 m³ aerosol"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100370,
+      "name": "FAB Strain-II (aerosol, Force 1, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "5",
+        "Availability": "1/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "1"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100371,
+      "name": "FAB Strain-II (encased nutrient colony, Force 1, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "10",
+        "Availability": "2/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "1"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100372,
+      "name": "Guardian Vines (Force 1, per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "100",
+        "Availability": "2/1mo",
+        "Street Index": "5",
+        "Book.Page": "mits.170",
+        "Legal": "8P–Z",
+        "Unit": "m²",
+        "Rating": "1"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100373,
+      "name": "FAB Strain-II (aerosol, Force 2, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "10",
+        "Availability": "2/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "2"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100374,
+      "name": "FAB Strain-II (encased nutrient colony, Force 2, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "20",
+        "Availability": "4/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "2"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100375,
+      "name": "Guardian Vines (Force 2, per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "200",
+        "Availability": "4/1mo",
+        "Street Index": "5",
+        "Book.Page": "mits.170",
+        "Legal": "8P–Z",
+        "Unit": "m²",
+        "Rating": "2"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100376,
+      "name": "FAB Strain-II (aerosol, Force 3, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "15",
+        "Availability": "3/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "3"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100377,
+      "name": "FAB Strain-II (encased nutrient colony, Force 3, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "30",
+        "Availability": "6/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "3"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100378,
+      "name": "Guardian Vines (Force 3, per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "300",
+        "Availability": "6/1mo",
+        "Street Index": "5",
+        "Book.Page": "mits.170",
+        "Legal": "8P–Z",
+        "Unit": "m²",
+        "Rating": "3"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100379,
+      "name": "FAB Strain-II (aerosol, Force 4, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "20",
+        "Availability": "4/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "4"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100380,
+      "name": "FAB Strain-II (encased nutrient colony, Force 4, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "40",
+        "Availability": "8/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "4"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100381,
+      "name": "Guardian Vines (Force 4, per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "400",
+        "Availability": "8/1mo",
+        "Street Index": "5",
+        "Book.Page": "mits.170",
+        "Legal": "8P–Z",
+        "Unit": "m²",
+        "Rating": "4"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100382,
+      "name": "FAB Strain-II (aerosol, Force 5, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "25",
+        "Availability": "5/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "5"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100383,
+      "name": "FAB Strain-II (encased nutrient colony, Force 5, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "50",
+        "Availability": "10/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "5"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100384,
+      "name": "Guardian Vines (Force 5, per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "500",
+        "Availability": "10/1mo",
+        "Street Index": "5",
+        "Book.Page": "mits.170",
+        "Legal": "8P–Z",
+        "Unit": "m²",
+        "Rating": "5"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100385,
+      "name": "FAB Strain-II (aerosol, Force 6, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "30",
+        "Availability": "6/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "6"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100386,
+      "name": "FAB Strain-II (encased nutrient colony, Force 6, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "60",
+        "Availability": "12/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "6"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100387,
+      "name": "Guardian Vines (Force 6, per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "600",
+        "Availability": "12/1mo",
+        "Street Index": "5",
+        "Book.Page": "mits.170",
+        "Legal": "8P–Z",
+        "Unit": "m²",
+        "Rating": "6"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100388,
+      "name": "FAB Strain-II (aerosol, Force 7, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "35",
+        "Availability": "7/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "7"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100389,
+      "name": "FAB Strain-II (encased nutrient colony, Force 7, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "70",
+        "Availability": "14/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "7"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100390,
+      "name": "Guardian Vines (Force 7, per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "700",
+        "Availability": "14/1mo",
+        "Street Index": "5",
+        "Book.Page": "mits.170",
+        "Legal": "8P–Z",
+        "Unit": "m²",
+        "Rating": "7"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100391,
+      "name": "FAB Strain-II (aerosol, Force 8, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "40",
+        "Availability": "8/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "8"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100392,
+      "name": "FAB Strain-II (encased nutrient colony, Force 8, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "80",
+        "Availability": "16/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "8"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100393,
+      "name": "Guardian Vines (Force 8, per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "800",
+        "Availability": "16/1mo",
+        "Street Index": "5",
+        "Book.Page": "mits.170",
+        "Legal": "8P–Z",
+        "Unit": "m²",
+        "Rating": "8"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100394,
+      "name": "FAB Strain-II (aerosol, Force 9, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "45",
+        "Availability": "9/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "9"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100395,
+      "name": "FAB Strain-II (encased nutrient colony, Force 9, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "90",
+        "Availability": "18/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "9"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100396,
+      "name": "Guardian Vines (Force 9, per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "900",
+        "Availability": "18/1mo",
+        "Street Index": "5",
+        "Book.Page": "mits.170",
+        "Legal": "8P–Z",
+        "Unit": "m²",
+        "Rating": "9"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100397,
+      "name": "FAB Strain-II (aerosol, Force 10, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "50",
+        "Availability": "10/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "10"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100398,
+      "name": "FAB Strain-II (encased nutrient colony, Force 10, per m³)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "100",
+        "Availability": "20/2wks",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Legal": "8P–U",
+        "Unit": "m³",
+        "Rating": "10"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100399,
+      "name": "Guardian Vines (Force 10, per m²)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Security",
+      "fields": {
+        "$Cost": "1000",
+        "Availability": "20/1mo",
+        "Street Index": "5",
+        "Book.Page": "mits.170",
+        "Legal": "8P–Z",
+        "Unit": "m²",
+        "Rating": "10"
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100500,
+      "name": "Spell Formula (Light Drain, Force 1)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "50",
+        "Availability": "1/24hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "1",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100501,
+      "name": "Spell Formula (Light Drain, Force 2)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "100",
+        "Availability": "2/24hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "2",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100502,
+      "name": "Spell Formula (Light Drain, Force 3)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "150",
+        "Availability": "3/24hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "3",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100503,
+      "name": "Spell Formula (Light Drain, Force 4)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "200",
+        "Availability": "4/24hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "4",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100504,
+      "name": "Spell Formula (Light Drain, Force 5)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "250",
+        "Availability": "5/24hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "5",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100505,
+      "name": "Spell Formula (Light Drain, Force 6)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "300",
+        "Availability": "6/24hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "6",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100506,
+      "name": "Spell Formula (Light Drain, Force 7)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "350",
+        "Availability": "7/24hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "7",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100507,
+      "name": "Spell Formula (Light Drain, Force 8)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "400",
+        "Availability": "8/24hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "8",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100508,
+      "name": "Spell Formula (Light Drain, Force 9)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "450",
+        "Availability": "9/24hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "9",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100509,
+      "name": "Spell Formula (Light Drain, Force 10)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "500",
+        "Availability": "10/24hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "10",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100510,
+      "name": "Spell Formula (Moderate Drain, Force 1)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "100",
+        "Availability": "1/48hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "1",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100511,
+      "name": "Spell Formula (Moderate Drain, Force 2)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "200",
+        "Availability": "2/48hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "2",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100512,
+      "name": "Spell Formula (Moderate Drain, Force 3)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "300",
+        "Availability": "3/48hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "3",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100513,
+      "name": "Spell Formula (Moderate Drain, Force 4)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "400",
+        "Availability": "4/48hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "4",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100514,
+      "name": "Spell Formula (Moderate Drain, Force 5)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "500",
+        "Availability": "5/48hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "5",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100515,
+      "name": "Spell Formula (Moderate Drain, Force 6)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "600",
+        "Availability": "6/48hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "6",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100516,
+      "name": "Spell Formula (Moderate Drain, Force 7)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "700",
+        "Availability": "7/48hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "7",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100517,
+      "name": "Spell Formula (Moderate Drain, Force 8)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "800",
+        "Availability": "8/48hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "8",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100518,
+      "name": "Spell Formula (Moderate Drain, Force 9)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "900",
+        "Availability": "9/48hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "9",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100519,
+      "name": "Spell Formula (Moderate Drain, Force 10)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "1000",
+        "Availability": "10/48hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "10",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100520,
+      "name": "Spell Formula (Serious Drain, Force 1)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "500",
+        "Availability": "1/72hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "1",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100521,
+      "name": "Spell Formula (Serious Drain, Force 2)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "1000",
+        "Availability": "2/72hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "2",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100522,
+      "name": "Spell Formula (Serious Drain, Force 3)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "1500",
+        "Availability": "3/72hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "3",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100523,
+      "name": "Spell Formula (Serious Drain, Force 4)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "2000",
+        "Availability": "4/72hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "4",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100524,
+      "name": "Spell Formula (Serious Drain, Force 5)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "2500",
+        "Availability": "5/72hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "5",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100525,
+      "name": "Spell Formula (Serious Drain, Force 6)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "3000",
+        "Availability": "6/72hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "6",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100526,
+      "name": "Spell Formula (Serious Drain, Force 7)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "3500",
+        "Availability": "7/72hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "7",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100527,
+      "name": "Spell Formula (Serious Drain, Force 8)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "4000",
+        "Availability": "8/72hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "8",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100528,
+      "name": "Spell Formula (Serious Drain, Force 9)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "4500",
+        "Availability": "9/72hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "9",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100529,
+      "name": "Spell Formula (Serious Drain, Force 10)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "5000",
+        "Availability": "10/72hrs",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "10",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100530,
+      "name": "Spell Formula (Deadly Drain, Force 1)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "1000",
+        "Availability": "1/7days",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "1",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100531,
+      "name": "Spell Formula (Deadly Drain, Force 2)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "2000",
+        "Availability": "2/7days",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "2",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100532,
+      "name": "Spell Formula (Deadly Drain, Force 3)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "3000",
+        "Availability": "3/7days",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "3",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100533,
+      "name": "Spell Formula (Deadly Drain, Force 4)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "4000",
+        "Availability": "4/7days",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "4",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100534,
+      "name": "Spell Formula (Deadly Drain, Force 5)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "5000",
+        "Availability": "5/7days",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "5",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100535,
+      "name": "Spell Formula (Deadly Drain, Force 6)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "6000",
+        "Availability": "6/7days",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "6",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100536,
+      "name": "Spell Formula (Deadly Drain, Force 7)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "7000",
+        "Availability": "7/7days",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "7",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100537,
+      "name": "Spell Formula (Deadly Drain, Force 8)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "8000",
+        "Availability": "8/7days",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "8",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100538,
+      "name": "Spell Formula (Deadly Drain, Force 9)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "9000",
+        "Availability": "9/7days",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "9",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    },
+    {
+      "id": 100539,
+      "name": "Spell Formula (Deadly Drain, Force 10)",
+      "kind": "magic_gear",
+      "group": "Magic gear",
+      "category": "Magic gear / Spell formulas",
+      "fields": {
+        "$Cost": "10000",
+        "Availability": "10/7days",
+        "Street Index": "2",
+        "Book.Page": "mits.170",
+        "Unit": "one spell formula",
+        "Rating": "10",
+        "Notes": "Choose the specific spell; formula legality depends on spell type and Force (MITS p.170). Variable Drain uses Deadly."
+      },
+      "sources": [
+        "mits"
+      ],
+      "origin": "Magic in the Shadows p.170; checked against printed equipment table"
+    }
+  ]
+}

@@ -108,7 +108,7 @@ jobs:
           set -euo pipefail
           version="$(tr -d '\r\n' < VERSION)"
           tag="runnerforge-$version"
-          notes="Development test build $version. Three downloads from the same tested Windows source: installer, standalone executable, and source code. Includes live spending previews, saved Albino trait, and 12 book-verified SR3 gear additions with a corrected Pintle Mount. Extract the installer ZIP and run RunnerForge-Setup-$version.exe to install. See docs/VERSION_HISTORY.md for the revision count."
+          notes="Development test build $version. Three downloads from the same tested Windows source: installer, standalone executable, and source code. Includes book-checked SR3 gear and errata, optional martial arts, detailed lifestyle pricing, and limited firearm/vehicle design worksheets. Extract the installer ZIP and run RunnerForge-Setup-$version.exe to install. See docs/BOOK_ONLY_INTEGRATION_2026-12-21.md for scope and docs/VERSION_HISTORY.md for revision history."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" RunnerForge-"$version"-*.zip --clobber
             gh release edit "$tag" --target "$(git rev-parse HEAD)" --title "RunnerForge $version development build" --notes "$notes"

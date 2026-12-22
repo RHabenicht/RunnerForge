@@ -130,7 +130,7 @@ func TestBundledSkillCategoriesAndLinks(t *testing.T) {
 			t.Errorf("invalid active skill link: %s (%s)", item.Name, item.Category)
 		}
 	}
-	for category, want := range map[string]int{"Active": 139, "Knowledge": 227, "Language": 287} {
+	for category, want := range map[string]int{"Active": 152, "Knowledge": 227, "Language": 287} {
 		if counts[category] != want {
 			t.Errorf("%s skills = %d, want %d", category, counts[category], want)
 		}

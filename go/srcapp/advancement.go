@@ -86,6 +86,11 @@ func (ch *Character) AdvanceSkill(index int, specialization bool) error {
 	name := skill.Name
 	kind := "Skill"
 	next := current + 1
+	if ch.CannonMartialArts {
+		if style, _, ok := MartialArtsStyle(skill.Name); ok && style != "Brawling" && len(skill.Maneuvers) < (next-1)/2 {
+			return fmt.Errorf("learn a %s maneuver before raising the style to %d", skill.Name, next)
+		}
+	}
 	// Multipliers are represented in halves; integer division rounds down.
 	factor := 3
 	if skill.Class() != "Active" {

@@ -22,9 +22,10 @@ var contentsLoading bool
 var contentsDirty bool
 var contentsImportType string
 var contentsAreaEntry bool
+var contentsDesignIndices []int
 
 func editorGroups() []string {
-	return append([]string{"Skills", "Skill list", "Character", "Attributes", "Ghoul creation", "Shapeshifter creation", "Implant installation", "Implant network", "Initiative profiles", "Cyberdeck loadout"}, srcapp.PossessionGroups...)
+	return append([]string{"Skills", "Skill list", "Detailed lifestyle", "Vehicle designer", "Weapon designer", "Character", "Attributes", "Ghoul creation", "Shapeshifter creation", "Implant installation", "Implant network", "Initiative profiles", "Cyberdeck loadout"}, srcapp.PossessionGroups...)
 }
 func openSkillListEditor() {
 	if contentsWindow != 0 && !contentsMayDiscard(contentsWindow) {
@@ -141,6 +142,7 @@ func contentsRefresh() {
 	defer func() { contentsLoading = false; layoutContentFields() }()
 	list := contentsFields[2]
 	send(list, LB_RESETCONTENT, 0, 0)
+	contentsDesignIndices = nil
 	if contentsGroup == "Skills" {
 		longest := 0
 		for _, s := range app.char.Skills {
@@ -155,6 +157,9 @@ func contentsRefresh() {
 			if specs := s.SpecializationText(); specs != "" {
 				label += " (" + specs + ")"
 			}
+			if len(s.Maneuvers) > 0 {
+				label += "  •  " + strings.Join(s.Maneuvers, ", ")
+			}
 			send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
 			longest = max(longest, len([]rune(label)))
 		}
@@ -168,6 +173,31 @@ func contentsRefresh() {
 			longest = max(longest, len([]rune(label)))
 		}
 		send(list, 0x0194, uintptr(longest*9+20), 0)
+	} else if contentsGroup == "Detailed lifestyle" {
+		for _, p := range app.char.Lifestyles {
+			label := p.Name
+			if p.DetailedLifestyle != nil && p.UnitCost != nil {
+				label += fmt.Sprintf("  •  %d points, ¥%d/month", p.DetailedLifestyle.Points(), *p.UnitCost)
+			}
+			send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
+		}
+	} else if contentsGroup == "Vehicle designer" || contentsGroup == "Weapon designer" {
+		var possessions []srcapp.Possession
+		if contentsGroup == "Vehicle designer" {
+			possessions = app.char.Vehicles
+		} else {
+			possessions = app.char.Gear
+		}
+		for i, p := range possessions {
+			if (contentsGroup == "Vehicle designer" && p.VehicleDesign != nil) || (contentsGroup == "Weapon designer" && p.WeaponDesign != nil) {
+				contentsDesignIndices = append(contentsDesignIndices, i)
+				label := p.Name
+				if p.UnitCost != nil {
+					label += fmt.Sprintf("  •  ¥%d", *p.UnitCost)
+				}
+				send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
+			}
+		}
 	} else if contentsGroup == "Implant network" {
 		for _, p := range app.char.Cyberware {
 			label := p.Name
@@ -223,9 +253,22 @@ func contentsLoad() {
 	if contentsGroup == "Skills" && !app.char.Career {
 		skillControls = SW_SHOW
 	}
-	for _, id := range []int{116, 117, 118} {
+	for _, id := range []int{117, 118} {
 		procShow.Call(contentsFields[id], skillControls)
 	}
+	summaryControls := skillControls
+	if contentsGroup == "Detailed lifestyle" || designGroup() {
+		summaryControls = SW_SHOW
+	}
+	procShow.Call(contentsFields[116], summaryControls)
+	if designGroup() {
+		set(contentsFields[120], "Book frames and options…")
+	}
+	showDesignHelp := uintptr(0)
+	if designGroup() {
+		showDesignHelp = SW_SHOW
+	}
+	procShow.Call(contentsFields[120], showDesignHelp)
 	for _, id := range []int{107, 108, 111, 112, 113} {
 		show := uintptr(0)
 		if contentsGroup == "Skill list" {
@@ -240,7 +283,7 @@ func contentsLoad() {
 		}
 		procShow.Call(contentsFields[id], show)
 	}
-	selectedImportApproved := false
+	selectedImportApproved := contentsGroup == "Skills" && app.char.CannonMartialArts
 	if (contentsGroup == "Gear" || contentsGroup == "Vehicles") && contentsIndex >= 0 {
 		list := *app.char.Possessions(contentsGroup)
 		if contentsIndex < len(list) {
@@ -267,6 +310,13 @@ func contentsLoad() {
 	}
 	procShow.Call(contentsFields[105], show)
 	show = 0
+	if contentsGroup == "Skills" && app.char.CannonMartialArts && app.char.Career && contentsIndex >= 0 {
+		if _, _, style := srcapp.MartialArtsStyle(app.char.Skills[contentsIndex].Name); style {
+			show = SW_SHOW
+		}
+	}
+	procShow.Call(contentsFields[119], show)
+	show = 0
 	if contentsGroup == "Cyberdeck loadout" {
 		show = SW_SHOW
 	}
@@ -283,6 +333,14 @@ func contentsLoad() {
 	for _, id := range []int{10, 12, 14, 15} {
 		send(contentsFields[id], 0x00CF, 0, 0)
 	} // reset read-only flags when changing groups
+	if contentsGroup == "Detailed lifestyle" {
+		loadDetailedLifestyleContents()
+		return
+	}
+	if designGroup() {
+		loadDesignContents()
+		return
+	}
 	if contentsGroup == "Cyberdeck loadout" {
 		loadDeckContents()
 		return
@@ -438,11 +496,15 @@ func contentsLoad() {
 			labels[12] = "Category: Knowledge"
 			labels[14] = "Linked attribute: Intelligence"
 		}
+		labels[15] = "Cannon Companion maneuvers (comma-separated; optional rules)"
 	}
 	for id, label := range labels {
 		set(contentsLabels[id], label)
 		show := uintptr(5)
-		if skill && id >= 15 {
+		if skill && id >= 16 {
+			show = 0
+		}
+		if skill && id == 15 && !app.char.CannonMartialArts {
 			show = 0
 		}
 		procShow.Call(contentsLabels[id], show)
@@ -458,6 +520,7 @@ func contentsLoad() {
 		set(contentsFields[12], s.Class())
 		set(contentsFields[13], s.Specialization)
 		set(contentsFields[14], s.LinkedAttribute)
+		set(contentsFields[15], strings.Join(s.Maneuvers, ", "))
 		if contentsAreaEntry {
 			set(contentsFields[10], "")
 			set(contentsFields[12], "Knowledge")
@@ -507,6 +570,8 @@ func contentsLoad() {
 	showImport := (contentsGroup == "Vehicles" && contentsImportType == "vehicle") || (contentsGroup == "Gear" && contentsImportType == "weapon")
 	if showImport {
 		set(contentsFields[109], "Authorize custom "+contentsImportType+" shop import")
+	} else if contentsGroup == "Skills" {
+		set(contentsFields[109], "Use Cannon Companion martial arts (optional)")
 	}
 	checked := uintptr(0)
 	if selectedImportApproved {
@@ -514,7 +579,7 @@ func contentsLoad() {
 	}
 	send(contentsFields[109], BM_SETCHECK, checked, 0)
 	show = uintptr(0)
-	if showImport {
+	if showImport || contentsGroup == "Skills" {
 		show = SW_SHOW
 	}
 	procShow.Call(contentsFields[109], show)
@@ -550,13 +615,16 @@ func refreshSkillDraftCost() {
 		Category:        strings.TrimSpace(get(contentsFields[12])),
 		Specialization:  strings.TrimSpace(get(contentsFields[13])),
 		LinkedAttribute: strings.TrimSpace(get(contentsFields[14])),
+		Maneuvers:       parseManeuverEntries(get(contentsFields[15])),
 	}
 	set(contentsFields[116], skillSpendSummary(app.char, false))
 	if err != nil || rating < 1 || rating > 6 || skill.PurchasedRating() > 6 || skill.Name == "" {
 		set(contentsLabels[11], "Base rating (enter a skill to see its point cost)")
 		return
 	}
-	cost, ok := app.char.SkillPointCost(skill)
+	draft := *app.char
+	draft.CannonMartialArts = send(contentsFields[109], BM_GETCHECK, 0, 0) == BST_CHECKED
+	cost, ok := draft.SkillPointCost(skill)
 	if !ok {
 		set(contentsLabels[11], "Base rating (choose a linked attribute for its cost)")
 		return
@@ -568,7 +636,6 @@ func refreshSkillDraftCost() {
 		}
 	}
 	set(contentsLabels[11], fmt.Sprintf("Base rating  •  %d %s points (%+d change)", cost, skill.Class(), change))
-	draft := *app.char
 	draft.Skills = append([]srcapp.Rated(nil), app.char.Skills...)
 	if contentsIndex >= 0 && contentsIndex < len(draft.Skills) {
 		draft.Skills[contentsIndex] = skill
@@ -578,6 +645,12 @@ func refreshSkillDraftCost() {
 	set(contentsFields[116], skillSpendSummary(&draft, true))
 }
 func contentsApply() error {
+	if contentsGroup == "Detailed lifestyle" {
+		return applyDetailedLifestyleContents()
+	}
+	if designGroup() {
+		return applyDesignContents()
+	}
 	if contentsGroup == "Skill list" {
 		list := app.skillList.Clone()
 		linked := contentComboValue(115)
@@ -718,7 +791,17 @@ func contentsApply() error {
 		default:
 			return fmt.Errorf("choose Active, Knowledge or Language")
 		}
+		martialRules := send(contentsFields[109], BM_GETCHECK, 0, 0) == BST_CHECKED
 		s := srcapp.Rated{Name: name, Rating: rating, Category: category, Specialization: strings.TrimSpace(get(contentsFields[13])), LinkedAttribute: linked}
+		if martialRules {
+			s.Maneuvers = parseManeuverEntries(get(contentsFields[15]))
+			if err := srcapp.ValidateMartialArtsSkill(s, !app.char.Career); err != nil {
+				return err
+			}
+		}
+		if app.char.Career && contentsIndex >= 0 && !sameManeuvers(s.Maneuvers, app.char.Skills[contentsIndex].Maneuvers) {
+			return fmt.Errorf("learn a maneuver with the 2 Karma button")
+		}
 		if s.Rating < 1 || (!app.char.Career && s.PurchasedRating() > 6) {
 			return fmt.Errorf("creation rating must be 1–6; a specialized base must be 1–5")
 		}
@@ -759,11 +842,18 @@ func contentsApply() error {
 		} else {
 			app.char.Skills[contentsIndex] = s
 		}
+		app.char.CannonMartialArts = martialRules
 	} else {
 		list := app.char.Possessions(contentsGroup)
 		p := srcapp.Possession{}
 		if contentsIndex >= 0 {
 			p = (*list)[contentsIndex]
+			if p.WeaponDesign != nil || p.VehicleDesign != nil {
+				return fmt.Errorf("edit this construction in the Weapon designer or Vehicle designer")
+			}
+			if p.DetailedLifestyle != nil {
+				return fmt.Errorf("edit this purchase in Detailed lifestyle")
+			}
 		}
 		essenceText := strings.TrimSpace(get(contentsFields[14]))
 		if contentsGroup == "Bioware" && essenceText == "" {
@@ -913,11 +1003,13 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		}
 		contentCtl(hwnd, "BUTTON", "Raise skill (karma)", WS_TABSTOP, 265, 475, 210, 30, 104)
 		contentCtl(hwnd, "BUTTON", "Learn / raise specialization", WS_TABSTOP, 490, 475, 230, 30, 105)
+		contentCtl(hwnd, "BUTTON", "Learn maneuver (2 Karma)", WS_TABSTOP, 490, 475, 230, 30, 119)
 		contentCtl(hwnd, "BUTTON", "Construction options…", WS_TABSTOP, 265, 475, 210, 30, 106)
 		contentCtl(hwnd, "BUTTON", "Import skill list…", WS_TABSTOP, 265, 562, 210, 30, 107)
 		contentCtl(hwnd, "BUTTON", "Export JSON…", WS_TABSTOP, 490, 562, 230, 30, 108)
 		contentCtl(hwnd, "BUTTON", "Export CSV…", WS_TABSTOP, 730, 562, 200, 30, 113)
 		contentCtl(hwnd, "BUTTON", "", BS_AUTOCHECKBOX|WS_TABSTOP, 265, 475, 455, 28, 109)
+		contentCtl(hwnd, "BUTTON", "Book frames and options…", WS_TABSTOP, 265, 515, 250, 28, 120)
 		mode := contentCtl(hwnd, "COMBOBOX", "", CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL, 490, 602, 230, 100, 111)
 		for _, label := range []string{"Bundled skills", "Bundled + custom", "Custom list only"} {
 			send(mode, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
@@ -972,6 +1064,12 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		}
 		if !contentsLoading && notification == EN_CHANGE && id >= 10 && id <= 17 {
 			contentsDirty = true
+			if contentsGroup == "Detailed lifestyle" {
+				previewDetailedLifestyleContents()
+			}
+			if designGroup() {
+				previewDesignContents()
+			}
 			if contentsGroup == "Skills" && (id == 10 || id == 12 || id == 14) {
 				skill := srcapp.Rated{Name: strings.TrimSpace(get(contentsFields[10])), Category: strings.TrimSpace(get(contentsFields[12])), LinkedAttribute: strings.TrimSpace(get(contentsFields[14]))}
 				set(contentsLabels[14], "Linked attribute: "+app.char.SkillLinkDisplay(skill)+" (blank = catalog)")
@@ -982,6 +1080,18 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		}
 		if !contentsLoading && id == 109 && notification == 0 { // BN_CLICKED
 			contentsDirty = true
+			if designGroup() {
+				previewDesignContents()
+			}
+			if contentsGroup == "Skills" {
+				show := uintptr(0)
+				if send(contentsFields[109], BM_GETCHECK, 0, 0) == BST_CHECKED {
+					show = SW_SHOW
+				}
+				procShow.Call(contentsFields[15], show)
+				procShow.Call(contentsLabels[15], show)
+				refreshSkillDraftCost()
+			}
 		}
 		if contentsGroup == "Skill list" && id == 111 && notification == CBN_SELCHANGE && !contentsLoading {
 			if contentsMayDiscard(hwnd) {
@@ -1028,6 +1138,26 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			}
 		}
 		switch id {
+		case 120:
+			if designGroup() {
+				showDesignHelp()
+			}
+		case 119:
+			if contentsGroup == "Skills" && contentsIndex >= 0 && app.char.Career {
+				old := app.char.Skills[contentsIndex]
+				entered := parseManeuverEntries(get(contentsFields[15]))
+				if len(entered) != len(old.Maneuvers)+1 || !sameManeuvers(entered[:len(old.Maneuvers)], old.Maneuvers) {
+					msgbox("Append one book-listed maneuver after the current maneuvers.", MB_ICONWARNING)
+					return 0
+				}
+				if err := app.char.LearnMartialManeuver(contentsIndex, entered[len(entered)-1]); err != nil {
+					msgbox(err.Error(), MB_ICONWARNING)
+				} else {
+					app.dirty = true
+					app.update()
+					contentsRefresh()
+				}
+			}
 		case 117, 118:
 			if contentsGroup == "Skills" && !app.char.Career && notification == 0 {
 				delta := 1
@@ -1132,7 +1262,14 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 			}
 		case 102:
 			if contentsGroup != "Character" && contentsGroup != "Implant installation" && contentsGroup != "Implant network" && contentsIndex >= 0 && contentsMayDiscard(hwnd) {
-				if contentsGroup == "Skills" {
+				if designGroup() {
+					if err := removeDesignContents(); err != nil {
+						msgbox(err.Error(), MB_ICONWARNING)
+						return 0
+					}
+				} else if contentsGroup == "Detailed lifestyle" {
+					app.char.ReplacePossession("Lifestyles", contentsIndex, nil)
+				} else if contentsGroup == "Skills" {
 					app.char.Skills = append(app.char.Skills[:contentsIndex], app.char.Skills[contentsIndex+1:]...)
 				} else if contentsGroup == "Skill list" {
 					list := app.skillList.Clone()
