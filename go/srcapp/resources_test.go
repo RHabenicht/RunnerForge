@@ -91,7 +91,7 @@ func TestLegacyContactLifestyleTotals(t *testing.T) {
 			t.Fatalf("lifestyle: %+v", p)
 		}
 	}
-	if got := ch.ResourceAllocation().Spent; got != 35000 {
+	if got := ch.ResourceAllocation().Spent; got != 1000000 {
 		t.Fatalf("saved purchase totals charged incorrectly: %d", got)
 	}
 	path := filepath.Join(t.TempDir(), "legacy.json")

@@ -242,3 +242,55 @@ every printed option. See docs/BOOK_ONLY_INTEGRATION_2026-12-21.md.
 Portable Go tests and vet, seven Python tests, Windows amd64 vet, GUI build,
 and native-test compilation passed on Linux. Native Windows interface and
 installer testing are pending.
+
+0.2.45 local development build — 2026-12-22:
+Corrected NSRCG .sr3 import for Priority and Build Point saves, Edges and
+Flaws (including Bonus Attribute Point), skill attribute links and specialty
+ratings, gear and cyberware saved prices, bioware, stack quantities, and
+vehicles with attached modifications. The user's 140 BP Elf Rigger file now
+imports at 140/140 BP and ¥1,000,000/¥1,000,000 saved purchases. Remaining
+reviews identify an excess Knowledge/Language allocation, cultured bioware
+at creation, missing smartlink component assignments, relative armor-mod
+availability, and 22 imported item records lacking unambiguous catalog
+matches. The named Matrix deck profile and complete legacy vehicle design
+details are retained in the archival .sr3 bytes but not yet modeled as native
+editable records. The original .sr3 file is never rewritten. No release or
+remote push has been performed; Windows runtime testing is pending.
+
+0.2.46 local development build — 2026-12-22:
+The import confirmation now counts validation findings and availability
+advisories. It directs the player to Validate and Export HTML for details,
+and states that the original .sr3 remains unchanged. The previous dialog
+reported only parser warnings and said "0 review notes" for the Elf Rigger.
+
+0.2.47 local development build — 2026-12-22:
+Improved Physical Attribute (Body, Quickness, Strength) now changes the
+natural rating, derived values and linked skill costs. Each level costs .5
+Power Points up to the racial modified limit and 1 above it, even if an older
+save stored a one-level cost. The Windows editor shows the recalculated total.
+Human shapeshifter form receives the benefit; animal form remains unaffected.
+Full automatic effects for other catalog adept powers remain unimplemented.
+This is a local test build; the book/data verification and release gate remain
+open. No remote push was performed.
+
+2026-12-22 — 0.2.48: Augmentation / adept / legacy magic audit.
+See docs/RULES_AUDIT_0.2.48.md for verified changes and remaining coverage.
+A complete official-book catalog and all-rules audit is still unfinished.
+
+2026-12-22 — 0.2.49: Improved Physical Attribute correction.
+Separate ordinary and above-limit PP prices and creation validation, normalize
+the active modifier using the power's selected attribute and level, preserve
+legacy raw records, and display effective ratings. See docs/RULES_AUDIT_0.2.49.md.
+
+2026-12-22 — 0.2.50: display scaling and maximized-window layout.
+Shorter logical client areas use a compact workspace; main, character entries,
+custom race, and construction options windows provide scrolling when needed.
+The rules/data are unchanged from 0.2.49. See docs/RULES_AUDIT_0.2.50.md.
+
+2026-12-22 — 0.2.51: cyberlimb audit and corrections.
+SR3 core pp.301–303 and Man & Machine pp.28, 32–45, 79 were checked against
+the actual calculation and catalog paths. New replacements have independent
+anatomical positions/host IDs; safe known legacy pairs restore their ratings.
+Synthetic modification premium, Integrity cap, missing ECU values, partial
+Strength reporting, and printed table fields corrected. Source-only design
+ambiguities remain explicitly documented. See docs/RULES_AUDIT_0.2.51.md.

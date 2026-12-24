@@ -8,6 +8,21 @@ import build_catalog as catalog
 
 
 class CatalogTests(unittest.TestCase):
+    def test_adept_attribute_modifier_correction(self):
+        data = json.loads((pathlib.Path(__file__).parent / 'go/srcapp/catalog.json').read_text())
+        powers = [copy.deepcopy(row) for row in data['entries']
+                  if 4832 <= row['id'] <= 4837]
+        self.assertEqual(len(powers), 6)
+        for power in powers:
+            mod = power['fields']['Mods']
+            power['fields']['Mods'] = mod[:2] + 'R' + mod[3:]
+        catalog.verify_adept_attribute_corrections(powers)
+        self.assertEqual([power['fields']['Mods'] for power in powers],
+                         ['+1BOD', '+1BOD', '+1STR', '+1STR', '+1QCK', '+1QCK'])
+        before = copy.deepcopy(powers)
+        catalog.verify_adept_attribute_corrections(powers)
+        self.assertEqual(before, powers)
+
     def test_policy(self):
         for sources, expected in [
             ([], False), (['sr3'], True), (['sr3', 'sr2'], False),

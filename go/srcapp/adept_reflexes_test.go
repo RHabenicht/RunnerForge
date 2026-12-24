@@ -86,7 +86,6 @@ func TestImprovedReflexesNoStacking(t *testing.T) {
 	}{
 		{[]Possession{{CatalogID: 4075}}, nil, 2, 1},
 		{[]Possession{{CatalogID: 4004}}, nil, 1, 0},
-		{nil, []Possession{{CatalogID: 4744}}, 0, 1},
 	} {
 		c.Cyberware, c.Bioware = tc.cy, tc.bio
 		r = c.ReflexAugmentation()

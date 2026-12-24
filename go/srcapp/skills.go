@@ -113,7 +113,7 @@ func (ch *Character) SkillLinkDisplay(skill Rated) string {
 }
 
 // SkillPointCost is the creation cost of one purchased skill rating. The
-// linked attribute is the unaugmented value used by SkillAllocation.
+// linked attribute includes natural adept increases but excludes cyberware.
 func (ch *Character) SkillPointCost(skill Rated) (int, bool) {
 	if skill.Class() == "Literacy" || skill.PurchasedRating() < 1 {
 		return 0, false

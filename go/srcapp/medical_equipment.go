@@ -38,6 +38,18 @@ func (ch *Character) AddPlayerItemWithApproval(i Item, approved bool, gmPrice *i
 	if err := i.validateGMApproval(approved, gmPrice); err != nil {
 		return err
 	}
+	// Anatomical slots are not shared by multiple replacements. Paired
+	// limbs occupy both sides, and must be purchased as separate hosts.
+	if i.Kind == "cyberware" {
+		p := Possession{CatalogID: i.ID}
+		kind, need := p.LimbPositionKind(), 1
+		if pairedLimb(i.ID) {
+			kind, need = (Possession{CatalogID: singleLimbID(i.ID)}).LimbPositionKind(), 2
+		}
+		if kind != "" && len(ch.availableLimbPositions(kind)) < need {
+			return fmt.Errorf("Not enough unassigned %s positions. Review existing cyberlimbs in Implant installation first.", kind)
+		}
+	}
 	ch.addItem(i, i.RequiresGMApproval() && approved, gmPrice)
 	return nil
 }

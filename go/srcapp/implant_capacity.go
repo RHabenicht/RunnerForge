@@ -52,6 +52,10 @@ func implantGrade(s string) string {
 func (p Possession) PublishedECU() (float64, bool) {
 	id := p.CatalogID
 	switch {
+	case id == 100542:
+		return .5, true
+	case id == 4330 || id == 4332 || id == 4340 || id == 4342:
+		return 1, true // quick-release replacement modification
 	case id >= 4349 && id <= 4359 && id%2 == 1:
 		return math.Max(0, float64((id-4349)/2+1-3)), true // single Quickness
 	case id >= 4361 && id <= 4371 && id%2 == 1:
@@ -79,7 +83,7 @@ func (p Possession) PublishedECU() (float64, bool) {
 	case id >= 4469 && id <= 4478:
 		return .25, true
 	}
-	values := map[int]float64{4263: .5, 4321: .25, 4348: 1, 4416: 4, 4417: 4, 4419: 1, 4420: 1, 4421: 1.5, 4422: 2, 4423: 3, 4424: 2.5, 4425: 3.5, 4426: 2, 4427: .25, 4428: 2, 4429: 4, 4430: .25, 4431: .25, 4432: 4, 4433: .5, 4434: 1, 4435: .25, 4436: .5, 4438: 1, 4439: .5, 4440: 1, 4446: 3, 4453: 1, 4457: 1, 4525: .5, 4526: .5, 4527: .5, 4528: 1, 4529: 4, 4530: .5, 4531: .5, 4534: 3, 4535: .25, 4515: 4, 4516: 4, 4517: 4, 4518: 4, 4519: 4, 4520: 4, 4521: 4, 4522: 4, 4523: 4, 4524: 4}
+	values := map[int]float64{4263: .5, 4321: .25, 4348: 1, 4416: 4, 4417: 4, 4419: 1, 4420: 1, 4421: 1.5, 4422: 2, 4423: 3, 4424: 2.5, 4425: 3.5, 4426: 2, 4427: .25, 4428: 2, 4429: 4, 4430: .25, 4431: .25, 4432: 4, 4433: .5, 4434: 1, 4435: .25, 4436: .5, 4438: 1, 4439: .5, 4440: 1, 4446: 3, 4447: 3, 4448: 5, 4449: 5, 4450: 7, 4451: 7, 4452: 7, 4453: 1, 4457: 1, 4525: .5, 4526: .5, 4527: .5, 4528: 1, 4529: 4, 4530: .5, 4531: .5, 4534: 3, 4535: .25, 4515: 4, 4516: 4, 4517: 4, 4518: 4, 4519: 4, 4520: 4, 4521: 4, 4522: 4, 4523: 4, 4524: 4}
 	v, ok := values[id]
 	return v, ok
 }
@@ -96,13 +100,17 @@ func pairedEnhancement(id int) bool {
 	return (id >= 4350 && id <= 4360 && id%2 == 0) || (id >= 4362 && id <= 4372 && id%2 == 0)
 }
 func limbEnhancement(id int) bool {
-	return id == 4348 || (id >= 4349 && id <= 4378) || (id >= 4391 && id <= 4415) || id == 4417
+	return id == 100542 || (id >= 4447 && id <= 4452) || limbStructuralEnhancement(id)
+}
+func limbStructuralEnhancement(id int) bool {
+	return id == 4330 || id == 4332 || id == 4340 || id == 4342 || id == 4348 || (id >= 4349 && id <= 4378) || (id >= 4391 && id <= 4415) || id == 4417
 }
 func implantKey(s string) string { return strings.ToLower(strings.TrimSpace(s)) }
 
 type ImplantCapacityRow struct {
 	ID, Name       string
 	Capacity, Used float64
+	Integrity      int
 	Unresolved     bool
 }
 
@@ -164,6 +172,13 @@ func (ch *Character) ImplantCapacityReport() ([]ImplantCapacityRow, []string) {
 				issues = append(issues, "Use one total enhancement rating per limb and type: "+p.Name)
 			}
 			enhancements[key][kind] = true
+			if kind == "Integrity" && (p.Count() < 1 || p.Count() > 3) {
+				row.Unresolved = true
+				issues = append(issues, "Cyberlimb Integrity enhancement is limited to 3 points: "+p.Name)
+			}
+			if kind == "Integrity" && p.Count() >= 1 && p.Count() <= 3 {
+				row.Integrity += p.Count()
+			}
 			h, _ := ch.uniqueHost(p.InstalledIn)
 			if kind != "Integrity" && !h.fullLimb() && !p.validPartialStrength(h) {
 				row.Unresolved = true
@@ -199,7 +214,7 @@ func (ch *Character) ImplantCapacityReport() ([]ImplantCapacityRow, []string) {
 			continue
 		}
 		row.Used += ecu * float64(p.Count())
-		if limbEnhancement(p.CatalogID) {
+		if limbStructuralEnhancement(p.CatalogID) {
 			for _, host := range ch.Cyberware {
 				if implantKey(host.InstallID) == key && implantGrade(host.Grade) != implantGrade(p.Grade) {
 					row.Unresolved = true
@@ -209,7 +224,10 @@ func (ch *Character) ImplantCapacityReport() ([]ImplantCapacityRow, []string) {
 			}
 		}
 	}
-	for _, row := range rows {
+	for i, row := range rows {
+		if row.Unresolved || row.Used > row.Capacity+1e-9 {
+			rows[i].Integrity = 0
+		}
 		if row.Used > row.Capacity+1e-9 {
 			issues = append(issues, fmt.Sprintf("Implant %s exceeds capacity: %.2f / %.2f ECU", row.ID, row.Used, row.Capacity))
 		}
@@ -226,6 +244,10 @@ func (ch *Character) ImplantCapacities() []ImplantCapacityRow {
 func (p Possession) LimbInstalledEssence() (float64, bool) {
 	id := p.CatalogID
 	switch {
+	case id == 100542:
+		return 0, true
+	case id == 4330 || id == 4332 || id == 4340 || id == 4342:
+		return 0, true
 	case id >= 4349 && id <= 4359 && id%2 == 1:
 		return .3 * math.Max(0, float64((id-4349)/2+1-3)), true
 	case id >= 4361 && id <= 4371 && id%2 == 1:
@@ -239,7 +261,7 @@ func (p Possession) LimbInstalledEssence() (float64, bool) {
 	case id >= 4441 && id <= 4445:
 		return .25, true
 	}
-	v, ok := map[int]float64{4263: .2, 4321: 0, 4348: 0, 4416: .1, 4417: 0, 4419: 0, 4420: 0, 4421: 0, 4422: 0, 4423: 0, 4424: 0, 4425: 0, 4426: 0, 4427: 0, 4428: 0, 4429: 0, 4430: .1, 4431: 0, 4432: 0, 4433: 0, 4434: 0, 4435: 0, 4436: 0, 4438: 0, 4439: 0, 4440: .1, 4446: 0, 4453: 0, 4457: 0, 4525: .25, 4526: .25, 4527: 0, 4528: 0, 4529: .5, 4530: .1, 4531: .1, 4534: 0, 4535: 0, 4515: 0, 4516: 0, 4517: 0, 4518: 0, 4519: 0, 4520: 0, 4521: 0, 4522: 0, 4523: 0, 4524: 0}[id]
+	v, ok := map[int]float64{4263: .2, 4321: 0, 4348: 0, 4416: .1, 4417: 0, 4419: 0, 4420: 0, 4421: 0, 4422: 0, 4423: 0, 4424: 0, 4425: 0, 4426: 0, 4427: 0, 4428: 0, 4429: 0, 4430: .1, 4431: 0, 4432: 0, 4433: 0, 4434: 0, 4435: 0, 4436: 0, 4438: 0, 4439: 0, 4440: .1, 4446: 0, 4447: 0, 4448: 0, 4449: 0, 4450: 0, 4451: 0, 4452: 1, 4453: 0, 4457: 0, 4525: .25, 4526: .25, 4527: 0, 4528: 0, 4529: .5, 4530: .1, 4531: .1, 4534: 0, 4535: 0, 4515: 0, 4516: 0, 4517: 0, 4518: 0, 4519: 0, 4520: 0, 4521: 0, 4522: 0, 4523: 0, 4524: 0}[id]
 	return v, ok
 }
 func (ch *Character) limbAccessoryCharge(p Possession) (float64, bool) {
@@ -250,7 +272,7 @@ func (ch *Character) limbAccessoryCharge(p Possession) (float64, bool) {
 	if _, ok := host.ImplantCapacity(); !ok {
 		return 0, false
 	}
-	if _, _, ok := p.CyberGrade(); !ok || p.Count() < 1 || p.InstallID != "" || pairedEnhancement(p.CatalogID) || (limbEnhancement(p.CatalogID) && implantGrade(p.Grade) != implantGrade(host.Grade)) {
+	if _, _, ok := p.CyberGrade(); !ok || p.Count() < 1 || p.InstallID != "" || pairedEnhancement(p.CatalogID) || (limbStructuralEnhancement(p.CatalogID) && implantGrade(p.Grade) != implantGrade(host.Grade)) {
 		return 0, false
 	}
 	for _, r := range ch.ImplantCapacities() {

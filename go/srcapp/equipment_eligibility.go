@@ -150,10 +150,36 @@ func (ch *Character) hasUniqueCybertorso() bool {
 
 // M&M pp. 36–40. A full/lower cyberleg includes its replacement foot;
 // only a standalone foot or a replacement that includes a foot is eligible.
+func (p Possession) syntheticLimb() bool {
+	switch p.CatalogID {
+	case 4323, 4324, 4325, 4326, 4327, 4328, 4329, 4331:
+		return true
+	}
+	return false
+}
+func (p Possession) replacementModification() bool {
+	switch p.CatalogID {
+	case 4330, 4332, 4340, 4342:
+		return true
+	}
+	return false
+}
 func (p Possession) anatomicalHostIssue(h Possession) string {
 	valid := true
 	requirement := ""
 	switch p.CatalogID {
+	case 4330, 4332, 4340, 4342:
+		valid = map[int]int{4330: 4329, 4332: 4331, 4340: 4339, 4342: 4341}[p.CatalogID] == h.CatalogID
+		requirement = "the corresponding cyberhand or cyberfoot"
+	case 100542:
+		valid = h.LimbPositionKind() == "arm"
+		requirement = "a cyberhand or arm replacement including a hand"
+	case 4447, 4448, 4449, 4450, 4451, 4452:
+		valid = h.LimbPositionKind() != "" || h.torso()
+		requirement = "a cyberlimb or cybertorso"
+	case 4348:
+		valid = h.LimbPositionKind() != ""
+		requirement = "a cyberlimb"
 	case 4416:
 		valid = h.LimbPositionKind() != ""
 		requirement = "a cyberlimb (not a skull or torso)"
@@ -247,18 +273,44 @@ func (ch *Character) EquipmentAvailabilityReview() []string {
 		return nil
 	}
 	var issues []string
+	counts := map[string]int{}
+	legacyUnmatched := map[string]int{}
 	for _, g := range []string{"Gear", "Cyberware", "Bioware", "Vehicles", "Cyberdecks", "Magic gear"} {
 		for _, p := range *ch.Possessions(g) {
 			i, ok := eligibilityItem(p.CatalogID)
 			if !ok {
-				issues = append(issues, "Availability not verified for custom/legacy item: "+p.Name)
+				if ch.LegacyText != "" && strings.Contains(p.Raw, "~") {
+					legacyUnmatched[g]++
+				} else {
+					message := "Availability not verified for custom/legacy item: " + p.Name
+					if counts[message] == 0 {
+						issues = append(issues, message)
+					}
+					counts[message]++
+				}
 				continue
 			}
 			raw := fmt.Sprint(i.Fields["Availability"])
 			if _, known := availabilityTarget(raw); !known {
-				issues = append(issues, "Availability requires source/host review: "+p.Name)
+				message := "Availability requires source/host review: " + p.Name
+				if counts[message] == 0 {
+					issues = append(issues, message)
+				}
+				counts[message]++
 			}
 		}
 	}
-	return issues
+	var review []string
+	for _, issue := range issues {
+		if counts[issue] > 1 {
+			issue += fmt.Sprintf(" (%d entries)", counts[issue])
+		}
+		review = append(review, issue)
+	}
+	for _, group := range []string{"Gear", "Cyberware", "Bioware", "Vehicles", "Cyberdecks", "Magic gear"} {
+		if n := legacyUnmatched[group]; n > 0 {
+			review = append(review, fmt.Sprintf("%d imported %s entries lack an unambiguous catalog match; their saved prices and source references are retained, but availability needs review in the inventory.", n, group))
+		}
+	}
+	return review
 }

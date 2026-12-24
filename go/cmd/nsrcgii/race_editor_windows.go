@@ -31,7 +31,8 @@ func openRaceEditor() {
 		}
 		raceClassRegistered = true
 	}
-	raceWindow, _, _ = procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr("Custom race — RunnerForge"))), (WS_OVERLAPPEDWINDOW&^0x00050000)|WS_VISIBLE, 0, 0, 560, 540, window, 0, inst, 0)
+	bounds := editorWindowBounds(window, 580, 540)
+	raceWindow, _, _ = procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr("Custom race — RunnerForge"))), (WS_OVERLAPPEDWINDOW&^0x00020000)|WS_VISIBLE|windowScrollStyles|0x02000000, uintptr(bounds.x), uintptr(bounds.y), uintptr(bounds.w), uintptr(bounds.h), window, 0, inst, 0)
 	if raceWindow != 0 {
 		user32.NewProc("EnableWindow").Call(window, 0)
 	}
@@ -42,6 +43,7 @@ func raceControl(parent uintptr, class, label string, style uint32, x, y, w, h, 
 	v, _, _ := procCreate.Call(ex, uintptr(unsafe.Pointer(ptr(class))), uintptr(unsafe.Pointer(ptr(label))), uintptr(style|WS_CHILD|WS_VISIBLE), uintptr(x), uintptr(y), uintptr(w), uintptr(h), parent, uintptr(id), 0, 0)
 	setUIFont(v, 0)
 	styleInput(v, class)
+	rememberFixedControl(parent, v, uiRect{x, y, w, h})
 	if id > 0 {
 		raceFields[id] = v
 	}
@@ -62,6 +64,9 @@ func editorRace() (*srcapp.RaceDefinition, error) {
 }
 
 func raceEditorProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
+	if viewportMessage(hwnd, ev, wp, lp) {
+		return 0
+	}
 	switch ev {
 	case WM_CREATE:
 		raceFields = map[int]uintptr{}
@@ -98,6 +103,15 @@ func raceEditorProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		raceControl(hwnd, "BUTTON", "Use race", WS_TABSTOP, 20, 430, 140, 32, 100)
 		raceControl(hwnd, "BUTTON", "Export race…", WS_TABSTOP, 180, 430, 150, 32, 101)
 		raceControl(hwnd, "BUTTON", "Cancel", WS_TABSTOP, 350, 430, 140, 32, 102)
+		layoutFixedEditor(hwnd, raceMinWidth, raceMinHeight)
+		return 0
+	case 0x0024:
+		applyResizeLimits(hwnd, lp)
+		return 0
+	case 0x0005:
+		if wp != 1 && len(raceFields) > 0 && windowViewports[hwnd] != nil {
+			layoutFixedEditor(hwnd, raceMinWidth, raceMinHeight)
+		}
 		return 0
 	case 0x002b:
 		if drawModernButton(hwnd, lp) {
@@ -145,6 +159,7 @@ func raceEditorProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		procDestroy.Call(hwnd)
 		return 0
 	case WM_DESTROY:
+		delete(windowViewports, hwnd)
 		raceWindow = 0
 		user32.NewProc("EnableWindow").Call(window, 1)
 		user32.NewProc("SetForegroundWindow").Call(window)

@@ -52,14 +52,34 @@ func (p Possession) concealModifier() (float64, bool) {
 		}
 		return -(min(n, 3)*low + max(n-3, 0)*high) * float64(p.Count()), true
 	}
+	if id == 4348 {
+		return -float64(p.Count()), true
+	}
+	if id >= 4479 && id <= 4486 {
+		return -4 * float64(p.Count()), true
+	}
+	if id >= 4487 && id <= 4494 || id >= 4505 && id <= 4514 || id >= 4469 && id <= 4478 {
+		return 0, true
+	}
+	if id >= 4495 && id <= 4504 {
+		return -float64(p.Count()), true
+	}
 	if id >= 4515 && id <= 4524 {
 		return -1 * float64(p.Count()), true
 	}
 	if id >= 4441 && id <= 4445 {
 		return -3 * float64(p.Count()), true
 	}
-	m, ok := map[int]float64{4263: -1, 4321: 0, 4348: -1, 4417: -1, 4420: -1, 4421: -1, 4422: -2, 4423: -3, 4424: -2, 4425: -2, 4426: -2, 4427: -.5, 4433: -5, 4434: -.5, 4435: -3, 4436: -.5, 4446: -1, 4453: -.5, 4457: -.5, 4525: 0, 4526: 0, 4527: -4, 4528: -.5, 4529: -4, 4530: -.5, 4531: -.5, 4535: 0}[id]
-	return m * float64(p.Count()), ok
+	m, ok := map[int]float64{4263: -1, 4321: 0, 4348: -1, 4417: -1, 4420: -1, 4421: -1, 4422: -2, 4423: -3, 4424: -2, 4425: -2, 4426: -2, 4427: -1, 4433: -5, 4434: -.5, 4435: -3, 4436: -.5, 4438: -.5, 4446: -1, 4447: -5, 4448: -2, 4449: -6, 4450: -3, 4452: -5, 4428: -5, 4429: -2, 4431: 0, 4432: -1, 4439: -3, 4440: -2, 4534: -1, 4430: 0, 100542: 0, 4453: -.5, 4457: -.5, 4525: 0, 4526: 0, 4527: -4, 4528: -.5, 4529: -4, 4530: -.5, 4531: -.5, 4535: 0}[id]
+	if ok {
+		return m * float64(p.Count()), true
+	}
+	// M&M p.35 explicitly supplies a default for otherwise unlisted
+	// devices. If ECU itself is unknown, concealability is provisional.
+	if ecu, known := p.ECUCost(); known {
+		return -ecu * float64(p.Count()), true
+	}
+	return 0, false
 }
 func (ch *Character) LimbArmor() LimbArmorReport {
 	var r LimbArmorReport

@@ -56,7 +56,11 @@ func (ch *Character) ReplacePossession(group string, index int, p *Possession) e
 	if p == nil {
 		*list = append((*list)[:index], (*list)[index+1:]...)
 	} else {
-		(*list)[index] = *p
+		replacement := *p
+		if group == "Adept powers" {
+			replacement.NormalizePhysicalAdeptPower()
+		}
+		(*list)[index] = replacement
 	}
 	if group == "Cyberware" && ch.LegacyEssence != nil {
 		change := before

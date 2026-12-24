@@ -73,6 +73,10 @@ func (ch *Character) BiologicalAugmentation() BiologicalAugmentation {
 // Natural bioware bonuses count for career improvement; no temporary adrenal
 // bonus or cybernetic muscle replacement participates in advancement pricing.
 func (ch *Character) BiologicalNaturalAttribute(name string) int {
+	return ch.biologicalNaturalAttributeWithoutAdept(name) + ch.AdeptPhysicalAttributeBonus(name)
+}
+
+func (ch *Character) biologicalNaturalAttributeWithoutAdept(name string) int {
 	n := ch.EffectiveAttribute(name)
 	r := ch.BiologicalAugmentation()
 	if ch.Shapeshifter != nil {
@@ -86,7 +90,7 @@ func (ch *Character) BiologicalNaturalAttribute(name string) int {
 	}
 	if name == "Quickness" || name == "Strength" {
 		for _, p := range ch.Cyberware {
-			if p.Count() > 0 && p.CatalogID >= 3990 && p.CatalogID <= 3993 {
+			if _, known := muscleReplacementLevel(p); known && p.Count() > 0 {
 				return n
 			}
 		}

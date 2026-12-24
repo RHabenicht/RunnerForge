@@ -71,7 +71,11 @@ func (ch *Character) FormReaction(form string) int {
 	if ch.Shapeshifter == nil {
 		return ch.Reaction()
 	}
-	n := (ch.FormAttribute("Quickness", form) + ch.FormAttribute("Intelligence", form)) / 2
+	quickness := ch.FormAttribute("Quickness", form)
+	if form == "Human" {
+		quickness += ch.adeptPhysicalAttributeLevels("Quickness")
+	}
+	n := (quickness + ch.FormAttribute("Intelligence", form)) / 2
 	if form == "Animal" {
 		n++
 	} else if form == "Human" {
@@ -222,7 +226,15 @@ func (ch *Character) ShapeFormSummary() string {
 	}
 	var b strings.Builder
 	for _, form := range []string{"Human", "Animal"} {
-		fmt.Fprintf(&b, "%s: Body %d, Quickness %d, Strength %d, Reaction %d, Initiative %dD6. ", form, ch.FormAttribute("Body", form), ch.FormAttribute("Quickness", form), ch.FormAttribute("Strength", form), ch.FormReaction(form), ch.FormInitiativeDice(form))
+		body := ch.FormAttribute("Body", form)
+		quickness := ch.FormAttribute("Quickness", form)
+		strength := ch.FormAttribute("Strength", form)
+		if form == "Human" {
+			body += ch.adeptPhysicalAttributeLevels("Body")
+			quickness += ch.adeptPhysicalAttributeLevels("Quickness")
+			strength += ch.adeptPhysicalAttributeLevels("Strength")
+		}
+		fmt.Fprintf(&b, "%s: Body %d, Quickness %d, Strength %d, Reaction %d, Initiative %dD6. ", form, body, quickness, strength, ch.FormReaction(form), ch.FormInitiativeDice(form))
 	}
 	return b.String()
 }

@@ -66,7 +66,15 @@ func (ch *Character) MagicAllocation() MagicAllocation {
 	if a.SpellSpent > a.SpellBudget || (len(ch.Spells) > 0 && a.SpellBudget == 0) {
 		a.Issues = append(a.Issues, fmt.Sprintf("Spell Point allowance exceeded (%d / %d).", a.SpellSpent, a.SpellBudget))
 	}
-	for _, power := range ch.AdeptPowers {
+	for index, power := range ch.AdeptPowers {
+		if cost, known := ch.AdeptPowerCost(index, power.Rating); known {
+			if power.Count() != 1 {
+				a.Issues = append(a.Issues, "Adept power requires quantity 1: "+power.Name)
+			} else {
+				a.PowerSpent += cost
+			}
+			continue
+		}
 		if power.PointCost == nil {
 			a.Issues = append(a.Issues, "Power Point cost not set: "+power.Name)
 		} else if *power.PointCost < 0 {

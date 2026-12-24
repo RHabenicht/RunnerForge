@@ -264,6 +264,27 @@
         "mm"
       ],
       "origin": "Man and Machine p.21; verified against printed table"
+    },
+    {
+      "id": 100542,
+      "name": "Cyberhand Safety",
+      "kind": "cyberware",
+      "group": "CyberParts",
+      "category": "CYBERLIMB MODS",
+      "fields": {
+        "Book.Page": "mm.37",
+        "Availability": "3/36 hours",
+        "EssCost": "0.00",
+        "$Cost": "800",
+        "Street Index": "1.50",
+        "LegalCode": "Legal",
+        "Capacity": "0.5 ECU",
+        "Notes": "Personalized weapon safety; matching cyberhand chip."
+      },
+      "sources": [
+        "mm"
+      ],
+      "origin": "Man & Machine p.37; checked printed equipment table"
     }
   ]
 }

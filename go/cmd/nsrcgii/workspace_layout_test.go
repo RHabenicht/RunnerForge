@@ -6,7 +6,7 @@ func TestWorkspaceGeometry(t *testing.T) {
 	for _, size := range [][2]int{{924, 560}, {1180, 780}, {1600, 950}, {2560, 1400}} {
 		w, h := size[0], size[1]
 		g := workspaceBounds(w, h)
-		if g.left.x+g.left.w+24 != g.right.x || g.right.x+g.right.w != w-24 || g.right.w < 300 || g.bottom != h-44 {
+		if g.left.x+g.left.w+24 != g.right.x || g.right.x+g.right.w != w-24 || g.right.w < 300 || g.bottom != h-g.row(44, 30) {
 			t.Fatalf("bad geometry for %v: %+v", size, g)
 		}
 		for _, n := range []int{2, 3, 5, 6} {
@@ -35,7 +35,7 @@ func TestModernHeaderAndCards(t *testing.T) {
 			}
 		}
 		g := workspaceBounds(w, 560)
-		if g.left.y != 132 || g.right.y != 132 || g.bottom < 506 {
+		if g.left.y != 107 || g.right.y != 107 || g.bottom < 506 {
 			t.Fatal(g)
 		}
 		if g.left.x+g.left.w+9 >= g.right.x-9 {

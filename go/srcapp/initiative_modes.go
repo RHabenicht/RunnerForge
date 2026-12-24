@@ -194,7 +194,7 @@ func (ch *Character) RiggedProfile() (InitiativeProfile, bool) {
 	// No physical Reaction/Initiative augmentation carries over; cerebral
 	// Intelligence affects dice pools. M&M explicitly excludes toner and thyroid
 	// Quickness from Control Pool; use purchased Quickness for this profile.
-	base := (ch.EffectiveAttribute("Quickness") + ch.BiologicalNaturalAttribute("Intelligence")) / 2
+	base := (ch.EffectiveAttribute("Quickness") + ch.AdeptPhysicalAttributeBonus("Quickness") + ch.BiologicalNaturalAttribute("Intelligence")) / 2
 	reaction := base + 2*level
 	return InitiativeProfile{"Rigged", reaction, reaction, 1 + level, reaction, "Control"}, true
 }
@@ -215,7 +215,7 @@ func (ch *Character) MatrixProfile() (InitiativeProfile, bool) {
 		return InitiativeProfile{}, false
 	}
 	i := ch.BiologicalNaturalAttribute("Intelligence")
-	r := InitiativeProfile{Name: "Matrix (" + m.Interface + ", " + m.Connection + ")", Reaction: (ch.EffectiveAttribute("Quickness") + i) / 2, Dice: 1, PoolName: "Hacking"}
+	r := InitiativeProfile{Name: "Matrix (" + m.Interface + ", " + m.Connection + ")", Reaction: (ch.EffectiveAttribute("Quickness") + ch.AdeptPhysicalAttributeBonus("Quickness") + i) / 2, Dice: 1, PoolName: "Hacking"}
 	if m.Connection == "pure dni" {
 		r.Reaction = i
 	}

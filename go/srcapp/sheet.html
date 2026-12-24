@@ -6,7 +6,7 @@
 {{with .ShapeshifterDescription}}<p>{{.}}</p><p>{{$.ShapeFormSummary}}</p>{{end}}
 {{with .AlbinoDescription}}<p>{{.}}</p>{{end}}
 {{with .RealName}}<p>Real name: {{.}}</p>{{end}}{{with .RacialTraits}}<p>Racial traits: {{.}}</p>{{end}}
-<div class="col"><section><h2>Attributes</h2><table><thead><tr><th>Attribute</th><th>Natural rating (incl. permanent bioware)</th></tr></thead><tbody>{{range .AttributesList}}<tr><td>{{.Key}}</td><td>{{.Value}}</td></tr>{{end}}</tbody></table></section>
+<div class="col"><section><h2>Attributes</h2><table><thead><tr><th>Attribute</th><th>Current rating (natural rating in parentheses when different)</th></tr></thead><tbody>{{range .AttributesList}}<tr><td>{{.Key}}</td><td>{{.Value}}</td></tr>{{end}}</tbody></table></section>
 <section><h2>Derived values</h2><table><tr><td>Reaction</td><td>{{.Reaction}}</td></tr><tr><td>Initiative</td><td>{{.Reaction}} + {{.InitiativeDice}}D6</td></tr><tr><td>Bio Index</td><td>{{.BioIndex}}</td></tr><tr><td>Essence Index</td><td>{{.EssenceIndex}}</td></tr><tr><td>Essence</td><td>{{.Essence}}</td></tr><tr><td>Magic</td><td>{{.Magic}}</td></tr><tr><td>Combat Pool</td><td>{{.CombatPool}}</td></tr><tr><td>Spell Pool</td><td>{{.SpellPool}}</td></tr><tr><td>Karma</td><td>{{.Karma}}</td></tr><tr><td>Karma Pool</td><td>{{.KarmaPool}}</td></tr></table></section></div>
 <h2>Character creation</h2><table>{{range .Priorities}}<tr><th>{{.Key}}</th><td>{{.Value}}</td></tr>{{end}}</table>
 <p>Known resource spending: ¥{{.Resources.Spent}} of ¥{{.ResourceBudget}}.</p>
@@ -31,7 +31,7 @@
 {{end}}{{.Notes}}</td></tr>{{end}}
 {{with .Raw}}<tr><td colspan="5" class="details">Stored source details: {{.}}</td></tr>{{end}}
 {{end}}</tbody></table>{{end}}{{end}}
-{{with .PhysicalAugmentationSummary}}<h2>Physical augmentation</h2><p>{{.}}</p><table><tr><th>Position</th><th>Limb</th><th>Strength</th><th>Quickness</th></tr>{{range $.PhysicalAugmentation.Limbs}}<tr><td>{{.Position}}</td><td>{{.Name}}{{if .Provisional}} (provisional){{end}}</td><td>{{.Strength}}</td><td>{{.Quickness}}</td></tr>{{end}}</table>{{end}}
+{{with .PhysicalAugmentationSummary}}<h2>Physical augmentation</h2><p>{{.}}</p><table><tr><th>Position</th><th>Limb</th><th>Strength</th><th>Quickness</th></tr>{{range $.PhysicalAugmentation.Limbs}}<tr><td>{{.Position}}</td><td>{{.Name}}{{if .Provisional}} (provisional){{end}}</td><td>{{.Strength}}{{if .LocalStrength}} (partial {{.LocalStrength}}, situational){{end}}</td><td>{{.Quickness}}</td></tr>{{end}}</table>{{end}}
 {{with .ProtectiveAugmentationSummary}}<h2>Protective augmentation</h2><p>{{.}}</p>{{end}}
 {{with .BiologicalAugmentationSummary}}<h2>Biological augmentation</h2><p>{{.}}</p>{{end}}
 {{with .BiowareBurdenSummary}}<h2>Bioware burden</h2><p>{{.}}</p>{{end}}
@@ -39,8 +39,9 @@
 {{with .DeckLoadoutSummary}}<h2>Cyberdeck loadout</h2><p>{{.}}</p><table><tr><th>Utility</th><th>Rating</th><th>Mp</th><th>State</th></tr>{{range $.DeckLoadout.Utilities}}<tr><td>{{.Name}}</td><td>{{.Rating}}</td><td>{{.MP}}</td><td>{{if .Active}}Active{{else}}Stored{{end}}</td></tr>{{end}}</table>{{end}}
 {{with .InitiativeModesSummary}}<h2>Initiative profiles</h2><p>{{.}}</p>{{end}}
 {{with .ReflexAugmentationSummary}}<h2>Reflex augmentation</h2><p>{{.}}</p>{{end}}
+{{with .AdeptEffectsSummary}}<h2>Adept powers in play</h2><p>{{.}}</p>{{end}}
 {{with .LimbArmorSummary}}<h2>Cyberlimb plating and concealability</h2><p>{{.}}</p><table><tr><th>Host</th><th>Location</th><th>Ballistic</th><th>Impact</th><th>Ablative points</th><th>Concealability (inactive)</th></tr>{{range $.LimbArmor.Rows}}<tr><td>{{.Host}}</td><td>{{.Position}}{{if .Provisional}} (provisional){{end}}</td><td>{{.Ballistic}}</td><td>{{.Impact}}</td><td>{{.Ablative}}</td><td>{{if .Synthetic}}{{.Concealability}}{{if .ConcealmentProvisional}} (partial){{end}}{{else}}Obvious{{end}}</td></tr>{{end}}</table>{{end}}
-{{with .ImplantCapacities}}<h2>Cyberlimb capacity</h2><table><tr><th>Host ID</th><th>Implant</th><th>Used ECU</th><th>Available ECU</th></tr>{{range .}}<tr><td>{{.ID}}</td><td>{{.Name}}</td><td>{{.Used}}{{if .Unresolved}} (unresolved){{end}}</td><td>{{.Capacity}}</td></tr>{{end}}</table>{{end}}
+{{with .ImplantCapacities}}<h2>Cyberlimb capacity</h2><table><tr><th>Host ID</th><th>Implant</th><th>Used ECU</th><th>Available ECU</th><th>Integrity</th></tr>{{range .}}<tr><td>{{.ID}}</td><td>{{.Name}}</td><td>{{.Used}}{{if .Unresolved}} (unresolved){{end}}</td><td>{{.Capacity}}</td><td>{{.Integrity}}</td></tr>{{end}}</table>{{end}}
 {{with .SensoryCapacities}}<h2>Sensory implant allowances</h2><table><tr><th>Host</th><th>Selected free Essence</th><th>Allowance</th><th>Total accessory Essence</th><th>Limit</th></tr>{{range .}}<tr><td>{{.ID}}</td><td>{{.Exempt}}{{if .Unresolved}} (invalid; charged){{end}}</td><td>{{.Allowance}}</td><td>{{.Total}}</td><td>{{if .Limit}}{{.Limit}}{{else}}—{{end}}</td></tr>{{end}}</table>{{end}}
 <h2>Advancement record</h2><table>{{range .Advancements}}<tr><td>{{.Kind}}: {{.Name}}</td><td>{{.From}} → {{.To}}</td><td>{{.Karma}} karma</td></tr>{{end}}</table>
 <h2>Notes</h2><p class="notes">{{.Notes}}</p>

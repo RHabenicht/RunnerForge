@@ -71,7 +71,7 @@ func (ch *Character) ExportPDF(w io.Writer) error {
 	}
 	section("Attributes")
 	for _, name := range attributeKeys {
-		label := fmt.Sprintf("%s: %d", name, ch.BiologicalNaturalAttribute(name))
+		label := fmt.Sprintf("%s: %s", name, ch.AttributeRatingText(name))
 		if ch.bonusAttributePoint(name) > 0 {
 			label += "  (+1 Bonus Attribute Point Edge)"
 		}
@@ -119,7 +119,7 @@ func (ch *Character) ExportPDF(w io.Writer) error {
 			continue
 		}
 		section(group)
-		for _, item := range *items {
+		for index, item := range *items {
 			s := item.Name
 			if item.CustomShopType != "" {
 				s += "  •  Custom " + item.CustomShopType + " shop import (authorized)"
@@ -152,8 +152,14 @@ func (ch *Character) ExportPDF(w io.Writer) error {
 					line("    " + detail.label + ": " + detail.value)
 				}
 			}
-			if item.PointCost != nil {
-				line(fmt.Sprintf("    Point cost: %.2f", *item.PointCost))
+			pointCost := item.PointCost
+			if group == "Adept powers" {
+				if cost, known := ch.AdeptPowerCost(index, item.Rating); known {
+					pointCost = &cost
+				}
+			}
+			if pointCost != nil {
+				line(fmt.Sprintf("    Point cost: %.2f", *pointCost))
 			}
 			if item.BioIndex != nil {
 				line(fmt.Sprintf("    Bio Index: %.2f", item.ChargedBioIndex()))
@@ -182,6 +188,7 @@ func (ch *Character) ExportPDF(w io.Writer) error {
 		{"Cyberdeck loadout", ch.DeckLoadoutSummary()},
 		{"Initiative profiles", ch.InitiativeModesSummary()},
 		{"Reflex augmentation", ch.ReflexAugmentationSummary()},
+		{"Adept powers in play", ch.AdeptEffectsSummary()},
 		{"Cyberlimb plating and concealability", ch.LimbArmorSummary()},
 		{"Equipment legality review", ch.EquipmentLegalitySummary()},
 	} {

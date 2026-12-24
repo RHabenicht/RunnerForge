@@ -409,7 +409,7 @@ func TestNativeCustomRaceEditor(t *testing.T) {
 	resizeMain(1000, 550)
 	var rect rectangle
 	user32.NewProc("GetWindowRect").Call(app.controls[ID_RESULTS], uintptr(unsafe.Pointer(&rect)))
-	wantHeight := max(50, workspaceBounds(1000, 550).bottom-429)
+	wantHeight := workspaceBounds(1000, 550).catalogResults().h
 	if gotHeight := int(rect.Bottom - rect.Top); gotHeight != wantHeight {
 		t.Fatalf("catalog panel height after resize = %d, want %d", gotHeight, wantHeight)
 	}

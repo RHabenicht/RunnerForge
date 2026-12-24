@@ -2,15 +2,17 @@
 
 > All projects here are works in progress. Downloads are test builds; features, data, and interfaces may change as development continues. Feedback and bug reports are welcome.
 
-Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.44 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt. The [version history](docs/VERSION_HISTORY.md) explains the revision count from the original 0.2.0 installer.
+Standalone Shadowrun Third Edition character generator for Windows 10/11. Version 0.2.51 is a development build, with remaining rules work listed in DEVELOPMENT_STATUS.txt. The [version history](docs/VERSION_HISTORY.md) explains the revision count from the original 0.2.0 installer.
 
 ## Downloads
 
-The 0.2.44 links become active only after the Windows installer and release workflow pass. This source checkpoint has not been published.
+The 0.2.51 links become active only after the Windows installer and release workflow pass.
 
-- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.44/RunnerForge-0.2.44-installer.zip) — extract it and run `RunnerForge-Setup-0.2.44.exe` to install RunnerForge with desktop and Start menu shortcuts.
-- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.44/RunnerForge-0.2.44-standalone.zip) — extract it and run `RunnerForge.exe` without installing.
-- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.44/RunnerForge-0.2.44-source.zip) — current source and build scripts.
+- [Installer ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.51/RunnerForge-0.2.51-installer.zip) — extract it and run `RunnerForge-Setup-0.2.51.exe` to install RunnerForge with desktop and Start menu shortcuts.
+- [Standalone ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.51/RunnerForge-0.2.51-standalone.zip) — extract it and run `RunnerForge.exe` without installing.
+- [Source code ZIP](https://github.com/RHabenicht/RunnerForge/releases/download/runnerforge-0.2.51/RunnerForge-0.2.51-source.zip) — current source and build scripts.
+
+This revision audits cyberlimbs against the SR3 core book and Man & Machine. Limb purchases automatically establish independent anatomical positions and equipment capacity; exact, unambiguous legacy pairs are restored. Synthetic modification pricing, installation limits, partial-limb reporting, and catalog fields are corrected. The 0.2.50 scalable layout and 0.2.49 adept changes remain intact. See [cyberlimb rules and verification](docs/RULES_AUDIT_0.2.51.md).
 
 ## RunnerForge (New Shadowrun 3 Character Generator) – Community Update
 

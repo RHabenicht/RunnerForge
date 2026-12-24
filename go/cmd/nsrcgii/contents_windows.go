@@ -77,9 +77,8 @@ func openContents() {
 		}
 		contentsRegistered = true
 	}
-	bounds := workArea()
-	height := min(765, int(bounds.Bottom-bounds.Top))
-	contentsWindow, _, _ = procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr("Character entries — RunnerForge"))), (WS_OVERLAPPEDWINDOW&^0x00050000)|WS_VISIBLE, uintptr(bounds.Left), uintptr(bounds.Top), uintptr(min(980, int(bounds.Right-bounds.Left))), uintptr(height), window, 0, inst, 0)
+	bounds := editorWindowBounds(window, 980, 765)
+	contentsWindow, _, _ = procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr("Character entries — RunnerForge"))), (WS_OVERLAPPEDWINDOW&^0x00020000)|WS_VISIBLE|windowScrollStyles|0x02000000, uintptr(bounds.x), uintptr(bounds.y), uintptr(bounds.w), uintptr(bounds.h), window, 0, inst, 0)
 	if contentsWindow != 0 {
 		user32.NewProc("EnableWindow").Call(window, 0)
 	}
@@ -232,8 +231,14 @@ func contentsRefresh() {
 	} else if contentsGroup == "Character" {
 		send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr("Character details"))))
 	} else {
-		for _, p := range *app.char.Possessions(contentsGroup) {
-			send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(p.Name))))
+		for i, p := range *app.char.Possessions(contentsGroup) {
+			label := p.Name
+			if contentsGroup == "Adept powers" {
+				if cost, known := app.char.AdeptPowerCost(i, p.Rating); known {
+					label += fmt.Sprintf(" — L%d / %g PP", p.Rating, cost)
+				}
+			}
+			send(list, LB_ADDSTRING, 0, uintptr(unsafe.Pointer(ptr(label))))
 		}
 	}
 	contentsIndex = -1
@@ -330,7 +335,7 @@ func contentsLoad() {
 	for id := 10; id <= 17; id++ {
 		set(contentsFields[id], "")
 	}
-	for _, id := range []int{10, 12, 14, 15} {
+	for _, id := range []int{10, 11, 12, 13, 14, 15, 16} {
 		send(contentsFields[id], 0x00CF, 0, 0)
 	} // reset read-only flags when changing groups
 	if contentsGroup == "Detailed lifestyle" {
@@ -486,6 +491,17 @@ func contentsLoad() {
 	if pointEntry {
 		labels[16] = "Total point cost (Flaws: negative)"
 	}
+	if contentsGroup == "Adept powers" && contentsIndex >= 0 {
+		if _, known := app.char.AdeptPowerCost(contentsIndex, 1); known {
+			labels[16] = "Power Points (calculated from level)"
+			if _, ok := app.char.AdeptPowers[contentsIndex].PhysicalAdeptModifier(1); ok {
+				labels[13] = "Attribute increase (calculated)"
+				labels[11] = "Power level"
+				send(contentsFields[13], 0x00CF, 1, 0)
+			}
+			send(contentsFields[16], 0x00CF, 1, 0)
+		}
+	}
 	if skill {
 		labels[11] = "Base rating (after specialization)"
 		labels[12] = "Category: Active, Knowledge, Language"
@@ -539,6 +555,21 @@ func contentsLoad() {
 		}
 		set(contentsFields[10], p.Name)
 		set(contentsFields[11], strconv.Itoa(p.Rating))
+		if level := p.FixedMuscleRating(); level > 0 && (contentsGroup == "Cyberware" || contentsGroup == "Bioware") {
+			set(contentsFields[11], strconv.Itoa(level))
+			set(contentsLabels[11], "Catalog rating (choose another item to change)")
+			send(contentsFields[11], 0x00CF, 1, 0)
+		}
+		if contentsGroup == "Adept powers" {
+			if level := p.FixedAdeptRating(); level > 0 {
+				set(contentsFields[11], strconv.Itoa(level))
+				set(contentsLabels[11], "Catalog level (choose another power to change)")
+				send(contentsFields[11], 0x00CF, 1, 0)
+			}
+			if p.CatalogID >= 4826 && p.CatalogID <= 4831 {
+				set(contentsLabels[15], "Base skill name for Improved Ability")
+			}
+		}
 		set(contentsFields[12], p.Source)
 		if contentsGroup == "Cyberware" {
 			set(contentsFields[12], p.Grade)
@@ -565,6 +596,9 @@ func contentsLoad() {
 			set(contentsFields[16], strconv.FormatFloat(*p.PointCost, 'f', -1, 64))
 		} else if p.UnitCost != nil {
 			set(contentsFields[16], strconv.Itoa(*p.UnitCost))
+		}
+		if contentsGroup == "Adept powers" {
+			refreshAdeptAttributeCost()
 		}
 	}
 	showImport := (contentsGroup == "Vehicles" && contentsImportType == "vehicle") || (contentsGroup == "Gear" && contentsImportType == "weapon")
@@ -644,6 +678,25 @@ func refreshSkillDraftCost() {
 	}
 	set(contentsFields[116], skillSpendSummary(&draft, true))
 }
+func refreshAdeptAttributeCost() {
+	if contentsIndex < 0 || contentsIndex >= len(app.char.AdeptPowers) {
+		return
+	}
+	rating, err := strconv.Atoi(strings.TrimSpace(get(contentsFields[11])))
+	if err != nil || rating < 0 || rating > 100 {
+		return
+	}
+	if modifier, known := app.char.AdeptPowers[contentsIndex].PhysicalAdeptModifier(rating); known && get(contentsFields[13]) != modifier {
+		set(contentsFields[13], modifier)
+	}
+	if cost, known := app.char.AdeptPowerCost(contentsIndex, rating); known {
+		value := strconv.FormatFloat(cost, 'f', -1, 64)
+		if get(contentsFields[16]) != value {
+			set(contentsFields[16], value)
+		}
+	}
+}
+
 func contentsApply() error {
 	if contentsGroup == "Detailed lifestyle" {
 		return applyDetailedLifestyleContents()
@@ -887,6 +940,14 @@ func contentsApply() error {
 
 		p.Name = name
 		p.Rating = rating
+		if contentsGroup == "Adept powers" && contentsIndex >= 0 {
+			if cost, known := app.char.AdeptPowerCost(contentsIndex, rating); known {
+				if rating < 1 {
+					return fmt.Errorf("Adept power requires at least one level")
+				}
+				p.PointCost = &cost
+			}
+		}
 		if contentsGroup == "Cyberware" {
 			p.Grade = strings.TrimSpace(get(contentsFields[12]))
 			if _, _, valid := p.CyberGrade(); !valid {
@@ -924,6 +985,11 @@ func contentsApply() error {
 		}
 		p.Notes = get(contentsFields[15])
 		p.Quantity = quantity
+		if contentsGroup == "Adept powers" {
+			if p.NormalizePhysicalAdeptPower() && rating < 1 {
+				return fmt.Errorf("Adept power requires at least one level")
+			}
+		}
 		if contentsImportType != "" {
 			if err := p.AuthorizeCustomShopImport(contentsImportType, send(contentsFields[109], BM_GETCHECK, 0, 0) == BST_CHECKED); err != nil {
 				return err
@@ -955,6 +1021,9 @@ func contentsMayDiscard(hwnd uintptr) bool {
 	return result == IDYES
 }
 func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
+	if viewportMessage(hwnd, ev, wp, lp) {
+		return 0
+	}
 	switch ev {
 	case WM_CREATE:
 		initUIStyle()
@@ -1041,8 +1110,11 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		return styleEditColor(wp)
 	case 0x0138:
 		return styleStatic(wp, lp, lp == contentsFields[15] || lp == contentsFields[10] || lp == contentsFields[14])
+	case 0x0024:
+		applyResizeLimits(hwnd, lp)
+		return 0
 	case 0x0005:
-		if contentsFields[200] == hwnd {
+		if wp != 1 && contentsFields[200] == hwnd {
 			layoutContentFields()
 		}
 		return 0
@@ -1064,6 +1136,9 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		}
 		if !contentsLoading && notification == EN_CHANGE && id >= 10 && id <= 17 {
 			contentsDirty = true
+			if contentsGroup == "Adept powers" && id == 11 {
+				refreshAdeptAttributeCost()
+			}
 			if contentsGroup == "Detailed lifestyle" {
 				previewDetailedLifestyleContents()
 			}
@@ -1299,6 +1374,7 @@ func contentsProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		}
 		return 0
 	case WM_DESTROY:
+		delete(windowViewports, hwnd)
 		contentsWindow = 0
 		contentsFields[200] = 0
 		user32.NewProc("EnableWindow").Call(window, 1)

@@ -104,10 +104,16 @@ func paintWorkspace(hwnd, dc uintptr) {
 	if !drawThemeEnabled {
 		return
 	}
-	fill(dc, rectangle{0, 0, r.Right, 66}, uiHeaderBrush)
-	g := workspaceBounds(int(r.Right), int(r.Bottom))
+	w, h := int(r.Right), int(r.Bottom)
+	if v := windowViewports[hwnd]; v != nil && v.width > 0 {
+		w, h = v.width, v.height
+	}
+	header := offsetControl(hwnd, uiRect{0, 0, w, 66})
+	fill(dc, rectangle{int32(header.x), int32(header.y), int32(header.x + header.w), int32(header.y + header.h)}, uiHeaderBrush)
+	g := workspaceBounds(w, h)
 	for _, v := range []uiRect{g.left, g.right} {
-		rounded(dc, rectangle{int32(v.x - 12), int32(v.y - 8), int32(v.x + v.w + 12), int32(g.bottom + 8)}, surfaceColor, outlineColor, 16)
+		card := offsetControl(hwnd, uiRect{v.x - 12, v.y - 8, v.w + 24, g.bottom + 8 - (v.y - 8)})
+		rounded(dc, rectangle{int32(card.x), int32(card.y), int32(card.x + card.w), int32(card.y + card.h)}, surfaceColor, outlineColor, 16)
 	}
 }
 func mainStatic(dc, child uintptr) uintptr {

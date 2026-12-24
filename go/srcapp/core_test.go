@@ -164,7 +164,8 @@ func TestSamuraiDerived(t *testing.T) {
 	if c.Name != "Street Samurai" {
 		t.Fatal(c.Name)
 	}
-	if c.Reaction() != 11 || c.InitiativeDice() != 3 || c.CombatPool() != 7 {
+	// M&M pp.34–35: two unenhanced cyberarms average Quickness with natural legs.
+	if c.Reaction() != 10 || c.InitiativeDice() != 3 || c.CombatPool() != 7 {
 		t.Fatalf("derived wrong: reaction=%d init=%d combat=%d", c.Reaction(), c.InitiativeDice(), c.CombatPool())
 	}
 	if math.Abs(c.Essence()-0.09) > 0.001 {

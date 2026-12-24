@@ -26,6 +26,25 @@ optional martial arts, detailed lifestyle pricing, and limited firearm and
 vehicle design worksheets. The last number now advances by one per verifiable
 source revision rather than recounting older unnumbered builds.
 
+**0.2.45** corrects NSRCG `.sr3` imports: Priority and Build Point creation,
+Bonus Attribute Point Edges, skill links and specializations, saved equipment
+prices and stack counts, bioware, and vehicles with attached modifications.
+Repeated availability notices are condensed; unresolved catalog matches and
+real validation issues remain visible. The owner's 140 BP Elf Rigger save
+reconstructs to 140 BP and ¥1,000,000 in purchases without changing the
+original `.sr3` bytes. This is a development build and has not been published.
+
+**0.2.46** changes the import completion dialog to report validation findings
+and availability advisories separately. The previous "0 review notes" message
+counted only parser warnings and hid the remaining character reviews.
+
+**0.2.47** applies the SR3 Improved Physical Attribute adept powers to natural
+Body, Quickness, and Strength, including levels above the racial modified
+limit. Power Point costs now follow the printed half-point/one-point tiers,
+and the character sheet, skill links, derived values, saves, and power editor
+recalculate from the selected levels. Other adept powers need individual
+rules implementation and are not implied to be automated by this change.
+
 The 20 distinct source snapshots are preserved in
 `RunnerForge-Development-History.zip` in the user's earlier work archive:
 
@@ -62,3 +81,24 @@ increment the last number in `VERSION` before building. The Windows title,
 manifest, installer name, and three download ZIP names must use that number.
 `python tools/check_version.py` checks the text values; Windows CI checks the
 compiled executable and installer.
+
+**0.2.48** audits the character calculation and import paths, corrects the
+display of Muscle Replacement and other augmentation, verifies adept-level
+costs and effects, and imports the legacy Magic section. See
+[RULES_AUDIT_0.2.48.md](RULES_AUDIT_0.2.48.md).
+
+**0.2.49** corrects the six Improved Physical Attribute catalog modifier
+tokens, separates ordinary (0.5 PP/level) and above-limit (1 PP/level)
+purchases, validates the creation tier, and normalizes active modifiers on
+import, edit and reload. Both supplied 0.2.48 source ZIPs matched the
+original source files exactly, so no unverified alternate patch was merged.
+
+**0.2.50** corrects maximized and resized Windows layouts at increased display
+scaling: compact short-screen workspace, monitor-aware editor sizes, scrollable
+minimum content canvases, and keyboard focus reveal. No character rules or
+catalog data changes relative to 0.2.49.
+
+**0.2.51** audits cyberlimb rules against SR3 pp.301–303 and Man & Machine
+pp.28, 32–45, 79. Corrects purchase, migration, attribute, cost, equipment
+capacity, enhancement validation, and catalog behavior. See
+[RULES_AUDIT_0.2.51.md](RULES_AUDIT_0.2.51.md).

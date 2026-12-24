@@ -55,6 +55,18 @@ func LoadCatalogue() (*Catalogue, error) {
 		return nil, e
 	}
 	for n := range x.Entries {
+		if cost, ok := adeptCostCorrections[x.Entries[n].ID]; ok {
+			x.Entries[n].Fields["AdeptCost"] = strconv.FormatFloat(cost, 'f', 2, 64)
+			x.Entries[n].Fields["Source correction"] = "State of the Art: 2064 pp.65–67"
+		}
+		if x.Entries[n].ID == 4795 {
+			x.Entries[n].Name = "Attribute Boost(QCK)*"
+		}
+		if x.Entries[n].ID == 4858 {
+			// The legacy row is a duplicate of the SOTA:2064 level-one entry.
+			x.Entries[n].Fields["Book.Page"] = "sta2.66"
+			x.Entries[n].Sources = []string{"sta2"}
+		}
 		if x.Entries[n].ID == 5938 { // Pintle Mount, SR3 p.312; retain the legacy catalog ID.
 			x.Entries[n].Category = "Vehicle Gear / Weapon mounts"
 			x.Entries[n].Fields["Availability"] = "4/96hrs"
@@ -95,6 +107,9 @@ func (c *Catalogue) search(q, kind string, limit int, playerOnly bool) []Item {
 		if playerOnly && v.PlayerMedicalGearRestricted() {
 			continue
 		}
+		if playerOnly && v.ID == 4858 {
+			continue // duplicate Kinesics 1; retain ID for earlier character saves
+		}
 		if strings.HasSuffix(kind, " skills") && kind != "skills" {
 			if v.Kind != "skills" || !strings.EqualFold(v.SkillClass()+" skills", kind) {
 				continue
@@ -104,6 +119,12 @@ func (c *Catalogue) search(q, kind string, limit int, playerOnly bool) []Item {
 		}
 		if q != "" {
 			searchText := strings.ToLower(v.Name + " " + v.Category + " " + v.Group + " " + strings.Join(v.Sources, " "))
+			if v.ID >= 3990 && v.ID <= 3993 {
+				searchText += " muscle replacement"
+			}
+			if v.ID >= 4832 && v.ID <= 4837 {
+				searchText += " improved physical attribute"
+			}
 			for _, code := range v.Sources {
 				searchText += " " + bookNames[strings.ToLower(code)]
 			}
@@ -243,6 +264,21 @@ func (ch *Character) Repair() {
 	if ch.Format == "" {
 		ch.Format = "nsrcgii.v2"
 	}
+	for _, group := range []*[]Possession{&ch.Cyberware, &ch.Bioware} {
+		for i := range *group {
+			p := &(*group)[i]
+			if rating := p.FixedMuscleRating(); rating > 0 {
+				p.Rating = rating
+			}
+		}
+	}
+	for i := range ch.AdeptPowers {
+		p := &ch.AdeptPowers[i]
+		if rating := p.FixedAdeptRating(); rating > 0 {
+			p.Rating = rating
+		}
+		p.NormalizePhysicalAdeptPower()
+	}
 }
 
 var resourceLevels = map[string]int{"A": 1000000, "B": 400000, "C": 90000, "D": 20000, "E": 5000}
@@ -315,7 +351,7 @@ func (ch *Character) Magic() int {
 	if !ch.Awakened() {
 		return 0
 	}
-	if ch.LegacyMagic != nil {
+	if ch.LegacyMagic != nil && ch.Career {
 		return *ch.LegacyMagic
 	}
 	essence := ch.Essence()
@@ -352,13 +388,13 @@ func (ch *Character) InitiativeDice() int {
 	return 1 + ch.ReflexAugmentation().Dice
 }
 func (ch *Character) CombatPool() int {
-	return (ch.AugmentedQuickness() + ch.BiologicalNaturalAttribute("Intelligence") + ch.EffectiveAttribute("Willpower") + ch.BiologicalAugmentation().Adrenal) / 2
+	return (ch.AugmentedQuickness()+ch.BiologicalNaturalAttribute("Intelligence")+ch.EffectiveAttribute("Willpower")+ch.BiologicalAugmentation().Adrenal)/2 + ch.CombatSenseLevel()
 }
 func (ch *Character) SpellPool() int {
-	if !ch.Awakened() || ch.MagicChoice() == "Adept" {
+	if !ch.Awakened() || ch.Magic() <= 0 || ch.MagicChoice() == "Adept" {
 		return 0
 	}
-	return (ch.BiologicalNaturalAttribute("Intelligence") + ch.EffectiveAttribute("Willpower") + ch.Magic()) / 3
+	return (ch.BiologicalNaturalAttribute("Intelligence") + ch.CurrentAttribute("Willpower") + ch.Magic()) / 3
 }
 func (ch *Character) Validate() []string {
 	issues := []string{}
@@ -420,6 +456,7 @@ func (ch *Character) Validate() []string {
 	if !ch.Career {
 		issues = append(issues, ch.MagicAllocation().Issues...)
 	}
+	issues = append(issues, ch.AdeptLevelIssues()...)
 	issues = append(issues, ch.AugmentationIssues()...)
 	issues = append(issues, ch.CreationEquipmentIssues()...)
 	issues = append(issues, ch.EquipmentDependencyIssues()...)
@@ -464,7 +501,16 @@ func SaveJSON(path string, c *Character) error {
 		}
 	}
 	c.Repair()
-	b, e := json.MarshalIndent(c, "", "  ")
+	// Legacy saves store a catalog entry's one-level cost even after its rating
+	// changes. Persist the effective total without mutating the open character.
+	saved := *c
+	saved.AdeptPowers = append([]Possession(nil), c.AdeptPowers...)
+	for i := range saved.AdeptPowers {
+		if cost, known := c.AdeptPowerCost(i, c.AdeptPowers[i].Rating); known {
+			saved.AdeptPowers[i].PointCost = &cost
+		}
+	}
+	b, e := json.MarshalIndent(&saved, "", "  ")
 	if e != nil {
 		return e
 	}
@@ -515,6 +561,7 @@ func LoadJSON(path string) (*Character, error) {
 		}
 	}
 	c.Repair()
+	c.restoreUnambiguousLimbPairs()
 	return &c, nil
 }
 func (ch *Character) AddItem(it Item) {
@@ -527,6 +574,9 @@ func (ch *Character) addItem(it Item, approved bool, gmPrice *int) {
 		p.Rating = rating
 	}
 	if rating, ok := coreUtilityCatalogueRating(it); ok {
+		p.Rating = rating
+	}
+	if rating := p.FixedMuscleRating(); rating > 0 {
 		p.Rating = rating
 	}
 	if price, err := strconv.Atoi(strings.ReplaceAll(fmt.Sprint(it.Fields["$Cost"]), ",", "")); err == nil && price >= 0 {
@@ -554,7 +604,7 @@ func (ch *Character) addItem(it Item, approved bool, gmPrice *int) {
 				before += ch.CyberwareEssence(cy)
 			}
 		}
-		ch.Cyberware = append(ch.Cyberware, p)
+		ch.appendCyberwarePurchase(p)
 		if ch.LegacyEssence != nil {
 			after := 0.0
 			for _, cy := range ch.Cyberware {
@@ -582,10 +632,11 @@ func (ch *Character) addItem(it Item, approved bool, gmPrice *int) {
 		p.Rating = 1
 		ch.Spells = append(ch.Spells, p)
 	case "adept_powers":
-		p.Rating = 1
+		p.Rating = max(1, p.FixedAdeptRating())
 		if cost, err := strconv.ParseFloat(fmt.Sprint(it.Fields["AdeptCost"]), 64); err == nil {
 			p.PointCost = &cost
 		}
+		p.NormalizePhysicalAdeptPower()
 		ch.AdeptPowers = append(ch.AdeptPowers, p)
 	case "vehicles":
 		ch.Vehicles = append(ch.Vehicles, p)
@@ -624,7 +675,7 @@ type kv struct {
 func (ch *Character) ExportHTML(w io.Writer) error {
 	attrs := []kv{}
 	for _, k := range attributeKeys {
-		attrs = append(attrs, kv{k, ch.BiologicalNaturalAttribute(k)})
+		attrs = append(attrs, kv{k, ch.AttributeRatingText(k)})
 	}
 	prs := []kv{}
 	if ch.BuildPoints != nil {
@@ -641,7 +692,16 @@ func (ch *Character) ExportHTML(w io.Writer) error {
 	}
 	sections := []section{}
 	for _, group := range PossessionGroups {
-		sections = append(sections, section{group, *ch.Possessions(group)})
+		items := *ch.Possessions(group)
+		if group == "Adept powers" {
+			items = append([]Possession(nil), items...)
+			for i := range items {
+				if cost, known := ch.AdeptPowerCost(i, items[i].Rating); known {
+					items[i].PointCost = &cost
+				}
+			}
+		}
+		sections = append(sections, section{group, items})
 	}
 	v := struct {
 		*Character
@@ -678,9 +738,9 @@ func (ch *Character) Summary() string {
 	}
 	for _, k := range attributeKeys {
 		if ch.bonusAttributePoint(k) != 0 {
-			fmt.Fprintf(&sb, "%s: %d (base %d; +1 Bonus Attribute Point Edge)\r\n", k, ch.BiologicalNaturalAttribute(k), ch.Attributes[k])
+			fmt.Fprintf(&sb, "%s: %s (base %d; +1 Bonus Attribute Point Edge)\r\n", k, ch.AttributeRatingText(k), ch.Attributes[k])
 		} else {
-			fmt.Fprintf(&sb, "%s: %d (base %d)\r\n", k, ch.BiologicalNaturalAttribute(k), ch.Attributes[k])
+			fmt.Fprintf(&sb, "%s: %s (base %d)\r\n", k, ch.AttributeRatingText(k), ch.Attributes[k])
 		}
 	}
 	fmt.Fprintf(&sb, "\r\nReaction %d • Initiative %d + %dD6\r\nEssence %.2f • Magic %d\r\nCombat Pool %d • Spell Pool %d\r\n", ch.Reaction(), ch.Reaction(), ch.InitiativeDice(), ch.Essence(), ch.Magic(), ch.CombatPool(), ch.SpellPool())
@@ -701,6 +761,9 @@ func (ch *Character) Summary() string {
 	}
 	if reflex := ch.ReflexAugmentationSummary(); reflex != "" {
 		fmt.Fprintf(&sb, "%s\r\n", reflex)
+	}
+	if adept := ch.AdeptEffectsSummary(); adept != "" {
+		fmt.Fprintf(&sb, "%s\r\n", adept)
 	}
 	if network := ch.ImplantNetworkSummary(); network != "" {
 		fmt.Fprintf(&sb, "%s\r\n", network)

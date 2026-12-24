@@ -93,6 +93,9 @@ func (ch *Character) AugmentationIssues() []string {
 	var issues []string
 	for _, p := range ch.Cyberware {
 		_, _, valid := p.CyberGrade()
+		if (p.CatalogID == 4343 || p.CatalogID == 4346 || p.CatalogID == 4347) && implantGrade(p.Grade) != "basic" {
+			issues = append(issues, "Hook hands and peg legs are available only in standard grade: "+p.Name)
+		}
 		if !valid {
 			issues = append(issues, "Unknown or unavailable cyberware grade: "+p.Name)
 		}

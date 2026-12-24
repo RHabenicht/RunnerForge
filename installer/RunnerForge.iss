@@ -1,8 +1,8 @@
 [Setup]
 AppId={{A3B5E922-60B4-4F52-A8B1-D402DF791510}
 AppName=RunnerForge
-AppVersion=0.2.44
-AppVerName=RunnerForge 0.2.44 development
+AppVersion=0.2.51
+AppVerName=RunnerForge 0.2.51 development
 AppPublisher=NightLife
 SetupIconFile=..\go\cmd\nsrcgii\assets\runnerforge.ico
 DefaultDirName={localappdata}\Programs\RunnerForge
@@ -13,7 +13,7 @@ MinVersion=10.0
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\dist
-OutputBaseFilename=RunnerForge-Setup-0.2.44
+OutputBaseFilename=RunnerForge-Setup-0.2.51
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

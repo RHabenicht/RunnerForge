@@ -39,10 +39,9 @@ func openQuoteEditor(owner uintptr) {
 		}
 		quoteRegistered = true
 	}
-	bounds := workArea()
-	w, h := 720, 550
+	bounds := editorWindowBounds(owner, 750, 570)
 	quoteOwner = owner
-	quoteWindow, _, _ = procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr("Cyberdeck construction options — RunnerForge"))), (WS_OVERLAPPEDWINDOW&^0x00050000)|WS_VISIBLE, uintptr(int(bounds.Left)+max(0, (int(bounds.Right-bounds.Left)-w)/2)), uintptr(int(bounds.Top)+max(0, (int(bounds.Bottom-bounds.Top)-h)/2)), uintptr(w), uintptr(h), owner, 0, inst, 0)
+	quoteWindow, _, _ = procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr("Cyberdeck construction options — RunnerForge"))), (WS_OVERLAPPEDWINDOW&^0x00020000)|WS_VISIBLE|windowScrollStyles|0x02000000, uintptr(bounds.x), uintptr(bounds.y), uintptr(bounds.w), uintptr(bounds.h), owner, 0, inst, 0)
 	if quoteWindow != 0 {
 		user32.NewProc("EnableWindow").Call(owner, 0)
 	}
@@ -52,6 +51,7 @@ func quoteControl(hwnd uintptr, class, label string, style uint32, x, y, w, h, i
 	v, _, _ := procCreate.Call(ex, uintptr(unsafe.Pointer(ptr(class))), uintptr(unsafe.Pointer(ptr(label))), uintptr(style|WS_CHILD|WS_VISIBLE), uintptr(x), uintptr(y), uintptr(w), uintptr(h), hwnd, uintptr(id), 0, 0)
 	setUIFont(v, 0)
 	styleInput(v, class)
+	rememberFixedControl(hwnd, v, uiRect{x, y, w, h})
 	if id != 0 {
 		quoteFields[id] = v
 	}
@@ -101,6 +101,9 @@ func quoteRead() (*srcapp.DeckConstruction, error) {
 	return srcapp.ParseDeckConstruction(o.String())
 }
 func quoteProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
+	if viewportMessage(hwnd, ev, wp, lp) {
+		return 0
+	}
 	switch ev {
 	case WM_CREATE:
 		quoteFields = map[int]uintptr{}
@@ -153,6 +156,15 @@ func quoteProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		for i, s := range []string{"Use options", "Clear quote", "Cancel"} {
 			quoteControl(hwnd, "BUTTON", s, WS_TABSTOP, 22+i*225, 456, 211, 34, 100+i)
 		}
+		layoutFixedEditor(hwnd, quoteMinWidth, quoteMinHeight)
+		return 0
+	case 0x0024:
+		applyResizeLimits(hwnd, lp)
+		return 0
+	case 0x0005:
+		if wp != 1 && len(quoteFields) > 0 && windowViewports[hwnd] != nil {
+			layoutFixedEditor(hwnd, quoteMinWidth, quoteMinHeight)
+		}
 		return 0
 	case 0x002b:
 		if drawModernButton(hwnd, lp) {
@@ -185,6 +197,7 @@ func quoteProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		procDestroy.Call(hwnd)
 		return 0
 	case WM_DESTROY:
+		delete(windowViewports, hwnd)
 		quoteWindow = 0
 		if quoteOwner != 0 {
 			user32.NewProc("EnableWindow").Call(quoteOwner, 1)

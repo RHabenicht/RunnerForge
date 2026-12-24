@@ -3,6 +3,7 @@ package srcapp
 import (
 	"fmt"
 	"math"
+	"strings"
 )
 
 // SR3 pp. 61, 299–300; Man & Machine pp. 44–45.
@@ -174,6 +175,12 @@ func (ch *Character) CyberwareUnitCost(p Possession) int {
 	if p.UnitCost == nil {
 		return 0
 	}
+	// NSRCG .sr3 rows contain the actual historic purchase totals (including
+	// any original grade/installation charges). Do not re-discount them when
+	// an exact legacy pair is assigned to its two anatomical positions.
+	if ch.LegacyText != "" && strings.Contains(p.Raw, "~") && !strings.HasPrefix(p.Raw, "{") {
+		return p.ChargedUnitCost()
+	}
 	_, f, _ := p.CyberGrade()
 	if ch.validSingleEye(p) {
 		f *= .6
@@ -182,6 +189,15 @@ func (ch *Character) CyberwareUnitCost(p Possession) int {
 		f *= .75
 	}
 	f *= ch.limbEnhancementPriceFactor(p)
+	// SR3 p.303: synthetic-limb modifications cost 50% more.
+	// The printed replacement-modification entries already use 10% of the
+	// corresponding synthetic or obvious host price (M&M p.39).
+	if h, ok := ch.uniqueHost(p.InstalledIn); ok && h.syntheticLimb() && !p.replacementModification() {
+		if _, limbHost := h.ImplantCapacity(); limbHost {
+			f *= 1.5
+		}
+	}
+
 	if p.DNIAdapted && p.CanPurchaseDNIAdaptation() {
 		f *= 1.5
 	}

@@ -65,37 +65,6 @@ const (
 	CW_USEDEFAULT       = 0x80000000
 	EN_CHANGE           = 0x0300
 	CBN_SELCHANGE       = 1
-	ID_NEW              = 100
-	ID_SAVE             = 101
-	ID_OPEN             = 102
-	ID_IMPORT           = 103
-	ID_HTML             = 104
-	ID_PDF              = 105
-	ID_CALC             = 106
-	ID_SEARCH           = 107
-	ID_ADD              = 108
-	ID_SKILL            = 109
-	ID_REMOVE           = 110
-	ID_CUSTOM_RACE      = 111
-	ID_EDIT_RACE        = 112
-	ID_NAME             = 201
-	ID_RACE             = 202
-	ID_ATTR             = 220
-	ID_PRIORITY         = 240
-	ID_SEARCHTEXT       = 260
-	ID_KIND             = 261
-	ID_RESULTS          = 262
-	ID_SUMMARY          = 263
-	ID_SKILLNAME        = 264
-	ID_SKILLRATING      = 265
-	ID_METHOD           = 266
-	ID_BP_BUDGET        = 267
-	ID_BP_MAGIC         = 268
-	ID_BP_RESOURCES     = 269
-	ID_SKILLRATING_UP   = 270
-	ID_SKILLRATING_DOWN = 271
-	ID_ATTR_UP          = 272
-	ID_ATTR_DOWN        = 278
 )
 
 var (
@@ -120,7 +89,7 @@ var (
 	procUpdate    = user32.NewProc("UpdateWindow")
 	procModule    = kernel32.NewProc("GetModuleHandleW")
 	procStock     = gdi32.NewProc("GetStockObject")
-	title         = "RunnerForge 0.2.44 — Shadowrun Third Edition"
+	title         = "RunnerForge 0.2.51 — Shadowrun Third Edition"
 	window        uintptr
 	app           *application
 )
@@ -623,6 +592,23 @@ func (a *application) creationPreview() (*srcapp.Character, bool) {
 			set(a.controls[ID_ATTR_COST+i], fmt.Sprintf("%d BP", n*2))
 		}
 	}
+	if valid {
+		// Preserve the base labels and editable purchased ratings. The cost
+		// row is wide enough for a short current-rating indicator.
+		hasAdeptIncrease := false
+		for i, k := range attrs {
+			if ch.AdeptPhysicalAttributeBonus(k) > 0 {
+				value := get(a.controls[ID_ATTR_COST+i])
+				set(a.controls[ID_ATTR_COST+i], fmt.Sprintf("%s | %d", value, ch.CurrentAttribute(k)))
+				hasAdeptIncrease = true
+			}
+		}
+		heading := "Base attributes"
+		if hasAdeptIncrease {
+			heading += " (cost | current)"
+		}
+		set(a.controls[ID_ATTR_TITLE], heading)
+	}
 	return &ch, valid
 }
 
@@ -944,6 +930,8 @@ func (a *application) perform(id int) {
 		user32.NewProc("SetFocus").Call(a.controls[ID_SEARCHTEXT])
 	case ID_BROWSE_SKILLS:
 		a.sync()
+		v := viewportState(window)
+		v.x, v.y = 0, 0
 		currentPage = 1
 		selectCatalogKind("skills")
 		set(a.controls[ID_SEARCHTEXT], strings.TrimSpace(get(a.controls[ID_SKILLNAME])))
@@ -1070,7 +1058,18 @@ func (a *application) perform(id int) {
 			a.char = c
 			a.savePath = ""
 			a.populate()
-			msgbox(fmt.Sprintf("Imported with %d review notes. Original .sr3 content preserved in the save file.", len(c.LegacyWarnings)), MB_OK)
+			validation := len(c.Validate())
+			availability := len(c.EquipmentAvailabilityReview())
+			message := fmt.Sprintf("Imported .sr3 character.\r\n\r\n%d validation findings; %d availability advisories.", validation, availability)
+			if notes := len(c.LegacyWarnings); notes > 0 {
+				message += fmt.Sprintf("\r\n%d import notes.", notes)
+			}
+			message += "\r\n\r\nUse Validate for creation findings and Export HTML for the full review. The original .sr3 remains unchanged; its contents are retained when you save."
+			flags := uintptr(MB_OK)
+			if validation+availability+len(c.LegacyWarnings) > 0 {
+				flags |= MB_ICONWARNING
+			}
+			msgbox(message, flags)
 		}
 	case ID_HTML:
 		a.sync()
@@ -1097,6 +1096,9 @@ func (a *application) perform(id int) {
 	}
 }
 func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
+	if viewportMessage(hwnd, ev, wp, lp) {
+		return 0
+	}
 	switch ev {
 	case WM_CREATE:
 		window = hwnd
@@ -1116,16 +1118,11 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		setupUI()
 		return 0
 	case 0x0024: // WM_GETMINMAXINFO
-		var limits minMaxInfo
-		copyMemory := kernel32.NewProc("RtlMoveMemory")
-		copyMemory.Call(uintptr(unsafe.Pointer(&limits)), lp, unsafe.Sizeof(limits))
-		bounds := workArea()
-		limits.MinTrackSize = point{int32(min(960, int(bounds.Right-bounds.Left))), int32(min(640, int(bounds.Bottom-bounds.Top)))}
-		copyMemory.Call(lp, uintptr(unsafe.Pointer(&limits)), unsafe.Sizeof(limits))
+		applyResizeLimits(hwnd, lp)
 		return 0
 	case 0x0005: // WM_SIZE
-		if app != nil {
-			resizeMain(int(lp&0xffff), int((lp>>16)&0xffff))
+		if wp != 1 && app != nil && hwnd == window {
+			layoutCurrentWindow()
 		}
 		return 0
 	case 0x0014: // WM_ERASEBKGND
@@ -1146,6 +1143,8 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		id := int(wp & 0xFFFF)
 		notif := int((wp >> 16) & 0xFFFF)
 		if id == ID_SETUP_PAGE || id == ID_CATALOG_PAGE {
+			v := viewportState(hwnd)
+			v.x, v.y = 0, 0
 			if id == ID_SETUP_PAGE {
 				currentPage = 0
 			} else {
@@ -1206,6 +1205,7 @@ func wndProc(hwnd uintptr, ev uint32, wp, lp uintptr) uintptr {
 		procDestroy.Call(hwnd)
 		return 0
 	case WM_DESTROY:
+		delete(windowViewports, hwnd)
 		procQuit.Call(0)
 		return 0
 	}
@@ -1250,7 +1250,7 @@ func main() {
 	bounds := workArea()
 	width := min(1240, int(bounds.Right-bounds.Left))
 	height := min(840, int(bounds.Bottom-bounds.Top))
-	hwnd, _, e := procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr(title))), WS_OVERLAPPEDWINDOW|WS_VISIBLE|0x02000000, uintptr(bounds.Left), uintptr(bounds.Top), uintptr(width), uintptr(height), 0, 0, inst, 0)
+	hwnd, _, e := procCreate.Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(ptr(title))), WS_OVERLAPPEDWINDOW|WS_VISIBLE|windowScrollStyles|0x02000000, uintptr(bounds.Left), uintptr(bounds.Top), uintptr(width), uintptr(height), 0, 0, inst, 0)
 	if hwnd == 0 {
 		fmt.Println("Window creation failed", e)
 		return
@@ -1274,8 +1274,14 @@ func main() {
 		if quoteWindow != 0 {
 			dialog = quoteWindow
 		}
+		getFocus := user32.NewProc("GetFocus")
+		before, _, _ := getFocus.Call()
 		handled, _, _ := user32.NewProc("IsDialogMessageW").Call(dialog, uintptr(unsafe.Pointer(&m)))
 		if handled != 0 {
+			after, _, _ := getFocus.Call()
+			if m.Message == 0x0100 && before != after {
+				revealFocusedControl(dialog, after)
+			}
 			continue
 		}
 		procTranslate.Call(uintptr(unsafe.Pointer(&m)))

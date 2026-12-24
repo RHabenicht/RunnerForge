@@ -197,6 +197,17 @@ func (ch *Character) ReflexAugmentation() ReflexAugmentation {
 		return r
 	}
 	if r.Reaction != 0 || r.Dice != 0 || r.Quickness != 0 {
+		// M&M p.79 specifically permits reflex-boosting bioware with magic,
+		// taking the higher bonus instead of adding them. Cyberware is still
+		// restricted by the core Improved Reflexes rule.
+		withoutBio := *ch
+		withoutBio.Bioware = nil
+		tech := withoutBio.technologicalReflexAugmentation()
+		if tech.Reaction == 0 && tech.Dice == 0 && tech.Quickness == 0 {
+			r.Reaction = max(r.Reaction, a.Reaction)
+			r.Dice = max(r.Dice, a.Dice)
+			return r
+		}
 		// Preserve the existing technological profile on an invalid combined
 		// loadout; explicitly flag the conflict rather than stacking bonuses.
 		r.Issues = append(r.Issues, "Improved Reflexes cannot combine with other Reaction or Initiative enhancements (SR3 p.169)")

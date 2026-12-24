@@ -2,6 +2,8 @@ package srcapp
 
 import (
 	"fmt"
+	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -10,6 +12,7 @@ import (
 type LimbAttributeRow struct {
 	Position, Name      string
 	Strength, Quickness int
+	LocalStrength       int // partial replacement only: situational, not full-limb melee average
 	Replacement         bool
 	Provisional         bool
 }
@@ -17,6 +20,7 @@ type PhysicalAugmentation struct {
 	Limbs                                                        []LimbAttributeRow
 	Quickness, MeleeStrength, Body, UnarmedPower, CoordinationTN int
 	Issues                                                       []string
+	KidStealthPair                                               bool
 }
 
 // Only published full/partial replacements with individually identified locations
@@ -35,7 +39,7 @@ func (p Possession) ValidLimbPosition(pos string) bool {
 	return kind != "" && (pos == "left "+kind || pos == "right "+kind)
 }
 func (ch *Character) limbBaseStrength() (int, bool) {
-	if ch.CustomRace != nil || ch.Shapeshifter != nil {
+	if (ch.CustomRace != nil && ch.CustomRace.Name == ch.Race) || ch.Shapeshifter != nil {
 		return 0, false
 	}
 	race := ch.Race
@@ -56,16 +60,50 @@ func (ch *Character) limbBaseStrength() (int, bool) {
 // Muscle replacement and the two biological muscle enhancements affect natural
 // limbs only. Incompatible or duplicate purchases produce a validation issue
 // and no speculative bonus for that affected system.
+var muscleReplacementName = regexp.MustCompile(`(?i)^muscle\s+replac(?:ement|\.)(?:\s*\[([1-4])\]|\s+([1-4]))?(?:\s*\([ABCD]\)(?:-used)?)?$`)
+
+func (p Possession) FixedMuscleRating() int {
+	switch {
+	case p.CatalogID >= 3990 && p.CatalogID <= 3993:
+		return p.CatalogID - 3989
+	case p.CatalogID >= 4683 && p.CatalogID <= 4686:
+		return p.CatalogID - 4682
+	case p.CatalogID >= 4687 && p.CatalogID <= 4690:
+		return p.CatalogID - 4686
+	}
+	return 0
+}
+
+func muscleReplacementLevel(p Possession) (int, bool) {
+	if p.CatalogID >= 3990 && p.CatalogID <= 3993 {
+		return p.CatalogID - 3989, true
+	}
+	if p.CatalogID != 0 {
+		return 0, false
+	}
+	match := muscleReplacementName.FindStringSubmatch(strings.TrimSpace(p.Name))
+	if match == nil {
+		return 0, false
+	}
+	for _, value := range match[1:] {
+		if value != "" {
+			n, _ := strconv.Atoi(value)
+			return n, true
+		}
+	}
+	return p.Rating, true
+}
+
 func (ch *Character) naturalMuscleBonuses() (s, q int, issues []string) {
 	var replacement, augmentation, toner, nr, na, nt int
 	for _, p := range ch.Cyberware {
-		if p.CatalogID >= 3990 && p.CatalogID <= 3993 {
-			if p.Count() < 1 {
-				issues = append(issues, "Invalid muscle replacement quantity")
+		if level, found := muscleReplacementLevel(p); found {
+			if p.Count() < 1 || level < 1 || level > 4 {
+				issues = append(issues, "Muscle Replacement requires rating 1–4 and quantity 1")
 				continue
 			}
 			nr += p.Count()
-			replacement = p.CatalogID - 3989
+			replacement = level
 		}
 	}
 	for _, p := range ch.Bioware {
@@ -105,7 +143,9 @@ func (ch *Character) naturalMuscleBonuses() (s, q int, issues []string) {
 }
 
 func (ch *Character) PhysicalAugmentation() PhysicalAugmentation {
-	b, q, s := ch.EffectiveAttribute("Body"), ch.EffectiveAttribute("Quickness"), ch.EffectiveAttribute("Strength")
+	b := ch.EffectiveAttribute("Body") + ch.AdeptPhysicalAttributeBonus("Body")
+	q := ch.EffectiveAttribute("Quickness") + ch.AdeptPhysicalAttributeBonus("Quickness")
+	s := ch.EffectiveAttribute("Strength") + ch.AdeptPhysicalAttributeBonus("Strength")
 	r := PhysicalAugmentation{Body: b, Quickness: q, MeleeStrength: s}
 	if ch.Shapeshifter != nil {
 		return r
@@ -146,6 +186,15 @@ func (ch *Character) PhysicalAugmentation() PhysicalAugmentation {
 	var qAt [4]int
 	totalS, totalQ := 0, 0
 	baseS, baseOK := ch.limbBaseStrength()
+	qLimit := ch.BiologicalNaturalAttribute("Quickness")
+	// Body bonuses expressly granted by installed replacements are structural;
+	// damage-resistance-only plating and bone lacing are not part of the cap.
+	bLimit := b + ch.ProtectiveAugmentation().TorsoBody
+	for i := 0; i < 4; i += 2 {
+		if len(slots[positions[i]]) == 1 && len(slots[positions[i+1]]) == 1 && slots[positions[i]][0].fullLimb() && slots[positions[i+1]][0].fullLimb() {
+			bLimit += 1 + i/2
+		}
+	}
 	for i, pos := range positions {
 		row := LimbAttributeRow{Position: pos, Name: "Natural", Strength: s + ms, Quickness: q + mq}
 		items := slots[pos]
@@ -158,43 +207,64 @@ func (ch *Character) PhysicalAugmentation() PhysicalAugmentation {
 			row.Name = p.Name
 			if p.fullLimb() {
 				cap, ok := capacities[implantKey(p.InstallID)]
+				row.Replacement = true
+				row.Strength = baseS
+				row.Quickness = 4
 				if !baseOK {
+					row.Strength = s // explicitly provisional estimate, omit muscle replacement
 					row.Provisional = true
 					r.Issues = append(r.Issues, "Custom-race cyberlimb base Strength requires GM review: "+p.Name)
-				} else if !ok || cap.Unresolved || cap.Used > cap.Capacity+1e-9 {
+				}
+				if !ok || cap.Unresolved || cap.Used > cap.Capacity+1e-9 {
+					// An invalid accessory does not restore the missing natural limb.
 					row.Provisional = true
-					r.Issues = append(r.Issues, "Unresolved cyberlimb attributes: "+p.Name)
+					r.Issues = append(r.Issues, "Unresolved cyberlimb enhancements; base limb ratings used: "+p.Name)
 				} else {
-					row.Replacement = true
-					row.Strength = baseS
-					row.Quickness = 4
 					for _, a := range ch.Cyberware {
 						if implantKey(a.InstalledIn) != implantKey(p.InstallID) {
 							continue
 						}
 						switch {
-						case a.enhancementKind() == "Strength":
+						case a.enhancementKind() == "Strength" && baseOK:
 							row.Strength += a.enhancementRating()
 						case a.enhancementKind() == "Quickness":
 							row.Quickness += a.enhancementRating()
 						}
 					}
-					// The printed maximum applies to enhancements, not an unmodified limb.
-					if row.Strength > baseS && row.Strength > min(2*b, b+4) {
-						r.Issues = append(r.Issues, "Cyberlimb Strength exceeds Body-based maximum: "+p.Name)
-						row.Strength = baseS
-					}
-					if row.Quickness > 4 && row.Quickness > min(2*q, q+4) {
-						r.Issues = append(r.Issues, "Cyberlimb Quickness exceeds natural maximum: "+p.Name)
-						row.Quickness = 4
-					}
-					full++
-					fullAt[i] = true
-					qAt[i] = row.Quickness
 				}
+				// M&M p.33 states a Body-based absolute Strength limit.
+				// Flag an over-limit base replacement without inventing a lower rating.
+				if baseOK && baseS > min(2*bLimit, bLimit+4) {
+					row.Provisional = true
+					r.Issues = append(r.Issues, "Base cyberlimb Strength exceeds Body-based maximum: "+p.Name)
+				} else if baseOK && row.Strength > baseS && row.Strength > min(2*bLimit, bLimit+4) {
+					r.Issues = append(r.Issues, "Cyberlimb Strength exceeds Body-based maximum: "+p.Name)
+					row.Strength = baseS
+					row.Provisional = true
+				}
+				if row.Quickness > 4 && row.Quickness > min(2*qLimit, qLimit+4) {
+					r.Issues = append(r.Issues, "Cyberlimb Quickness exceeds natural maximum: "+p.Name)
+					row.Quickness = 4
+					row.Provisional = true
+				}
+				full++
+				fullAt[i] = true
+				qAt[i] = row.Quickness
 			} else {
 				row.Provisional = true
-				r.Issues = append(r.Issues, "Partial-limb attribute and muscle interaction requires review: "+p.Name)
+				r.Issues = append(r.Issues, "Partial replacement: whole-limb attribute interaction requires review: "+p.Name)
+				// M&M p.33: partial enhancements are situational; hand
+				// Strength is for gripping, not melee Power.
+				if baseOK {
+					row.LocalStrength = baseS
+					if cap, ok := capacities[implantKey(p.InstallID)]; ok && !cap.Unresolved && cap.Used <= cap.Capacity+1e-9 {
+						for _, a := range ch.Cyberware {
+							if implantKey(a.InstalledIn) == implantKey(p.InstallID) && a.validPartialStrength(p) {
+								row.LocalStrength += a.enhancementRating()
+							}
+						}
+					}
+				}
 				switch p.CatalogID {
 				case 4327, 4337, 4328, 4338:
 					partial++
@@ -208,6 +278,20 @@ func (ch *Character) PhysicalAugmentation() PhysicalAugmentation {
 	r.MeleeStrength = totalS/4 + 2*bio.Adrenal
 	r.Quickness = totalQ / 4
 	r.UnarmedPower = min(2, full+partial/2)
+	kidStealth := 0
+	for _, p := range ch.Cyberware {
+		if p.CatalogID == 4345 {
+			kidStealth += p.Count()
+		}
+		if p.CatalogID == 4390 {
+			kidStealth += 2 * p.Count()
+		}
+	}
+	r.KidStealthPair = len(slots["left leg"]) == 1 && len(slots["right leg"]) == 1 && slots["left leg"][0].CatalogID == 4345 && slots["right leg"][0].CatalogID == 4345
+	if kidStealth > 0 && (!r.KidStealthPair || kidStealth != 2) {
+		r.Issues = append(r.Issues, "Kid Stealth cyberlegs must be installed as a matching pair")
+	}
+
 	r.Body += ch.ProtectiveAugmentation().TorsoBody
 	for i := 0; i < 4; i += 2 {
 		if fullAt[i] && fullAt[i+1] {
@@ -237,7 +321,16 @@ func (ch *Character) PhysicalAugmentationSummary() string {
 	if len(r.Issues) > 0 {
 		suffix = " (provisional; review installation findings)"
 	}
-	return fmt.Sprintf("Augmented Body (limb pairs and torso) %d; average Quickness %d; averaged melee Strength %d; unarmed Power +%d; coordination TN +%d%s", r.Body, r.Quickness, r.MeleeStrength, r.UnarmedPower, r.CoordinationTN, suffix)
+	detail := ""
+	if r.KidStealthPair {
+		detail += "; Kid Stealth pair: running multiplier +1, kicking Power +2, jumping Athletics +1 die (situational)"
+	}
+	for _, l := range r.Limbs {
+		if l.LocalStrength > 0 {
+			detail += fmt.Sprintf("; %s partial Strength %d (situational)", l.Position, l.LocalStrength)
+		}
+	}
+	return fmt.Sprintf("Augmented Body (limb pairs and torso) %d; average Quickness %d; averaged melee Strength %d; unarmed Power +%d; coordination TN +%d%s", r.Body, r.Quickness, r.MeleeStrength, r.UnarmedPower, r.CoordinationTN, suffix) + detail
 }
 
 // Partial Strength uses the same purchased 1–3 point record, with the
@@ -264,8 +357,8 @@ func (ch *Character) ReactionQuickness() int {
 	}
 	replacement, count := 0, 0
 	for _, p := range ch.Cyberware {
-		if p.CatalogID >= 3990 && p.CatalogID <= 3993 && p.Count() > 0 {
-			replacement = p.CatalogID - 3989
+		if level, known := muscleReplacementLevel(p); known && level >= 1 && level <= 4 && p.Count() > 0 {
+			replacement = level
 			count += p.Count()
 		}
 	}

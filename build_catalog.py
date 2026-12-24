@@ -189,10 +189,77 @@ def parse_totems(path,known):
         elif current:current['fields']['description']+=' '+t
     return out,[]
 
+def verify_adept_attribute_corrections(records):
+    """Correct the six SR3 p.169 legacy modifier tokens without changing IDs."""
+    corrections = {
+        4832: ('Imp. Phys. Attr.(BOD)*', '+1ROD', '+1BOD', '0.50'),
+        4833: ('Imp. Phys. Attr.(BOD)>RACMOD*', '+1ROD', '+1BOD', '1.00'),
+        4834: ('Imp. Physical Attr.(STR)*', '+1RTR', '+1STR', '0.50'),
+        4835: ('Imp. Phys. Attr.(STR)>RACMOD*', '+1RTR', '+1STR', '1.00'),
+        4836: ('Imp. Physical Attr.(QCK)*', '+1RCK', '+1QCK', '0.50'),
+        4837: ('Imp. Phys. Attr.(QCK)>RACMOD*', '+1RCK', '+1QCK', '1.00'),
+    }
+    for record in records:
+        if record['id'] not in corrections:
+            continue
+        name, old, correct, cost = corrections[record['id']]
+        fields = record['fields']
+        if (record['kind'] != 'adept_powers' or record['name'] != name
+                or fields.get('Book.Page') != 'sr3.169'
+                or fields.get('Mods') not in (old, correct)
+                or fields.get('AdeptCost') != cost):
+            raise ValueError(f'Adept power {record["id"]} changed before SR3 correction')
+        fields['Mods'] = correct
+
+
+def verify_cyberlimb_corrections(records):
+    """SR3 pp.301–303; Man & Machine pp.28, 32–40, 45 and equipment table."""
+    corrections = {
+        4348: {'Book.Page': 'mm.39', 'Street Index': '1.50', 'Capacity': '1 ECU/point'},
+        4345: {'Book.Page': 'mm.37'},
+        4390: {'Book.Page': 'mm.37', 'Street Index': '2.00'},
+        4416: {'LegalCode': '5P-N', 'Capacity': '4 ECU'},
+        4417: {'LegalCode': '4P-R', 'Capacity': '4 ECU'},
+        4428: {'LegalCode': 'Legal', 'Capacity': '2 ECU'},
+        4429: {'LegalCode': 'Legal', 'Capacity': '4 ECU'},
+        4430: {'LegalCode': '5P-Q', 'Capacity': '0.25 ECU'},
+        4449: {'$Cost': '25000'},
+        4525: {'Book.Page': 'sr3.303', 'Availability': '6/4 days', 'Street Index': '1.50', 'Capacity': '0.5 ECU'},
+        4534: {'LegalCode': 'Legal', 'Capacity': '3 ECU'},
+    }
+    for id in range(4376, 4379):
+        corrections[id] = {'Availability': '6/4 days'}
+    for id in range(4391, 4416):
+        corrections[id] = {'LegalCode': '4P-Q' if id <= 4395 else 'Legal',
+                           'Capacity': f'{id-4390 if id <= 4395 else (id-(4395 if id<=4405 else 4405))*0.5:g} ECU'}
+    for id, ecu in {4323:3,4324:1,4325:5,4326:10,4327:2,4328:4,4329:1,4331:1,
+                    4333:7,4334:2,4335:10,4336:20,4337:4,4338:8,4339:2,4341:2,
+                    4345:10,4447:3,4448:5,4449:5,4450:7,4451:7,4452:7}.items():
+        corrections.setdefault(id, {})['Capacity'] = f'{ecu} ECU'
+    for id in (4330,4332,4340,4342):
+        corrections[id] = {'Capacity':'1 ECU'}
+    for id in range(4349, 4379):
+        if id <= 4372:
+            level = ((id-4349) if id <= 4360 else (id-4361))//2+1
+        else:
+            level = id-(4369 if id<=4375 else 4372)
+        ecu = max(0,level-3)
+        corrections.setdefault(id,{})['Capacity'] = f'{ecu} ECU per limb'
+    for record in records:
+        fields = corrections.get(record['id'])
+        if fields is None:
+            continue
+        if record['kind'] != 'cyberware':
+            raise ValueError(f'Unexpected cyberlimb data ID {record["id"]}')
+        record['fields'].update(fields)
+
+
 def write_catalog(books, records, warnings, outpath, quarantine_path):
     """Partition records without renumbering existing character references."""
     verify_revised_vehicles(books, records)
     verify_core_name_corrections(records)
+    verify_adept_attribute_corrections(records)
+    verify_cyberlimb_corrections(records)
     allowed = {book['code'] for book in books if book['code'] in APPROVED}
     for book in books:
         book['allowed'] = book['code'] in allowed

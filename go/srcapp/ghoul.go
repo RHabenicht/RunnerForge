@@ -108,15 +108,15 @@ func (ch *Character) ghoulAttribute(name string) int {
 // Creation costs/pools are assigned before ghoul transformation (Companion p.14).
 func (ch *Character) skillAttribute(name string) int {
 	if ch.Shapeshifter != nil {
-		return ch.FormAttribute(name, "Human")
+		return ch.FormAttribute(name, "Human") + ch.adeptPhysicalAttributeLevels(name)
 	}
 	if ch.Ghoul != nil && !ch.Career {
-		return ch.ordinaryAttribute(name)
+		return ch.ordinaryAttribute(name) + ch.AdeptPhysicalAttributeBonus(name)
 	}
 	if ch.Career {
 		return ch.BiologicalNaturalAttribute(name)
 	}
-	return ch.EffectiveAttribute(name)
+	return ch.EffectiveAttribute(name) + ch.AdeptPhysicalAttributeBonus(name)
 }
 
 // Infection-test changes never change racial limits (Companion p.34).

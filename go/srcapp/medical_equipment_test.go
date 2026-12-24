@@ -31,7 +31,7 @@ func TestMedicalGearPlayerSelection(t *testing.T) {
 		}
 	}
 	player := cat.SearchPlayer("", "all", len(cat.Entries))
-	if len(player) != len(cat.Entries)-36 {
+	if len(player) != len(cat.Entries)-37 {
 		t.Fatal("player search count", len(player))
 	}
 	for _, i := range player {

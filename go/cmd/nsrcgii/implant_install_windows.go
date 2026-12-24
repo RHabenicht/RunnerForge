@@ -24,13 +24,16 @@ func loadImplantInstallation() {
 		send(contentsFields[id], 0x00CF, 1, 0)
 	}
 	var summary strings.Builder
-	summary.WriteString("Add or edit purchases in Cyberware first. Assign each limb or sensory host a unique ID and accessories to that ID. Select free Essence for whole eye/ear accessories; invalid allowances remain charged. For a single eye retain full pair base price and Essence in Cyberware.\r\n")
+	summary.WriteString("Add or edit purchases in Cyberware first. New cyberlimbs already have a host ID and position. Existing unassigned limbs and sensory hosts need IDs. Enter the host ID on each enhancement or accessory, then Apply. Select free Essence for whole eye/ear accessories; invalid allowances remain charged. For a single eye retain full pair base price and Essence in Cyberware.\r\n")
 	summary.WriteString(app.char.PhysicalAugmentationSummary() + "\r\n")
 	summary.WriteString(app.char.LimbArmorSummary() + "\r\n")
 	summary.WriteString(app.char.ProtectiveAugmentationSummary() + "\r\n")
 	summary.WriteString(app.char.ReflexAugmentationSummary() + "\r\n")
 	for _, r := range app.char.ImplantCapacities() {
-		fmt.Fprintf(&summary, "%s: %.2f / %.2f ECU\r\n", r.ID, r.Used, r.Capacity)
+		fmt.Fprintf(&summary, "%s: %.2f / %.2f ECU; Integrity %d\r\n", r.ID, r.Used, r.Capacity, r.Integrity)
+	}
+	for _, limb := range app.char.PhysicalAugmentation().Limbs {
+		fmt.Fprintf(&summary, "%s: %s; Strength %d, Quickness %d\r\n", limb.Position, limb.Name, limb.Strength, limb.Quickness)
 	}
 	for _, r := range app.char.SensoryCapacities() {
 		fmt.Fprintf(&summary, "%s: %.2f / %.2f free Essence; %.2f total accessories\r\n", r.ID, r.Exempt, r.Allowance, r.Total)

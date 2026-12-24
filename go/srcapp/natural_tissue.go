@@ -1,6 +1,9 @@
 package srcapp
 
-import "math"
+import (
+	"math"
+	"strings"
+)
 
 // M&M p.32: full replacement saves 10%, partial replacement 5%. Only
 // identified nonoverlapping anatomical limb purchases qualify. Torso/skull,
@@ -48,7 +51,7 @@ func (ch *Character) BiowareUnitCost(p Possession) int {
 		return 0
 	}
 	f, _, _ := p.BiowareQualityFactors()
-	if p.naturalTissueBioware() {
+	if p.naturalTissueBioware() && !(ch.LegacyText != "" && strings.Contains(p.Raw, "~") && !strings.HasPrefix(p.Raw, "{")) {
 		f *= ch.NaturalTissueFactor()
 	}
 	return int(math.Ceil(float64(*p.UnitCost)*f - 1e-9))
